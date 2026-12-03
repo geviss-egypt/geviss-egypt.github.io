@@ -124,10 +124,34 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 .tipbox b{color:#231f20}
 .tipbox button{margin-top:10px;width:100%;padding:11px;border:0;border-radius:10px;background:#231f20;color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
 #pnote{font-size:10px;color:#cfcfcf;text-align:center;padding:4px 0 0;font-weight:400}
+.setbtn{grid-column:1/-1;background:#231f20;color:#fff;border:0;border-radius:12px;padding:13px 12px;font-size:15px;font-weight:800;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+#setov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;display:none;align-items:flex-end}
+#setov.open{display:flex}
+#setbox{background:#fff;width:100%;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 14px 18px}
+#setbox h3{margin:0 0 10px;font-size:17px;display:flex;justify-content:space-between;align-items:center}
+#setbox h3 button{border:0;background:#eee;border-radius:50%;width:30px;height:30px;font-size:16px;cursor:pointer}
+.setsw{display:flex;border:1px solid #d4d4d8;border-radius:10px;overflow:hidden;margin-bottom:10px}
+.setsw button{flex:1;padding:10px;font-size:14px;font-weight:800;border:0;background:#f4f4f5;color:#666;font-family:inherit;cursor:pointer}
+.setsw button.on{background:#231f20;color:#fff}
+.setf{display:flex;flex-direction:column;gap:3px;margin-bottom:8px;font-size:12px;color:#555;font-weight:700}
+.setf select{padding:10px;border:1px solid #d4d4d8;border-radius:10px;font-size:14px;font-family:inherit;background:#fff}
+.setrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #eee;font-size:13px}
+.setrow .sn{flex:1;font-weight:700;line-height:1.35}
+.setrow .sn small{display:block;color:#8a8a8e;font-weight:400;direction:ltr;text-align:right}
+.setrow .sp{width:60px;text-align:left;color:#B12704;font-weight:800;font-size:12px}
+.setrow .sq{display:flex;align-items:center;border:1px solid #d4d4d8;border-radius:8px;overflow:hidden}
+.setrow .sq button{width:30px;height:30px;border:0;background:#231f20;color:#fff;font-size:16px;cursor:pointer}
+.setrow .sq span{min-width:28px;text-align:center;font-weight:800}
+.setrow.na{opacity:.6}
+.setrow.na .sn{color:#B12704}
+.setnote{font-size:12px;color:#6B7A8C;margin:8px 0}
+.settot{display:flex;justify-content:space-between;font-weight:800;font-size:15px;padding:10px 0;border-top:2px solid #231f20;margin-top:6px}
+#setadd{width:100%;background:#B12704;color:#fff;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer}
+#setadd:disabled{background:#c9c9cf}
 </style>
 </head>
 <body>
-<div class="banner">نسخة تجربة للمراجعة — الإصدار 0.9.7</div>
+<div class="banner">نسخة تجربة للمراجعة — الإصدار 0.9.8</div>
 <header>
 <div class="hrow">
 <img class="logo" src="logo.png" alt="GEVISS">
@@ -223,7 +247,7 @@ function cartonTxt(it){const n=cartonN(it);return `<div class="carton">${n?`ال
 function pathOf(it){
  const s=it.name;
  if(s.includes('زاما'))return ['سكاكات وترباسات وزاما','زاما'];
- if(s==='ترباس دبل تلت 1 ضلفه')return ['مفصلي قلاب','مفصلات قلاب'];
+ if(s==='ترباس دبل تلت 1 ضلفه'||s==='سكاك ترباس دبل تلت 1 ضلفه')return ['مفصلي قلاب','مفصلات قلاب'];
  if(s.includes('دراع'))return ['دراعات',null];
  if(s.includes('فتح للخارج'))return ['سبلونات','فتح للخارج'];
  if(s.includes('غطاء'))return ['مفصلي قلاب','أغطية'];
@@ -301,12 +325,14 @@ function renderGrid(){
    c.onclick=()=>{view={page:'cat',g:view.g,s};renderGrid();window.scrollTo(0,0);};
    g.appendChild(c);
   });
+  if(view.g==='مفصلي قلاب')setBtnAdd(g);
   return;
  }
  g.className='grid';
  const fl=ITEMS.map((it,i)=>({it,i})).filter(x=>view.s?(pathOf(x.it)[0]===view.g&&pathOf(x.it)[1]===view.s):(pathOf(x.it)[0]===view.g));
  fl.sort((a,b)=>(sizeKey(a.it)-sizeKey(b.it))||(a.i-b.i));
  renderItems(g,()=>true,fl.map(x=>x.i));
+ if(view.g==='مفصلي قلاب')setBtnAdd(g);
 }
 function renderOrdersList(g){
  g.className='grid';g.innerHTML='';
@@ -742,6 +768,77 @@ renderGrid();renderBar();
 // auto-refresh once when a new service worker takes control (cart/customer data persist in localStorage)
 if('serviceWorker' in navigator){let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;location.reload();});}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+/* ===== طقم مفصلي قلاب ===== */
+const SET_BASE=[ // [اسم الصنف بالضبط, كمية ضلفة, كمية ضلفتين]
+ ['ترباس دبل تلت 1 ضلفه',1,1],['سكاك ترباس دبل تلت 1 ضلفه',1,1],['زاويه مفصلي قلاب جيفز',1,1],
+ ['مفصله حلق سفليه بدليل',1,2],['مفصله حلق علويه بجناح',1,2],['مفصله ضلفه علويه',1,2],['مفصله ضلفه سفليه بدليل',1,2]];
+const SET_MISSING=[['مقص ثابت',0,1],['ترباس 2 ضلفه علوي',0,1],['ترباس 2 ضلفه سفلي',0,1],['مفصله وسطه',0,1]];
+const setIdx=n=>ITEMS.findIndex(x=>x.name===n);
+const SPL=ITEMS.map((x,i)=>i).filter(i=>/^مفصلي قلاب \d+-\d+/.test(ITEMS[i].name)).sort((a,b)=>sizeKey(ITEMS[a])-sizeKey(ITEMS[b]));
+const SCS=ITEMS.map((x,i)=>i).filter(i=>/^مقص \d+- ?\d+/.test(ITEMS[i].name)).sort((a,b)=>sizeKey(ITEMS[a])-sizeKey(ITEMS[b]));
+const COV=ITEMS.map((x,i)=>i).filter(i=>ITEMS[i].name.startsWith('غطاء مفصلي قلاب'));
+let SET={s:1,spl:'',scs:'',cov:'',ov:{}};
+function setLines(){
+ const L=[];const two=SET.s===2;
+ SET_BASE.forEach(([n,a,b])=>{const i=setIdx(n);if(i>=0)L.push({i,q:two?b:a});});
+ if(SET.spl!=='')L.push({i:Number(SET.spl),q:1,k:'spl'});
+ if(SET.scs!=='')L.push({i:Number(SET.scs),q:1,k:'scs'});
+ if(SET.cov!=='')L.push({i:Number(SET.cov),q:two?2:1,k:'cov'});
+ L.forEach(l=>{const o=SET.ov[l.i];if(o!=null)l.q=o;});
+ return L;
+}
+function setRender(){
+ const box=document.getElementById('setbox');const two=SET.s===2;
+ const opt=(arr,sel,ph)=>`<option value="">${ph}</option>`+arr.map(i=>`<option value="${i}" ${String(i)===String(sel)?'selected':''}>${ITEMS[i].name.replace(' جيفز','')}${ITEMS[i].code?' — '+ITEMS[i].code:''}</option>`).join('');
+ const covOpt=`<option value="">اختر اللون</option>`+COV.map(i=>`<option value="${i}" ${String(i)===String(SET.cov)?'selected':''}>${ITEMS[i].name.includes('بيج')?'بيج':'أبيض'}</option>`).join('');
+ const L=setLines();let tot=0;
+ const rows=L.map(l=>{const it=ITEMS[l.i];const pr=it.p==null?0:it.p*l.q;tot+=pr;
+  return `<div class="setrow"><div class="sn">${it.name}<small>${it.code||''}</small></div><div class="sq"><button data-d="-1" data-i="${l.i}">−</button><span>${l.q}</span><button data-d="1" data-i="${l.i}">+</button></div><div class="sp">${it.p==null?'—':fmt(pr)+' ج'}</div></div>`;}).join('');
+ const miss=two?SET_MISSING.map(([n,,q])=>`<div class="setrow na"><div class="sn">${n}<small>غير مضاف بعد في القائمة</small></div><div class="sq"><span>${q}</span></div><div class="sp"></div></div>`).join(''):'';
+ const ready=SET.spl!==''&&SET.scs!==''&&SET.cov!=='';
+ box.innerHTML=`<h3><span>طقم مفصلي قلاب</span><button id="setx">✕</button></h3>
+ <div class="setsw"><button data-s="1" class="${two?'':'on'}">ضلفة واحدة</button><button data-s="2" class="${two?'on':''}">ضلفتين</button></div>
+ <label class="setf">مقاس السبلونة<select id="setspl">${opt(SPL,SET.spl,'اختر المقاس')}</select></label>
+ <label class="setf">مقاس المقص<select id="setscs">${opt(SCS,SET.scs,'اختر المقاس')}</select></label>
+ <label class="setf">لون الغطاء<select id="setcov">${covOpt}</select></label>
+ <div class="setnote">الكميات قابلة للتعديل بـ + و − قبل الإضافة للسلة، وتقدر تعدلها بعد كده من الأصناف نفسها.</div>
+ ${rows}${miss}
+ ${two?'<div class="setnote">الأصناف المطفية في الأسفل لازمة لطقم الضلفتين لكن لسه مش في قائمة الأسعار، هتتطلب بالتليفون.</div>':''}
+ <div class="settot"><span>إجمالي الطقم (سعر الجمهور)</span><span>${fmt(tot)} ج</span></div>
+ <button id="setadd" ${ready?'':'disabled'}>${ready?'أضف الطقم للسلة':'اختر المقاسين واللون أولاً'}</button>`;
+}
+function setOpen(){SET={s:1,spl:'',scs:'',cov:'',ov:{}};document.getElementById('setov').classList.add('open');setRender();}
+function setClose(){document.getElementById('setov').classList.remove('open');}
+function setAdd(){
+ setLines().forEach(l=>{
+  if(l.q<=0)return;
+  const e=cart[l.i];let base=0;
+  if(e){base=e.u==='c'?e.q*cartonN(ITEMS[l.i]):e.q;}
+  cart[l.i]={q:base+l.q,u:'p'};unitSel[l.i]='p';
+ });
+ save();setClose();renderGrid();
+ const t=document.createElement('div');t.textContent='تمت إضافة الطقم للسلة — راجع الطلب من «عرض الطلب»';
+ t.style.cssText='position:fixed;bottom:90px;left:12px;right:12px;background:#231f20;color:#fff;padding:12px;border-radius:12px;text-align:center;z-index:60;font-weight:700';
+ document.body.appendChild(t);setTimeout(()=>t.remove(),3500);
+}
+(function(){
+ const ov=document.createElement('div');ov.id='setov';ov.innerHTML='<div id="setbox"></div>';document.body.appendChild(ov);
+ ov.addEventListener('click',e=>{
+  if(e.target===ov||e.target.id==='setx'){setClose();return;}
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.s){SET.s=Number(b.dataset.s);SET.ov={};setRender();return;}
+  if(b.dataset.d){const i=Number(b.dataset.i);const l=setLines().find(x=>x.i===i);SET.ov[i]=Math.max(0,l.q+Number(b.dataset.d));setRender();return;}
+  if(b.id==='setadd'&&!b.disabled)setAdd();
+ });
+ ov.addEventListener('change',e=>{
+  const m={setspl:'spl',setscs:'scs',setcov:'cov'}[e.target.id];if(!m)return;
+  SET[m]=e.target.value;setRender();
+ });
+})();
+function setBtnAdd(g){
+ const b=document.createElement('button');b.className='setbtn';b.textContent='طقم مفصلي قلاب — اطلب الطقم كامل';
+ b.onclick=setOpen;g.insertBefore(b,g.firstChild);
+}
 </script>
 </body>
 </html>
