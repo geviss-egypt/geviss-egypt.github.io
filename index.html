@@ -77,8 +77,13 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 .carttot .tr.f{font-size:16px;font-weight:800;color:#231f20;border-top:2px solid #231f20;margin-top:6px;padding-top:8px}
 .cartacts{grid-column:1/-1;display:flex;gap:8px}
 .cartacts button{flex:1;border:0;border-radius:12px;padding:13px;font-size:15px;font-weight:800;font-family:inherit;cursor:pointer}
-#goCheck{background:#B12704;color:#fff}
-#emptyCart{background:#f1f1f2;color:#231f20;flex:0 0 108px;font-size:13px}
+#goCheck{background:#B12704;color:#fff;font-size:16px;padding:15px}
+.carthead{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:4px 2px 2px}
+.carthead .ch-t{font-size:16px;font-weight:800;color:#231f20}
+.carthead .ch-n{font-size:11.5px;font-weight:800;color:#fff;background:#B12704;border-radius:999px;padding:2px 9px}
+.carttot .ct-h{font-size:13.5px;font-weight:800;color:#231f20;padding-bottom:7px;border-bottom:1px solid #f0f0f2;margin-bottom:5px}
+.cartlinks{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:2px 4px 8px}
+.linkbtn{background:none;border:0;color:#6B7A8C;font-size:12.5px;font-weight:800;font-family:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
 .gvtoast{position:fixed;bottom:96px;left:12px;right:12px;background:#231f20;color:#fff;padding:11px;border-radius:12px;text-align:center;z-index:60;font-weight:800;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:20}
 #modal.open{display:flex;align-items:flex-end}
@@ -194,7 +199,7 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 <div class="hrow">
 <img class="logo" src="logo.png" alt="GEVISS">
 <h1 style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">جيفز مصر | الطلبات</h1>
-<span id="verTop" style="flex:0 0 auto;font-size:10.5px;font-weight:800;color:#d8d8dc;background:rgba(255,255,255,.14);padding:3px 9px;border-radius:999px;letter-spacing:.2px">الإصدار 8</span>
+<span id="verTop" style="flex:0 0 auto;font-size:10.5px;font-weight:800;color:#d8d8dc;background:rgba(255,255,255,.14);padding:3px 9px;border-radius:999px;letter-spacing:.2px">الإصدار 9</span>
 <button id="installBtn" hidden>⬇ تثبيت</button>
 </div>
 <div class="srow"><input id="q" type="search" placeholder="🔍 ابحث بالاسم أو الكود…"></div>
@@ -202,7 +207,7 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 130px">الإصدار 8</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 130px">الإصدار 9</div>
 <div id="bar"><div class="cartb">
 <button id="cartBtn" class="cartico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="9" cy="20" r="1.7"/><circle cx="18" cy="20" r="1.7"/><path d="M2.5 3.5h2.8l2.3 11.5h11.6L21.5 7.5H6.2"/></svg><span id="cartBadge">0</span></button>
 <div class="t" id="barTxt">0 صنف — الصافي: —</div>
@@ -583,15 +588,19 @@ function toast(msg){
  const t=document.createElement('div');t.className='gvtoast';t.textContent=msg;
  document.body.appendChild(t);setTimeout(()=>t.remove(),2200);
 }
+function trol(c,sz){return `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M2.5 3h2.3l2.2 10.8h11.4l1.9-7.6H6.3"/><circle cx="9" cy="19.5" r="1.6"/><circle cx="17.5" cy="19.5" r="1.6"/></svg>`;}
 function renderCartPage(g){
  g.className='grid';g.innerHTML='';
  const t=totals();
  if(!t.cnt){
   const d=document.createElement('div');
   d.style.cssText='grid-column:1/-1;text-align:center;padding:44px 10px 30px';
-  d.innerHTML='<div style="line-height:1.1"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#c9c9cf" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.7"/><circle cx="18" cy="20" r="1.7"/><path d="M2.5 3.5h2.8l2.3 11.5h11.6L21.5 7.5H6.2"/></svg></div><div style="margin-top:10px;font-size:16px;font-weight:800;color:#231f20">السلة فاضية</div><div style="margin-top:4px;font-size:12.5px;color:#8a8a8e;font-weight:400">اختار الأصناف واضغط «إضافة للسلة»</div>';
+  d.innerHTML='<div style="line-height:1.1">'+trol('#c9c9cf',64)+'</div><div style="margin-top:10px;font-size:16px;font-weight:800;color:#231f20">السلة فاضية</div><div style="margin-top:4px;font-size:12.5px;color:#8a8a8e;font-weight:400">اختار الأصناف واضغط «إضافة للسلة»</div>';
   g.appendChild(d);return;
  }
+ const head=document.createElement('div');head.className='carthead';
+ head.innerHTML=trol('#231f20',22)+`<div class="ch-t">عربة التسوق</div><div class="ch-n">${t.cnt} صنف</div>`;
+ g.appendChild(head);
  for(const k in cart){
   const e=cart[k];if(!e||!e.q)continue;
   const it=ITEMS[k];const up=uprice(it,e.u);
@@ -603,16 +612,20 @@ function renderCartPage(g){
   g.appendChild(row);
  }
  const tot=document.createElement('div');tot.className='carttot';
- tot.innerHTML=`<div class="tr"><span>عدد الأصناف</span><span>${t.cnt}</span></div>
+ tot.innerHTML=`<div class="ct-h">ملخص الطلب</div><div class="tr"><span>عدد الأصناف</span><span>${t.cnt}</span></div>
   <div class="tr"><span>إجمالي القطع</span><span>${t.pcs}</span></div>
   <div class="tr"><span>الإجمالي قبل الخصم</span><span>${fmt(t.sum)} ج</span></div>
   ${discPct>0?`<div class="tr"><span>الخصم ${discPct}%</span><span>− ${fmt(t.disc)} ج</span></div>`:''}
   <div class="tr f"><span>الصافي</span><span>${fmt(t.net)} ج</span></div>`;
  g.appendChild(tot);
  const acts=document.createElement('div');acts.className='cartacts';
- acts.innerHTML='<button id="goCheck">إتمام الطلب ‹</button><button id="emptyCart">تفريغ السلة</button>';
+ acts.innerHTML='<button id="goCheck">إتمام الطلب ‹</button>';
  g.appendChild(acts);
+ const links=document.createElement('div');links.className='cartlinks';
+ links.innerHTML='<button class="linkbtn" id="contShop">‹ متابعة التسوق</button><button class="linkbtn" id="emptyCart">تفريغ السلة</button>';
+ g.appendChild(links);
  document.getElementById('goCheck').onclick=openCheckout;
+ document.getElementById('contShop').onclick=()=>{view={page:'cat',g:null,s:null};renderGrid();window.scrollTo(0,0);};
  document.getElementById('emptyCart').onclick=()=>{if(!confirm('تفريغ السلة؟'))return;for(const k in cart)delete cart[k];discPct=0;save();renderGrid();};
 }
 function openCart(){
