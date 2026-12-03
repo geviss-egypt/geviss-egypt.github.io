@@ -467,6 +467,8 @@ document.getElementById('aFile').addEventListener('change',async e=>{
 })();
 
 renderGrid();renderBar();
+// auto-refresh once when a new service worker takes control (cart/customer data persist in localStorage)
+if('serviceWorker' in navigator){let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;location.reload();});}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
 </body>
