@@ -1,4 +1,4 @@
-const C='geviss-v0.4';
+const C='geviss-v0.5';
 const A=['./','index.html','manifest.json','logo.png','icon-180.png','icon-192.png','icon-512.png',
 'img/akh.png',
 'img/akk.png',
