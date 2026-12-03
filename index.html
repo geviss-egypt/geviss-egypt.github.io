@@ -244,7 +244,7 @@ function renderGrid(){
    if(!items.length)return;
    const subs=[...new Set(items.map(x=>pathOf(x.it)[1]).filter(Boolean))];
    const c=document.createElement('div');c.className='gcard';
-   c.innerHTML=`${items[0].it.img?`<img src="${items[0].it.img}" loading="lazy" alt="">`:''}<div class="gt">${m}</div><div class="gc">${items.length} صنف${subs.length?' — '+subs.length+' أقسام':''}</div>`;
+   c.innerHTML=`${items[0].it.img?`<img src="${items[0].it.img}" loading="lazy" alt="">`:''}<div class="gt">${m}</div><div class="gc">${items.length} صنف${subs.length>1?' — '+subs.length+' أقسام':''}</div>`;
    c.onclick=()=>{view={page:'cat',g:m,s:null};renderGrid();window.scrollTo(0,0);};
    g.appendChild(c);
   });
@@ -260,7 +260,7 @@ function renderGrid(){
  cr.style.display='flex';
  cr.innerHTML=`<button class="back" id="cback">‹ رجوع</button><span>الرئيسية</span><span class="sep">‹</span><span>${view.g}</span>`+(view.s?`<span class="sep">‹</span><span>${view.s}</span>`:'');
  document.getElementById('cback').onclick=()=>{view=view.s?{page:'cat',g:view.g,s:null}:{page:'cat',g:null,s:null};renderGrid();window.scrollTo(0,0);};
- if(!view.s&&subs.length){
+ if(!view.s&&subs.length>1){
   g.className='gcards';g.innerHTML='';
   subs.forEach(s=>{
    const items=inG.filter(x=>pathOf(x.it)[1]===s);
