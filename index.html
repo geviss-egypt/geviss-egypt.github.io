@@ -91,6 +91,15 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 #aLock button{padding:12px;border:0;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;background:#231f20;color:#fff}
 #aLock #aCancel{background:#f1f1f2;color:#231f20}
 #aErr{color:#DC2626;font-size:13px;font-weight:700;min-height:16px}
+#aTabs{display:flex;gap:8px;padding:10px 14px 0}
+#aTabs button{flex:1;padding:9px;border:0;border-radius:8px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;background:#f1f1f2;color:#231f20}
+#aTabs button.on{background:#231f20;color:#fff}
+.orow{background:#fff;border:1px solid #e9e9eb;border-radius:10px;padding:8px 10px;margin:6px 0;display:flex;flex-direction:column;gap:3px}
+.orow-top{display:flex;justify-content:space-between;align-items:center;gap:6px;cursor:pointer}
+.oname{font-weight:800;font-size:14px}
+.ocode{font-size:11px;color:#8a8a8e}
+.oprice{font-size:15px;font-weight:800;color:#B12704}
+.odetails{font-size:12px;font-weight:700;border-top:1px dashed #e5e5e5;padding-top:6px;line-height:1.9}
 #aTools{display:flex;gap:8px;padding:10px 14px;border-bottom:1px solid #eee;flex-wrap:wrap;align-items:center}
 #aTools input[type=search]{flex:1;min-width:120px;padding:8px 10px;font-size:14px;border:1px solid #d4d4d8;border-radius:8px;font-family:inherit}
 #aTools button,.fbtn{padding:9px 12px;border:0;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;background:#231f20;color:#fff}
@@ -117,7 +126,7 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 </style>
 </head>
 <body>
-<div class="banner">نسخة تجربة للمراجعة — الإصدار 0.9.5</div>
+<div class="banner">نسخة تجربة للمراجعة — الإصدار 0.9.6</div>
 <header>
 <div class="hrow">
 <img class="logo" src="logo.png" alt="GEVISS">
@@ -171,7 +180,7 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 <div id="iosTip"><div class="tipbox">لتثبيت التطبيق على الآيفون:<br>1) افتح اللينك في <b>سفاري</b><br>2) اضغط زرار <b>مشاركة</b> (مربع فوقه سهم لفوق)<br>3) اختر <b>«إضافة إلى الشاشة الرئيسية»</b><br>هيظهر أيقونة «جيفز مصر» زي أي تطبيق.<button id="iosTipClose">تمام</button></div></div>
 <div id="lb"><img id="lbImg" alt=""><div id="lbTools"><button id="lbRotL" title="لف شمال">⟲</button><button id="lbRotR" title="لف يمين">⟳</button><button id="lbPrev" style="display:none">›</button><button id="lbNext" style="display:none">‹</button><button id="lbClose">✕</button></div></div>
 <div id="amodal"><div class="sheet">
-<h2>إدارة الأسعار</h2>
+<h2>الإدارة</h2>
 <div id="aLock">
 <div style="font-size:14px;font-weight:700">منطقة الإدارة — للمالك فقط</div>
 <input id="aPass" type="password" placeholder="كلمة السر" autocomplete="off">
@@ -180,6 +189,7 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 <button id="aCancel">إلغاء</button>
 </div>
 <div id="aPanel" style="display:none;flex:1;display:none;flex-direction:column;min-height:60vh">
+<div id="aTabs"><button id="aTabP" class="on">الأسعار</button><button id="aTabO">الطلبات الواردة</button><button id="aRef" title="تحديث" style="flex:0 0 44px">↻</button></div>
 <div id="aTools">
 <input id="aQ" type="search" placeholder="بحث…">
 <label class="fbtn" for="aFile">رفع ملف أسعار</label>
@@ -469,8 +479,13 @@ function recordOrder(shared){
  for(const k in cart){const e=cart[k];if(!e||!e.q)continue;const it=ITEMS[k];const up=uprice(it,e.u);
   lines.push({name:it.name,label:unitQtyLabel(it,e.q,e.u),total:up!=null?up*e.q:null});}
  const ords=loadOrders();
- ords.push({id:'o'+Date.now(),ts:Date.now(),cust:custInfo(),lines,pcs:t.pcs,sum:t.sum,discPct,disc:t.disc,net:t.net,status:'جديد',shared});
+ const rec={id:'o'+Date.now(),ts:Date.now(),cust:custInfo(),lines,pcs:t.pcs,sum:t.sum,discPct,disc:t.disc,net:t.net,status:'جديد',shared};
+ ords.push(rec);
  saveOrders(ords);
+ pushOrder(rec);
+}
+async function pushOrder(o){
+ try{await fetch(SUPA_URL+'/rest/v1/orders',{method:'POST',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+SUPA_ANON,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({status:o.status,payload:o})});}catch(e){}
 }
 document.getElementById('share').onclick=async()=>{
  const miss=validateCust();if(miss){alert('من فضلك أكمل بيانات صاحب الطلب:\n'+miss);return;}
@@ -618,6 +633,52 @@ document.getElementById('aSave').onclick=async()=>{
   msg.textContent='تم حفظ الأسعار وهتظهر لكل المستخدمين ✓';
  }catch(e){msg.textContent='مشكلة في الاتصال';}
 };
+let aMode='prices';
+function setAMode(m){aMode=m;
+ document.getElementById('aTabP').classList.toggle('on',m==='prices');
+ document.getElementById('aTabO').classList.toggle('on',m==='orders');
+ document.getElementById('aTools').style.display=m==='prices'?'flex':'none';
+ document.getElementById('aBar').style.display=m==='prices'?'flex':'none';
+ document.getElementById('aMsg').textContent='';
+ if(m==='prices')renderAdmin();else fetchOrdersAdmin();
+}
+document.getElementById('aTabP').onclick=()=>setAMode('prices');
+document.getElementById('aTabO').onclick=()=>setAMode('orders');
+document.getElementById('aRef').onclick=()=>{if(aMode==='orders')fetchOrdersAdmin();else renderAdmin();};
+let adminOrders=[];
+async function fetchOrdersAdmin(){
+ const L=document.getElementById('aList');
+ L.innerHTML='<div style="text-align:center;color:#8a8a8e;padding:24px;font-weight:700">جارٍ تحميل الطلبات الواردة…</div>';
+ try{
+  const r=await fetch(SUPA_URL+'/rest/v1/orders?select=id,created_at,status,payload&order=created_at.desc&limit=100',{headers:{apikey:SUPA_ANON,Authorization:'Bearer '+adminTok}});
+  if(!r.ok){L.innerHTML='<div style="text-align:center;color:#DC2626;padding:24px;font-weight:700">فشل التحميل — سجل دخول تاني</div>';return;}
+  adminOrders=await r.json();
+ }catch(e){L.innerHTML='<div style="text-align:center;color:#DC2626;padding:24px;font-weight:700">مشكلة في الاتصال</div>';return;}
+ renderOrdersAdmin();
+}
+function renderOrdersAdmin(){
+ const L=document.getElementById('aList');L.innerHTML='';
+ if(!adminOrders.length){L.innerHTML='<div style="text-align:center;color:#8a8a8e;padding:24px;font-weight:700">لا توجد طلبات واردة بعد</div>';return;}
+ adminOrders.forEach(o=>{
+  const p=o.payload||{};const dt=new Date(o.created_at);
+  const d=document.createElement('div');d.className='orow';
+  const det=(p.lines||[]).map(l=>`• ${l.name} × ${l.label}${l.total!=null?' = '+fmt(l.total)+' ج':''}`).join('<br>')
+   +(p.cust&&p.cust.addr?'<br>العنوان: '+p.cust.addr:'')+(p.cust&&p.cust.phone2?'<br>تليفون احتياطي: '+p.cust.phone2:'')
+   +(p.disc>0?'<br>الخصم: '+fmt(p.disc)+' ج':'');
+  d.innerHTML=`<div class="orow-top"><div class="oname">${p.cust&&p.cust.name||'بدون اسم'}</div><span class="ochip">${statusChip(o.status)}</span></div>
+   <div class="ocode">${dt.toLocaleDateString('ar-EG')} ${dt.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}${p.cust&&p.cust.phone?' — '+p.cust.phone:''}</div>
+   <div style="display:flex;justify-content:space-between;align-items:center"><div class="ocode">${(p.lines||[]).length} صنف — ${p.pcs||0} قطعة</div><div class="oprice">${p.net!=null?fmt(p.net)+' ج':''}</div></div>
+   <div class="odetails" style="display:none">${det}</div>`;
+  d.querySelector('.orow-top').onclick=()=>{const x=d.querySelector('.odetails');x.style.display=x.style.display==='none'?'block':'none';};
+  d.querySelector('.ochip').onclick=async e=>{
+   e.stopPropagation();
+   const i=ORD_STATUSES.indexOf(o.status);o.status=ORD_STATUSES[(i+1)%ORD_STATUSES.length];
+   try{await fetch(SUPA_URL+'/rest/v1/orders?id=eq.'+o.id,{method:'PATCH',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+adminTok,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({status:o.status})});}catch(err){}
+   renderOrdersAdmin();
+  };
+  L.appendChild(d);
+ });
+}
 function arDigits(s){return s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));}
 async function loadXLSX(){
  if(window.XLSX)return;
