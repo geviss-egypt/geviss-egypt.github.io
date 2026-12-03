@@ -1,4 +1,4 @@
-const C='geviss-v11';
+const C='geviss-v12';
 const A=['./','index.html','manifest.json','logo.png','icon-180.png','icon-192.png','icon-512.png',
 'icon-192-maskable.png','icon-512-maskable.png',
 'img/akh.png','img/akk.png','img/ckk.png','img/cyl.png','img/double.png','img/hm90.png','img/isk.png',
@@ -11,7 +11,7 @@ self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.
 self.addEventListener('fetch',e=>{
  if(e.request.method!=='GET')return;
  const url=new URL(e.request.url);
- if(url.origin===location.origin && (e.request.mode==='navigate' || url.pathname.endsWith('index.html') || url.pathname.endsWith('/'))){
+ if(url.origin===location.origin && !url.pathname.startsWith('/admin') && (e.request.mode==='navigate' || url.pathname.endsWith('index.html') || url.pathname.endsWith('/'))){
   e.respondWith(fetch(e.request,{cache:'no-cache'}).then(n=>{const cp=n.clone();caches.open(C).then(c=>c.put('./',cp));return n;}).catch(()=>caches.match('./')));
   return;
  }

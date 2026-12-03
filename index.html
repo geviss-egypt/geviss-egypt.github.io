@@ -204,7 +204,7 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 <div class="hrow">
 <img class="logo" src="logo.png" alt="GEVISS">
 <h1 style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">جيفز مصر | الطلبات</h1>
-<span id="verTop" style="flex:0 0 auto;font-size:10.5px;font-weight:800;color:#d8d8dc;background:rgba(255,255,255,.14);padding:3px 9px;border-radius:999px;letter-spacing:.2px">الإصدار 11</span>
+<span id="verTop" style="flex:0 0 auto;font-size:10.5px;font-weight:800;color:#d8d8dc;background:rgba(255,255,255,.14);padding:3px 9px;border-radius:999px;letter-spacing:.2px">الإصدار 12</span>
 <button id="installBtn" hidden>⬇ تثبيت</button>
 </div>
 <div class="srow"><input id="q" type="search" placeholder="🔍 ابحث بالاسم أو الكود…"></div>
@@ -212,7 +212,7 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 11</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 12<span id="admLink" role="button" tabindex="0" style="color:#c9c9ce;font-weight:700;text-decoration:underline;margin-inline-start:6px">· الإدارة</span></div>
 <button id="cartBtn" class="fab" aria-label="عربة التسوق"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3h2.3l2.2 10.8h11.4l1.9-7.6H6.3"/><circle cx="9" cy="19.5" r="1.6"/><circle cx="17.5" cy="19.5" r="1.6"/></svg><span id="cartBadge">0</span></button>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -526,7 +526,8 @@ function renderOrderDetail(g,id){
   <div class="carton">الإجمالي: ${fmt(o.sum)} ج${o.disc?` — خصم: ${fmt(o.disc)} ج`:''}</div>
   <div class="price">${fmt(o.net)} ج <span class="unit">الصافي (سعر الجمهور)</span></div>
   <div style="display:flex;gap:6px;margin-top:4px">
-   <button id="odShare" style="flex:1;background:#10803c;color:#fff;border:0;border-radius:9px;padding:9px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit">مشاركة تانية</button>
+   <button id="odShare" style="flex:1;background:#10803c;color:#fff;border:0;border-radius:9px;padding:9px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit">مشاركة صورة</button>
+   <button id="odSharePdf" style="flex:1;background:#231f20;color:#fff;border:0;border-radius:9px;padding:9px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit">مشاركة PDF</button>
    <button id="odDel" style="background:#f1f1f2;color:#DC2626;border:0;border-radius:9px;padding:9px 12px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit">حذف من سجلي</button>
   </div>`;
  g.appendChild(head);
@@ -536,7 +537,10 @@ function renderOrderDetail(g,id){
   g.appendChild(d);
  });
  head.querySelector('#odShare').onclick=async()=>{
-  await shareOrderText(o);renderGrid();
+  await shareOrderImage(o);
+ };
+ head.querySelector('#odSharePdf').onclick=async()=>{
+  await shareOrderPdf(o);
  };
  head.querySelector('#odDel').onclick=()=>{
   if(!confirm('حذف الطلب من سجل جهازك بس؟ الطلب نفسه بيفضل عند المصنع.'))return;
@@ -749,6 +753,205 @@ async function syncPendingOrders(){
  for(const o of ords){if(!o.synced&&o.uid){if(await pushOrder(o))n++;}}
  return n;
 }
+// ================= صورة الطلب (PNG) و PDF للمشاركة =================
+const AR_FONT='"Cairo", "Noto Naskh Arabic", "Droid Arabic Naskh", Tahoma, Arial, sans-serif';
+function wrapAr(ctx,text,maxW){
+ const words=String(text==null?'':text).replace(/\s+/g,' ').trim().split(' ').filter(Boolean);
+ const out=[];let cur='';
+ for(const w of words){const t=cur?cur+' '+w:w;if(ctx.measureText(t).width>maxW&&cur){out.push(cur);cur=w;}else cur=t;}
+ if(cur)out.push(cur);return out.length?out:[''];
+}
+function rr(ctx,x,y,w,h,r,fill){
+ ctx.beginPath();
+ if(ctx.roundRect){ctx.roundRect(x,y,w,h,r);}
+ else{ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+ if(fill){ctx.fillStyle=fill;ctx.fill();}
+}
+function loadImg(src){
+ return new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=src;});
+}
+async function ensureArFont(){
+ try{
+  if(document.fonts&&document.fonts.load){
+   await Promise.race([
+    Promise.all([document.fonts.load('bold 30px Cairo','جيفز'),document.fonts.load('bold 30px Cairo')]),
+    new Promise(r=>setTimeout(r,2500))
+   ]);
+   await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]);
+  }
+ }catch(e){}
+}
+async function orderSheetCanvas(rec){
+ await ensureArFont();
+ const W=1080,P=54,CW=W-P*2;
+ const cust=[['الاسم',rec.cust&&rec.cust.name],['التليفون',rec.cust&&rec.cust.phone],['العنوان',rec.cust&&rec.cust.addr],['تليفون احتياطي',rec.cust&&rec.cust.phone2]]
+  .filter(r=>r[1]&&String(r[1]).trim()).map(([k,v])=>({k,v:String(v).trim()}));
+ const items=(rec.lines||[]).map(l=>({name:l.name||'',label:l.label||'',total:l.total}));
+ const cv=document.createElement('canvas');const ctx=cv.getContext('2d');
+ const nameW=CW-300;
+ ctx.textBaseline='top';
+ ctx.font='bold 30px '+AR_FONT;
+ const itemLines=items.map(it=>wrapAr(ctx,it.name,nameW).slice(0,3));
+ const custLines=cust.map(c=>{ctx.font='bold 28px '+AR_FONT;return {k:c.k,v:c.v,lines:wrapAr(ctx,c.v,CW-210).slice(0,2)};});
+ const rowH=(nl)=>22+38*nl+34;
+ let H=150+26;
+ H+=custLines.reduce((a,c)=>a+c.lines.length*40+16,0)+32;
+ H+=26+56;
+ H+=items.reduce((a,_,i)=>a+rowH(itemLines[i].length),0);
+ H+=26+(rec.discPct>0?5:4)*46+26;
+ H+=175;
+ cv.width=W;cv.height=H;
+ ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
+ // ---- header ----
+ ctx.fillStyle='#231f20';ctx.fillRect(0,0,W,150);
+ const logo=await loadImg('logo.png');
+ if(logo){rr(ctx,W-P-100,27,100,100,18,'#ffffff');try{ctx.drawImage(logo,W-P-96,31,92,92);}catch(e){}}
+ ctx.direction='rtl';ctx.textAlign='right';ctx.textBaseline='top';
+ ctx.fillStyle='#ffffff';ctx.font='bold 40px '+AR_FONT;
+ ctx.fillText('جيفز مصر — طلب جديد',W-P-124,32);
+ const dt=new Date(rec.ts||Date.now());
+ ctx.fillStyle='#cfcfcf';ctx.font='bold 25px '+AR_FONT;
+ ctx.fillText('طلب رقم '+orderNo(rec)+'   ·   '+dt.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'})+' — '+dt.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}),W-P-124,92);
+ let y=150+26;
+ // ---- customer ----
+ if(custLines.length){
+  const boxH=custLines.reduce((a,c)=>a+c.lines.length*40+16,0)+28;
+  rr(ctx,P,y,CW,boxH,20,'#f6f6f7');
+  let cy=y+16;
+  custLines.forEach(c=>{
+   ctx.direction='rtl';ctx.textAlign='right';ctx.fillStyle='#6B7A8C';ctx.font='bold 25px '+AR_FONT;
+   ctx.fillText(c.k,W-P-20,cy+4);
+   ctx.fillStyle='#231f20';ctx.font='bold 28px '+AR_FONT;
+   c.lines.forEach((ln,i)=>ctx.fillText(ln,W-P-172,cy+2+i*40));
+   cy+=c.lines.length*40+16;
+  });
+  y+=boxH+26;
+ }
+ // ---- items ----
+ ctx.fillStyle='#eef0f2';ctx.fillRect(P,y,CW,56);
+ ctx.direction='rtl';ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillStyle='#231f20';ctx.font='bold 26px '+AR_FONT;
+ ctx.fillText('الصنف',W-P-18,y+29);
+ ctx.textAlign='center';ctx.fillText('الكمية',W/2,y+29);
+ ctx.direction='ltr';ctx.textAlign='left';ctx.fillText('الإجمالي',P+18,y+29);
+ y+=56;
+ items.forEach((it,i)=>{
+  const nl=itemLines[i].length;const h=rowH(nl);
+  ctx.textBaseline='top';
+  ctx.direction='rtl';ctx.textAlign='right';
+  ctx.fillStyle='#231f20';ctx.font='bold 30px '+AR_FONT;
+  itemLines[i].forEach((ln,k)=>ctx.fillText(ln,W-P-18,y+12+k*38));
+  if(it.label){ctx.fillStyle='#6B7A8C';ctx.font='bold 24px '+AR_FONT;ctx.fillText(it.label,W-P-18,y+12+38*nl+2);}
+  ctx.textBaseline='middle';ctx.textAlign='center';ctx.fillStyle='#231f20';ctx.font='bold 26px '+AR_FONT;
+  ctx.fillText(String(it.label||'').replace(/\s*—.*$/,'').replace(/=.*$/,'').trim(),W/2,y+h/2);
+  if(it.total!=null){ctx.direction='ltr';ctx.textAlign='left';ctx.fillStyle='#B12704';ctx.font='bold 28px '+AR_FONT;ctx.fillText(fmt(it.total)+' ج',P+18,y+h/2);}
+  ctx.strokeStyle='#ececef';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(P,y+h-1);ctx.lineTo(W-P,y+h-1);ctx.stroke();
+  y+=h;
+ });
+ y+=26;
+ // ---- totals ----
+ const rows=[['إجمالي القطع',String(rec.pcs)],['الإجمالي قبل الخصم',fmt(rec.sum)+' ج']];
+ if(rec.discPct>0)rows.push(['الخصم '+rec.discPct+'%','- '+fmt(rec.disc)+' ج']);
+ rows.push(['الصافي (سعر الجمهور)',fmt(rec.net)+' ج']);
+ const totH=rows.length*46+26;
+ rr(ctx,P,y,CW,totH,20,'#faf7f7');
+ let ty=y+16;
+ rows.forEach((r,i)=>{
+  const last=i===rows.length-1;
+  ctx.textBaseline='top';ctx.direction='rtl';ctx.textAlign='right';
+  ctx.fillStyle=last?'#231f20':'#444';ctx.font=(last?'bold 32px ':'bold 26px ')+AR_FONT;
+  ctx.fillText(r[0],W-P-20,ty+8);
+  ctx.direction='ltr';ctx.textAlign='left';
+  ctx.fillStyle=last?'#B12704':'#444';ctx.font=(last?'bold 34px ':'bold 26px ')+AR_FONT;
+  ctx.fillText(r[1],P+20,ty+(last?6:8));
+  ty+=46;
+ });
+ y+=totH+26;
+ // ---- footer ----
+ if(rec.uid){
+  ctx.direction='rtl';ctx.textAlign='right';ctx.textBaseline='top';ctx.fillStyle='#231f20';ctx.font='bold 26px '+AR_FONT;
+  ctx.fillText('تابع حالة طلبك من اللينك ده:',W-P,y+4);
+  ctx.direction='ltr';ctx.textAlign='right';ctx.fillStyle='#1565c0';ctx.font='bold 22px '+AR_FONT;
+  const url=trackURL(rec.uid);
+  const uLines=[];let cur=url;
+  while(cur){const fit=wrapAr(ctx,cur,CW);if(fit.length<=1){uLines.push(cur);break;}uLines.push(fit[0]);cur=cur.slice(fit[0].length).trim();}
+  uLines.slice(0,3).forEach((ln,k)=>ctx.fillText(ln,W-P,y+40+k*30));
+  y+=40+Math.min(3,uLines.length)*30;
+ }
+ ctx.direction='rtl';ctx.textAlign='right';ctx.textBaseline='top';ctx.fillStyle='#8a8a8e';ctx.font='bold 22px '+AR_FONT;
+ ctx.fillText('الأسعار: سعر الجمهور — قائمة أسعار جيفز الرسمية',W-P,y+20);
+ return cv;
+}
+function canvasBlob(cv,type,q){
+ return new Promise(resolve=>{
+  try{
+   if(cv.toBlob){cv.toBlob(b=>resolve(b),type,q);return;}
+   const parts=cv.toDataURL(type,q).split(',');const bin=atob(parts[1]);const arr=new Uint8Array(bin.length);
+   for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+   resolve(new Blob([arr],{type}));
+  }catch(e){resolve(null);}
+ });
+}
+async function orderSheetPng(rec){
+ try{const cv=await orderSheetCanvas(rec);return await canvasBlob(cv,'image/png');}catch(e){return null;}
+}
+function pdfFromJpeg(jpg,w,h){
+ const enc=new TextEncoder();const out=[];let len=0;
+ const push=x=>{const b=typeof x==='string'?enc.encode(x):x;out.push(b);len+=b.length;};
+ const PW=595.28,PH=Math.round(PW*h/w*100)/100;
+ const offs=[];const startObj=n=>{offs[n]=len;push(n+' 0 obj\n');};
+ push('%PDF-1.4\n');
+ startObj(1);push('<</Type /Catalog /Pages 2 0 R>>\nendobj\n');
+ startObj(2);push('<</Type /Pages /Kids [3 0 R] /Count 1>>\nendobj\n');
+ startObj(3);push('<</Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources <</XObject <</Im0 4 0 R>>>> /Contents 5 0 R>>\nendobj\n');
+ startObj(4);push('<</Type /XObject /Subtype /Image /Width '+w+' /Height '+h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+'>>\nstream\n');push(jpg);push('\nendstream\nendobj\n');
+ const content='q '+PW+' 0 0 '+PH+' 0 0 cm /Im0 Do Q';
+ startObj(5);push('<</Length '+content.length+'>>\nstream\n'+content+'\nendstream\nendobj\n');
+ const xref=len;
+ push('xref\n0 6\n0000000000 65535 f \n');
+ for(let i=1;i<=5;i++)push(String(offs[i]).padStart(10,'0')+' 00000 n \n');
+ push('trailer\n<</Size 6 /Root 1 0 R>>\nstartxref\n'+xref+'\n%%EOF\n');
+ return new Blob(out,{type:'application/pdf'});
+}
+async function orderSheetPdf(rec){
+ try{
+  const cv=await orderSheetCanvas(rec);
+  const url=cv.toDataURL('image/jpeg',0.9);
+  const b64=url.split(',')[1];const bin=atob(b64);const jpg=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)jpg[i]=bin.charCodeAt(i);
+  return pdfFromJpeg(jpg,cv.width,cv.height);
+ }catch(e){return null;}
+}
+function isMobileDev(){
+ const ua=navigator.userAgent||'';
+ return /Android|iPhone|iPad|iPod|Mobile/i.test(ua)||( /Macintosh/.test(ua)&&navigator.maxTouchPoints>1 );
+}
+async function shareFileBlob(blob,fname,rec,text){
+ let file=null;
+ try{file=new File([blob],fname,{type:blob.type});}catch(e){}
+ try{
+  if(file&&isMobileDev()&&navigator.canShare&&navigator.canShare({files:[file]})){
+   await navigator.share({files:[file],text});
+   rec.shared=true;saveOrderRecord(rec);return true;
+  }
+ }catch(e){}
+ try{
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=fname;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),6000);
+  toast('الملف اتحفظ على جهازك — ابعته من الصور أو الملفات');
+  rec.shared=true;saveOrderRecord(rec);return true;
+ }catch(e){return false;}
+}
+async function shareOrderImage(rec){
+ const blob=await orderSheetPng(rec);
+ if(!blob){toast('مش قادر أعمل الصورة — هبعت النص');return shareOrderText(rec);}
+ return shareFileBlob(blob,'طلب-'+orderNo(rec)+'.png',rec,'طلب جيفز مصر — رقم '+orderNo(rec));
+}
+async function shareOrderPdf(rec){
+ const blob=await orderSheetPdf(rec);
+ if(!blob){toast('مش قادر أعمل الـ PDF — هبعت النص');return shareOrderText(rec);}
+ return shareFileBlob(blob,'طلب-'+orderNo(rec)+'.pdf',rec,'طلب جيفز مصر — رقم '+orderNo(rec));
+}
+
 function orderShareText(rec){
  let text=orderTextFromRecord(rec);
  if(rec.uid)text+='\n------------------------------\nتابع حالة طلبك من اللينك ده:\n'+trackURL(rec.uid);
@@ -771,14 +974,16 @@ function showSent(rec,ok){
   ${ok?`<div style="display:flex;justify-content:center;margin-top:10px">${statusChip(rec.status)}</div>${stepperHTML(rec.status)}`
       :`<div style="text-align:center;font-size:12px;font-weight:700;color:#b45309;margin-top:8px;line-height:1.7">مفيش اتصال بالسيرفر دلوقتي.<br>الطلب محفوظ ومش هيضيع — اضغط «إرسال تاني» لما النت يرجع.</div>`}
   <div style="display:flex;gap:8px;margin-top:14px">
-   <button id="sntShare" style="flex:1;background:#10803c;color:#fff;border:0;border-radius:10px;padding:12px;font-size:14px;font-weight:800;font-family:inherit">إرسال نسخة على واتساب</button>
-   <button id="sntOk" style="flex:0 0 84px;background:#f1f1f2;color:#231f20;border:0;border-radius:10px;padding:12px;font-size:14px;font-weight:800;font-family:inherit">تم</button>
+   <button id="sntImg" style="flex:1;background:#10803c;color:#fff;border:0;border-radius:10px;padding:12px;font-size:13.5px;font-weight:800;font-family:inherit">إرسال صورة</button>
+   <button id="sntPdf" style="flex:1;background:#231f20;color:#fff;border:0;border-radius:10px;padding:12px;font-size:13.5px;font-weight:800;font-family:inherit">إرسال PDF</button>
+   <button id="sntOk" style="flex:0 0 62px;background:#f1f1f2;color:#231f20;border:0;border-radius:10px;padding:12px;font-size:13.5px;font-weight:800;font-family:inherit">تم</button>
   </div>
   ${ok?'':'<button id="sntRetry" style="width:100%;margin-top:8px;background:#231f20;color:#fff;border:0;border-radius:10px;padding:12px;font-size:14px;font-weight:800;font-family:inherit">إرسال تاني</button>'}
  </div>`;
  document.body.appendChild(ov);
  ov.querySelector('#sntOk').onclick=()=>ov.remove();
- ov.querySelector('#sntShare').onclick=async()=>{await shareOrderText(rec);};
+ ov.querySelector('#sntImg').onclick=async()=>{await shareOrderImage(rec);};
+ ov.querySelector('#sntPdf').onclick=async()=>{await shareOrderPdf(rec);};
  const rt=ov.querySelector('#sntRetry');
  if(rt)rt.onclick=async()=>{rt.textContent='جارٍ الإرسال…';rt.disabled=true;const ok2=await pushOrder(rec);ov.remove();showSent(rec,ok2);};
 }
@@ -883,6 +1088,10 @@ const amodal=document.getElementById('amodal');
 function openAdmin(){amodal.classList.add('open');document.getElementById('aLock').style.display='flex';document.getElementById('aPanel').style.display='none';document.getElementById('aErr').textContent='';document.getElementById('aPass').value='';}
 (function(){
  let t=null;const lg=document.querySelector('.logo');
+ const al=document.getElementById('admLink');
+ if(al){al.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openAdmin();});}
+ const taps=(function(){let n=0,tm=null;return()=>{n++;clearTimeout(tm);tm=setTimeout(()=>{n=0;},2500);if(n>=5){n=0;openAdmin();}};})();
+ ['ver','verTop'].forEach(id=>{const el=document.getElementById(id);if(!el)return;el.addEventListener('click',taps);el.style.cursor='default';});
  const start=()=>{t=setTimeout(openAdmin,700);};
  const cancel=()=>{clearTimeout(t);};
  lg.addEventListener('touchstart',start,{passive:true});lg.addEventListener('touchend',cancel);lg.addEventListener('touchmove',cancel);
