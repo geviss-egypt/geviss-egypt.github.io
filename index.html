@@ -42,14 +42,6 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 .unit-sw button{flex:1;padding:5px 4px;font-size:11px;font-weight:800;border:0;background:#f4f4f5;color:#666;cursor:pointer;font-family:inherit}
 .unit-sw button.on{background:#231f20;color:#fff}
 #crumbs{display:none;align-items:center;gap:6px;padding:8px 10px 0;font-size:12.5px;font-weight:800;color:#231f20}
-#chips{display:none;flex-wrap:wrap;gap:7px;padding:10px 10px 0}
-#chips .chip{background:#fff;border:1.5px solid #e4e4e6;color:#231f20;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit}
-#chips .chip.on{background:#231f20;color:#fff;border-color:#231f20}
-#chips .chip .cn{font-weight:400;font-size:10.5px;opacity:.6}
-#subchips{display:none;flex-wrap:wrap;gap:7px;padding:8px 10px 0}
-#subchips .chip{background:#f4f4f5;border:1.5px solid transparent;color:#231f20;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit}
-#subchips .chip.on{background:#fff;border-color:#231f20}
-#subchips .chip .cn{font-weight:400;font-size:10px;opacity:.6}
 #crumbs .back{background:#231f20;color:#fff;border:0;border-radius:8px;padding:5px 12px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit}
 #crumbs .sep{color:#999}
 .gcards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:10px}
@@ -132,8 +124,6 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 <button id="installBtn" hidden>⬇ تثبيت</button>
 </div>
 </header>
-<div id="chips"></div>
-<div id="subchips"></div>
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
@@ -232,43 +222,54 @@ function saveOrders(o){localStorage.setItem('gv_orders',JSON.stringify(o));}
 function statusChip(st){const m={'جديد':'background:#fef3c7;color:#92400e','مؤكد':'background:#e3f2fd;color:#1565c0','مسلّم':'background:#e8f5e9;color:#2e7d32'};return `<span style="font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;${m[st]||m['جديد']}">${st}</span>`;}
 function renderGrid(){
  const q=(document.getElementById('q').value||'').trim();
- const ch=document.getElementById('chips'),sc=document.getElementById('subchips'),cr=document.getElementById('crumbs');
+ const cr=document.getElementById('crumbs');
  const g=document.getElementById('grid');
- ch.style.display='none';sc.style.display='none';cr.style.display='none';ch.innerHTML='';sc.innerHTML='';cr.innerHTML='';
- if(q){g.className='grid';renderItems(g,(it)=>it.name.includes(q)||(it.code||'').toLowerCase().includes(q.toLowerCase()));return;}
+ if(q){cr.style.display='none';g.className='grid';renderItems(g,(it)=>it.name.includes(q)||(it.code||'').toLowerCase().includes(q.toLowerCase()));return;}
+ if(view.page==='orders'){
+  cr.style.display='flex';
+  cr.innerHTML=`<button class="back" id="cback">‹ رجوع</button><span>الرئيسية</span><span class="sep">‹</span><span>سجل الطلبات</span>`;
+  document.getElementById('cback').onclick=()=>{view={page:'cat',g:null,s:null};renderGrid();window.scrollTo(0,0);};
+  renderOrdersList(g);return;
+ }
  if(view.page==='od'){
   cr.style.display='flex';
-  cr.innerHTML=`<button class="back" id="cback">‹ رجوع لسجل الطلبات</button>`;
+  cr.innerHTML=`<button class="back" id="cback">‹ رجوع</button><span>الرئيسية</span><span class="sep">‹</span><span>سجل الطلبات</span><span class="sep">‹</span><span>طلب ${view.id.slice(-5)}</span>`;
   document.getElementById('cback').onclick=()=>{view={page:'orders'};renderGrid();window.scrollTo(0,0);};
   renderOrderDetail(g,view.id);return;
  }
- const mains=MAIN_ORDER.filter(m=>ITEMS.some(it=>pathOf(it)[0]===m));
- if(view.page!=='orders'&&!mains.includes(view.g))view={page:'cat',g:null,s:null};
- ch.style.display='flex';
- mains.forEach(m=>{
-  const n=ITEMS.filter(it=>pathOf(it)[0]===m).length;
-  const b=document.createElement('button');b.className='chip'+((view.page!=='orders'&&view.g===m)?' on':'');
-  b.innerHTML=m+' <span class="cn">'+n+'</span>';
-  b.onclick=()=>{const sb=[...new Set(ITEMS.filter(it=>pathOf(it)[0]===m).map(it=>pathOf(it)[1]).filter(Boolean))];view={page:'cat',g:m,s:sb[0]||null};renderGrid();window.scrollTo(0,0);};
-  ch.appendChild(b);
- });
- const ob=document.createElement('button');ob.className='chip'+(view.page==='orders'?' on':'');
- ob.textContent='\u{1F4CB} سجل الطلبات';
- ob.onclick=()=>{view={page:'orders'};renderGrid();window.scrollTo(0,0);};
- ch.appendChild(ob);
- if(view.page==='orders'){renderOrdersList(g);return;}
- if(!view.g){const sb=[...new Set(ITEMS.filter(it=>pathOf(it)[0]===mains[0]).map(it=>pathOf(it)[1]).filter(Boolean))];view={page:'cat',g:mains[0],s:sb[0]||null};}
- const subs=[...new Set(ITEMS.filter(it=>pathOf(it)[0]===view.g).map(it=>pathOf(it)[1]).filter(Boolean))];
- if(subs.length){
-  sc.style.display='flex';
-  if(!subs.includes(view.s))view.s=subs[0];
-  subs.forEach(s=>{
-   const n=ITEMS.filter(it=>pathOf(it)[0]===view.g&&pathOf(it)[1]===s).length;
-   const b=document.createElement('button');b.className='chip'+(view.s===s?' on':'');
-   b.innerHTML=s+' <span class="cn">'+n+'</span>';
-   b.onclick=()=>{view.s=s;renderGrid();window.scrollTo(0,0);};
-   sc.appendChild(b);
+ if(!view.g){
+  cr.style.display='none';g.className='gcards';g.innerHTML='';
+  MAIN_ORDER.forEach(m=>{
+   const items=ITEMS.map((it,i)=>({it,i})).filter(x=>pathOf(x.it)[0]===m);
+   if(!items.length)return;
+   const subs=[...new Set(items.map(x=>pathOf(x.it)[1]).filter(Boolean))];
+   const c=document.createElement('div');c.className='gcard';
+   c.innerHTML=`${items[0].it.img?`<img src="${items[0].it.img}" loading="lazy" alt="">`:''}<div class="gt">${m}</div><div class="gc">${items.length} صنف${subs.length?' — '+subs.length+' أقسام':''}</div>`;
+   c.onclick=()=>{view={page:'cat',g:m,s:null};renderGrid();window.scrollTo(0,0);};
+   g.appendChild(c);
   });
+  const ords=loadOrders();
+  const oc=document.createElement('div');oc.className='gcard';
+  oc.innerHTML=`<div style="font-size:40px;line-height:90px">📋</div><div class="gt">سجل الطلبات</div><div class="gc">${ords.length?ords.length+' طلب محفوظ على الجهاز':'لا توجد طلبات بعد'}</div>`;
+  oc.onclick=()=>{view={page:'orders'};renderGrid();window.scrollTo(0,0);};
+  g.appendChild(oc);
+  return;
+ }
+ const inG=ITEMS.map((it,i)=>({it,i})).filter(x=>pathOf(x.it)[0]===view.g);
+ const subs=[...new Set(inG.map(x=>pathOf(x.it)[1]).filter(Boolean))];
+ cr.style.display='flex';
+ cr.innerHTML=`<button class="back" id="cback">‹ رجوع</button><span>الرئيسية</span><span class="sep">‹</span><span>${view.g}</span>`+(view.s?`<span class="sep">‹</span><span>${view.s}</span>`:'');
+ document.getElementById('cback').onclick=()=>{view=view.s?{page:'cat',g:view.g,s:null}:{page:'cat',g:null,s:null};renderGrid();window.scrollTo(0,0);};
+ if(!view.s&&subs.length){
+  g.className='gcards';g.innerHTML='';
+  subs.forEach(s=>{
+   const items=inG.filter(x=>pathOf(x.it)[1]===s);
+   const c=document.createElement('div');c.className='gcard';
+   c.innerHTML=`${items[0].it.img?`<img src="${items[0].it.img}" loading="lazy" alt="">`:''}<div class="gt">${s}</div><div class="gc">${items.length} صنف</div>`;
+   c.onclick=()=>{view={page:'cat',g:view.g,s};renderGrid();window.scrollTo(0,0);};
+   g.appendChild(c);
+  });
+  return;
  }
  g.className='grid';
  const fl=ITEMS.map((it,i)=>({it,i})).filter(x=>view.s?(pathOf(x.it)[0]===view.g&&pathOf(x.it)[1]===view.s):(pathOf(x.it)[0]===view.g));
