@@ -29,10 +29,11 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 .card img.pimg{width:100%;height:110px;object-fit:contain;background:#f7f7f8;border-radius:10px;cursor:zoom-in;flex-shrink:0}
 .name{font-size:14px;font-weight:700;line-height:1.35;height:38px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .code{font-size:11px;color:#8a8a8e;direction:ltr;text-align:right;font-weight:400;min-height:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.carton{font-size:11px;color:#6B7A8C;font-weight:400;min-height:15px}
-.price{font-size:17px;font-weight:800;color:#B12704;min-height:24px}
-.price .unit{font-size:10px;color:#8a8a8e;font-weight:400}
-.price.na{color:#DC2626;font-size:12px;font-weight:700}
+.carton{font-size:11px;color:#6B7A8C;font-weight:400;height:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.price{height:44px;display:flex;flex-direction:column;justify-content:flex-start;flex-shrink:0}
+.price .pval{font-size:17px;font-weight:800;color:#B12704;white-space:nowrap;line-height:1.5}
+.price .unit{font-size:10px;color:#8a8a8e;font-weight:400;white-space:nowrap;line-height:1.4}
+.price.na{color:#DC2626;font-size:12px;font-weight:700;justify-content:center}
 .stepper{margin-top:auto;display:flex;align-items:center;justify-content:space-between;border:1px solid #d4d4d8;border-radius:10px;overflow:hidden}
 .stepper button{width:44px;height:38px;font-size:20px;border:0;background:#231f20;color:#fff;cursor:pointer;font-family:inherit}
 .stepper .qty{flex:1;text-align:center;font-size:16px;font-weight:800}
@@ -126,7 +127,7 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 </style>
 </head>
 <body>
-<div class="banner">نسخة تجربة للمراجعة — الإصدار 0.9.6</div>
+<div class="banner">نسخة تجربة للمراجعة — الإصدار 0.9.7</div>
 <header>
 <div class="hrow">
 <img class="logo" src="logo.png" alt="GEVISS">
@@ -216,7 +217,7 @@ function priceTxt(it,u){
  if(it.p==null)return'<div class="price na">السعر غير متاح</div>';
  const up=uprice(it,u);
  const lbl=u==='c'?'سعر الجمهور / كرتونة':'سعر الجمهور / قطعة';
- return`<div class="price">${fmt(up)} ج <span class="unit">${lbl}</span></div>`;
+ return`<div class="price"><span class="pval">${fmt(up)} ج</span><span class="unit">${lbl}</span></div>`;
 }
 function cartonTxt(it){const n=cartonN(it);return `<div class="carton">${n?`الكرتونة: ${n} قطعة${it.p!=null?' = '+fmt(it.p*n)+' ج':''}`:''}</div>`;}
 function pathOf(it){
