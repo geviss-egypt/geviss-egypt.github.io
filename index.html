@@ -201,20 +201,20 @@ function pathOf(it){
  if(s.includes('زاما'))return ['سكاكات وترباسات وزاما','زاما'];
  if(s.includes('دراع'))return ['دراعات',null];
  if(s.includes('فتح للخارج'))return ['سبلونات','فتح للخارج'];
- if(s.includes('غطاء'))return ['أغطية',null];
- if(s.includes('قلاب'))return ['مفصلي قلاب',null];
+ if(s.includes('غطاء'))return ['مفصلي قلاب','أغطية'];
+ if(s.includes('قلاب'))return ['مفصلي قلاب',s.includes('زاويه')?'مفصلات قلاب':'سبلونات قلاب'];
  if(s.includes('سكاك'))return ['سكاكات وترباسات وزاما','سكاكات'];
  if(s.includes('جرار'))return ['سبلونات','جرار'];
  if(s.includes('مفصلي')||s.includes('مفصلى'))return ['سبلونات','مفصلي'];
  if(s.includes('كالون')||s.includes('تسكيك'))return ['كوالين وتسكيك',null];
- if(s.includes('مقص'))return ['مقصات',null];
- if(s.includes('حلق علويه')||s.includes('ضلفه علويه')||s.includes('حلق سفليه')||s.includes('ضلفه سفليه'))return ['مفصلي قلاب',null];
+ if(s.includes('مقص'))return ['مفصلي قلاب','مقصات'];
+ if(s.includes('حلق علويه')||s.includes('ضلفه علويه')||s.includes('حلق سفليه')||s.includes('ضلفه سفليه'))return ['مفصلي قلاب','مفصلات قلاب'];
  if(s.includes('مفصله')||s.includes('شبلونه'))return ['مفصلات','مفصلات عادية'];
   if(s.includes('ترباس'))return ['سكاكات وترباسات وزاما','ترباسات'];
  if(s.includes('عجل'))return ['عجل',null];
  return ['أخرى',null];
 }
-const MAIN_ORDER=['سبلونات','مفصلي قلاب','سكاكات وترباسات وزاما','مفصلات','أغطية','كوالين وتسكيك','مقصات','دراعات','عجل','أخرى'];
+const MAIN_ORDER=['سبلونات','مفصلي قلاب','سكاكات وترباسات وزاما','مفصلات','كوالين وتسكيك','دراعات','عجل','أخرى'];
 let view={page:'cat',g:null,s:null};
 const ORD_STATUSES=['جديد','مؤكد','مسلّم'];
 function loadOrders(){try{return JSON.parse(localStorage.getItem('gv_orders')||'[]');}catch(e){return[];}}
