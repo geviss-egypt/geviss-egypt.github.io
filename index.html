@@ -204,7 +204,7 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 <div class="hrow">
 <img class="logo" src="logo.png" alt="GEVISS">
 <h1 style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">جيفز مصر | الطلبات</h1>
-<span id="verTop" style="flex:0 0 auto;font-size:10.5px;font-weight:800;color:#d8d8dc;background:rgba(255,255,255,.14);padding:3px 9px;border-radius:999px;letter-spacing:.2px">الإصدار 13</span>
+<span id="verTop" style="flex:0 0 auto;font-size:10.5px;font-weight:800;color:#d8d8dc;background:rgba(255,255,255,.14);padding:3px 9px;border-radius:999px;letter-spacing:.2px">الإصدار 14</span>
 <button id="installBtn" hidden>⬇ تثبيت</button>
 </div>
 <div class="srow"><input id="q" type="search" placeholder="🔍 ابحث بالاسم أو الكود…"></div>
@@ -212,7 +212,7 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 13<span id="admLink" role="button" tabindex="0" style="color:#c9c9ce;font-weight:700;text-decoration:underline;margin-inline-start:6px">· الإدارة</span></div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 14<span id="admLink" role="button" tabindex="0" style="color:#c9c9ce;font-weight:700;text-decoration:underline;margin-inline-start:6px">· الإدارة</span></div>
 <button id="cartBtn" class="fab" aria-label="عربة التسوق"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3h2.3l2.2 10.8h11.4l1.9-7.6H6.3"/><circle cx="9" cy="19.5" r="1.6"/><circle cx="17.5" cy="19.5" r="1.6"/></svg><span id="cartBadge">0</span></button>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -1359,20 +1359,20 @@ function setRender(){
  const L=setLines();let tot=0;
  const rows=L.map(l=>{const it=ITEMS[l.i];const pr=it.p==null?0:it.p*l.q;tot+=pr;
   return `<div class="setrow"><div class="sn">${it.name}<small>${it.code||''}</small></div><div class="sq"><button data-d="-1" data-i="${l.i}">−</button><span>${l.q}</span><button data-d="1" data-i="${l.i}">+</button></div><div class="sp">${it.p==null?'—':fmt(pr)+' ج'}</div></div>`;}).join('');
- const ph=(SET.spl===''?'<div class="setrow na"><div class="sn">السبلونة<small>اختر المقاس من فوق</small></div></div>':'')+(SET.scs===''?'<div class="setrow na"><div class="sn">المقص<small>اختر المقاس من فوق</small></div></div>':'');
+ const ph=(SET.spl===''?'<div class="setrow na"><div class="sn">السبلونة<small>اختياري — الطقم يمشي من غيرها</small></div></div>':'')+(SET.scs===''?'<div class="setrow na"><div class="sn">المقص<small>اختياري — الطقم يمشي من غيره</small></div></div>':'');
  const miss=two?SET_MISSING.map(([n,,q])=>`<div class="setrow na"><div class="sn">${n}<small>غير مضاف بعد في القائمة</small></div><div class="sq"><span>${q}</span></div><div class="sp"></div></div>`).join(''):'';
- const ready=SET.spl!==''&&SET.scs!==''&&SET.cov!=='';
+ const ready=SET.cov!=='';
  box.innerHTML=`<h3><span>طقم مفصلي قلاب</span><button id="setx">✕</button></h3>
  <div class="setkit"><span>عدد الأطقم</span><div class="sq"><button data-n="1">+</button><span>${SET.n}</span><button data-n="-1">−</button></div></div>
  ${SET_TWO_ENABLED?`<div class="setsw"><button data-s="1" class="${two?'':'on'}">ضلفة واحدة</button><button data-s="2" class="${two?'on':''}">ضلفتين</button></div>`:'<div class="setnote" style="margin-top:0;font-weight:800;color:#231f20">طقم ضلفة واحدة</div>'}
- <label class="setf">مقاس السبلونة<select id="setspl">${opt(SPL,SET.spl,'اختر المقاس')}</select></label>
- <label class="setf">مقاس المقص<select id="setscs">${opt(SCS,SET.scs,'اختر المقاس')}</select></label>
+ <label class="setf">مقاس السبلونة <span style="font-weight:700;color:#8a8a8e;font-size:12px">(اختياري)</span><select id="setspl">${opt(SPL,SET.spl,'اختياري — اختار المقاس')}</select></label>
+ <label class="setf">مقاس المقص <span style="font-weight:700;color:#8a8a8e;font-size:12px">(اختياري)</span><select id="setscs">${opt(SCS,SET.scs,'اختياري — اختار المقاس')}</select></label>
  <label class="setf">لون الغطاء<select id="setcov">${covOpt}</select></label>
- <div class="setnote">الكميات قابلة للتعديل بـ + و − قبل الإضافة للسلة، وتقدر تعدلها بعد كده من الأصناف نفسها.</div>
+ <div class="setnote">السبلونة والمقص اختياريين — تقدر تطلب الطقم من غيرهم. لون الغطاء مطلوب. الكميات قابلة للتعديل بـ + و − قبل الإضافة للسلة، وتقدر تعدلها بعد كده من الأصناف نفسها.</div>
  ${ph}${rows}${miss}
  ${two?'<div class="setnote">الأصناف المطفية في الأسفل لازمة لطقم الضلفتين لكن لسه مش في قائمة الأسعار، هتتطلب بالتليفون.</div>':''}
  <div class="settot"><span>إجمالي الطقم (سعر الجمهور)</span><span>${fmt(tot)} ج</span></div>
- <button id="setadd" ${ready?'':'disabled'}>${ready?'أضف الطقم للسلة':'اختر المقاسين واللون أولاً'}</button>`;
+ <button id="setadd" ${ready?'':'disabled'}>${ready?'أضف الطقم للسلة':'اختر لون الغطاء أولاً'}</button>`;
 }
 function setOpen(){SET={s:1,n:1,spl:'',scs:'',cov:'',ov:{}};document.getElementById('setov').classList.add('open');setRender();}
 function setClose(){document.getElementById('setov').classList.remove('open');}
