@@ -57,8 +57,10 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 #pfoot{font-size:10px;color:#8a8a8e;text-align:center;padding:12px 10px 4px;font-weight:400}
 #bar button{background:#DC2626;color:#fff;border:0;border-radius:9px;padding:8px 16px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;flex-shrink:0}
 #bar button:disabled{background:#bbb}
-#bar .cartico{position:relative;background:#231f20;color:#fff;border:0;border-radius:10px;width:44px;height:38px;font-size:19px;cursor:pointer;flex-shrink:0;font-family:inherit;padding:0}
-#cartBadge{position:absolute;top:-6px;left:-6px;min-width:19px;height:19px;border-radius:999px;background:#DC2626;color:#fff;font-size:11px;font-weight:800;display:none;align-items:center;justify-content:center;padding:0 4px;border:2px solid #fff}
+.fab{position:fixed;bottom:20px;left:16px;width:58px;height:58px;border-radius:50%;background:#231f20;color:#fff;border:0;box-shadow:0 8px 22px rgba(0,0,0,.34);display:flex;align-items:center;justify-content:center;z-index:12;cursor:pointer;padding:0;font-family:inherit}
+.fab svg{width:26px;height:26px}
+.fab:active{transform:scale(.94)}
+#cartBadge{position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;border-radius:999px;background:#DC2626;color:#fff;font-size:11px;font-weight:800;display:none;align-items:center;justify-content:center;padding:0 4px;border:2px solid #fff}
 .addbtn{margin-top:auto;width:100%;background:#B12704;color:#fff;border:0;border-radius:10px;padding:10px 6px;font-size:13px;font-weight:800;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
 .addbtn:active{opacity:.85}
 .crow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border-radius:12px;padding:9px 10px;box-shadow:0 1px 4px rgba(0,0,0,.08);grid-column:1/-1}
@@ -199,7 +201,7 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 <div class="hrow">
 <img class="logo" src="logo.png" alt="GEVISS">
 <h1 style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">جيفز مصر | الطلبات</h1>
-<span id="verTop" style="flex:0 0 auto;font-size:10.5px;font-weight:800;color:#d8d8dc;background:rgba(255,255,255,.14);padding:3px 9px;border-radius:999px;letter-spacing:.2px">الإصدار 9</span>
+<span id="verTop" style="flex:0 0 auto;font-size:10.5px;font-weight:800;color:#d8d8dc;background:rgba(255,255,255,.14);padding:3px 9px;border-radius:999px;letter-spacing:.2px">الإصدار 10</span>
 <button id="installBtn" hidden>⬇ تثبيت</button>
 </div>
 <div class="srow"><input id="q" type="search" placeholder="🔍 ابحث بالاسم أو الكود…"></div>
@@ -207,12 +209,8 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 130px">الإصدار 9</div>
-<div id="bar"><div class="cartb">
-<button id="cartBtn" class="cartico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="9" cy="20" r="1.7"/><circle cx="18" cy="20" r="1.7"/><path d="M2.5 3.5h2.8l2.3 11.5h11.6L21.5 7.5H6.2"/></svg><span id="cartBadge">0</span></button>
-<div class="t" id="barTxt">0 صنف — الصافي: —</div>
-<button id="view" disabled>السلة</button>
-</div></div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 10</div>
+<button id="cartBtn" class="fab" aria-label="عربة التسوق"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3h2.3l2.2 10.8h11.4l1.9-7.6H6.3"/><circle cx="9" cy="19.5" r="1.6"/><circle cx="17.5" cy="19.5" r="1.6"/></svg><span id="cartBadge">0</span></button>
 <div id="modal"><div class="sheet">
 <div id="step1">
 <h2>بيانات التوصيل</h2>
@@ -385,6 +383,7 @@ async function refreshMyOrders(){
  return changed;
 }
 function renderGrid(){
+ const fabEl=document.getElementById('cartBtn');if(fabEl)fabEl.style.display=(view.page==='cart')?'none':'flex';
  const q=(document.getElementById('q').value||'').trim();
  const cr=document.getElementById('crumbs');
  const g=document.getElementById('grid');
@@ -579,10 +578,10 @@ function totals(){
 }
 function renderBar(){
  const t=totals();
- document.getElementById('barTxt').textContent=t.cnt?`${t.cnt} صنف (${t.pcs} قطعة) — الصافي: ${fmt(t.net)} ج`:'السلة فارغة — اختر الكميات';
+ const bt=document.getElementById('barTxt');if(bt)bt.textContent=t.cnt?`${t.cnt} صنف (${t.pcs} قطعة) — الصافي: ${fmt(t.net)} ج`:'السلة فارغة — اختر الكميات';
  const bd=document.getElementById('cartBadge');
  if(bd){bd.textContent=t.cnt;bd.style.display=t.cnt?'flex':'none';}
- document.getElementById('view').disabled=t.cnt===0;
+ const vw=document.getElementById('view');if(vw)vw.disabled=t.cnt===0;
 }
 function toast(msg){
  const t=document.createElement('div');t.className='gvtoast';t.textContent=msg;
@@ -695,7 +694,6 @@ function openCheckout(){
  document.getElementById('step2').style.display='none';
  document.getElementById('modal').classList.add('open');
 }
-document.getElementById('view').onclick=openCart;
 document.getElementById('cartBtn').onclick=openCart;
 function goStep2(){
  const miss=validateCust();
