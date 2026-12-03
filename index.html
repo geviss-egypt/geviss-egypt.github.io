@@ -56,6 +56,7 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:20}
 #modal.open{display:flex;align-items:flex-end}
 .sheet{background:#fff;width:100%;max-height:88vh;border-radius:16px 16px 0 0;display:flex;flex-direction:column}
+#step1,#step2{flex:1;min-height:0;display:flex;flex-direction:column}
 .sheet h2{font-size:17px;font-weight:800;padding:14px;border-bottom:1px solid #eee}
 #lines{overflow:auto;padding:8px 14px;flex:1}
 .line{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed #e5e5e5;font-size:13px;font-weight:700}
@@ -72,8 +73,8 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 #close{background:#f1f1f2;color:#231f20}
 .note{font-size:11px;color:#8a8a8e;padding:0 14px 8px;font-weight:400}
 
-.cinfo{padding:10px 14px;border-bottom:1px solid #eee;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.cinfo input{padding:9px 10px;font-size:14px;border:1px solid #d4d4d8;border-radius:8px;font-family:inherit;width:100%}
+.cinfo{padding:10px 14px 6px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cinfo input{padding:8px 9px;font-size:13px;border:1px solid #d4d4d8;border-radius:8px;font-family:inherit;width:100%}
 .cinfo input.bad{border-color:#DC2626;background:#fff5f5}
 .cinfo .full{grid-column:1/-1}
 .cinfo .lbl{grid-column:1/-1;font-size:13px;font-weight:800;color:#231f20}
@@ -116,7 +117,7 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 </style>
 </head>
 <body>
-<div class="banner">نسخة تجربة للمراجعة — الإصدار 0.9.4</div>
+<div class="banner">نسخة تجربة للمراجعة — الإصدار 0.9.5</div>
 <header>
 <div class="hrow">
 <img class="logo" src="logo.png" alt="GEVISS">
@@ -133,14 +134,23 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 <button id="view" disabled>عرض الطلب</button>
 </div></div>
 <div id="modal"><div class="sheet">
-<h2>ملخص الطلب</h2>
+<div id="step1">
+<h2>بيانات التوصيل</h2>
 <div class="cinfo">
-<div class="lbl">بيانات صاحب الطلب (إجباري)</div>
+<div class="lbl">لازم تسجل بياناتك الأول علشان يتبعت الطلب</div>
 <input id="cName" type="text" placeholder="الاسم *" autocomplete="name">
 <input id="cPhone" type="tel" placeholder="رقم التليفون *" inputmode="tel" autocomplete="tel">
 <input id="cAddr" type="text" placeholder="العنوان *" class="full" autocomplete="street-address">
-<input id="cPhone2" type="tel" placeholder="رقم تليفون احتياطي *" class="full" inputmode="tel">
+<input id="cPhone2" type="tel" placeholder="رقم تليفون احتياطي (اختياري)" class="full" inputmode="tel">
 </div>
+<div class="actions">
+<button id="next2" style="background:#231f20;color:#fff;flex:2">التالي ‹</button>
+<button id="close1" style="background:#f1f1f2;color:#231f20">إلغاء</button>
+</div>
+</div>
+<div id="step2" style="display:none">
+<h2>ملخص الطلب</h2>
+<div id="custSum" class="note" style="font-weight:700;color:#231f20"></div>
 <div id="lines"></div>
 <div class="disc">نسبة الخصم % <input id="disc" type="number" min="0" max="100" step="0.5" value="0" inputmode="decimal"> <span id="discVal"></span></div>
 <div class="totals">
@@ -151,9 +161,11 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 </div>
 <div class="note">الأسعار: سعر الجمهور بالجنيه من قائمة الأسعار الرسمية (3 ديسمبر 2026). الكميات بالقطعة.</div>
 <div class="actions">
-<button id="share">مشاركة الطلب</button>
+<button id="share">إرسال الطلب</button>
+<button id="back1" style="background:#f1f1f2;color:#231f20">‹ البيانات</button>
 <button id="clear">تفريغ</button>
 <button id="close">إغلاق</button>
+</div>
 </div>
 </div></div>
 <div id="iosTip"><div class="tipbox">لتثبيت التطبيق على الآيفون:<br>1) افتح اللينك في <b>سفاري</b><br>2) اضغط زرار <b>مشاركة</b> (مربع فوقه سهم لفوق)<br>3) اختر <b>«إضافة إلى الشاشة الرئيسية»</b><br>هيظهر أيقونة «جيفز مصر» زي أي تطبيق.<button id="iosTipClose">تمام</button></div></div>
@@ -434,8 +446,21 @@ document.getElementById('view').onclick=()=>{
   L.appendChild(d);}
  document.getElementById('disc').value=discPct;
  renderTotals();
+ document.getElementById('step1').style.display='flex';
+ document.getElementById('step2').style.display='none';
  document.getElementById('modal').classList.add('open');
 };
+function goStep2(){
+ const miss=validateCust();
+ if(miss){alert('من فضلك أكمل البيانات الإجبارية:\n'+miss);return;}
+ const c=custInfo();
+ document.getElementById('custSum').textContent='الاسم: '+c.name+' — التليفون: '+c.phone+' — العنوان: '+c.addr;
+ document.getElementById('step1').style.display='none';
+ document.getElementById('step2').style.display='flex';
+}
+document.getElementById('next2').onclick=goStep2;
+document.getElementById('back1').onclick=()=>{document.getElementById('step2').style.display='none';document.getElementById('step1').style.display='flex';};
+document.getElementById('close1').onclick=()=>document.getElementById('modal').classList.remove('open');
 document.getElementById('close').onclick=()=>document.getElementById('modal').classList.remove('open');
 document.getElementById('clear').onclick=()=>{for(const k in cart)delete cart[k];discPct=0;save();renderGrid();document.getElementById('modal').classList.remove('open');};
 function recordOrder(shared){
@@ -457,6 +482,7 @@ document.getElementById('share').onclick=async()=>{
  if(shared){
   for(const k in cart)delete cart[k];discPct=0;save();
   document.getElementById('modal').classList.remove('open');
+  document.getElementById('step2').style.display='none';document.getElementById('step1').style.display='flex';
   view={page:'orders'};renderGrid();window.scrollTo(0,0);
  }
 };
@@ -490,6 +516,7 @@ function showPriceNote(ts){
 
 // ===== customer info =====
 const CUST_IDS=['cName','cPhone','cAddr','cPhone2'];
+const CUST_REQ=['cName','cPhone','cAddr'];
 function custInfo(){return{name:gv('cName'),phone:gv('cPhone'),addr:gv('cAddr'),phone2:gv('cPhone2')};}
 function gv(id){return (document.getElementById(id).value||'').trim();}
 function validateCust(){
@@ -497,7 +524,7 @@ function validateCust(){
  const miss=[];
  CUST_IDS.forEach(id=>{
   const el=document.getElementById(id);let v=gv(id);let bad=false;
-  if(!v)bad=true;
+  if(CUST_REQ.includes(id)&&!v)bad=true;
   if((id==='cPhone'||id==='cPhone2')&&v&&v.replace(/\D/g,'').length<7)bad=true;
   el.classList.toggle('bad',bad);
   if(bad)miss.push(labels[id]);
