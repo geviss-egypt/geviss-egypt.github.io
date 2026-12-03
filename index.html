@@ -7,6 +7,10 @@
 <title>جيفز مصر | الطلبات</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="جيفز مصر">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -87,13 +91,21 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 #aBar button{flex:1;padding:12px;border:0;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;background:#10803c;color:#fff}
 #aBar #aClose{background:#f1f1f2;color:#231f20}
 #aMsg{font-size:12px;font-weight:700;color:#10803c;padding:0 14px 6px;min-height:16px}
+
+#installBtn{background:#fff;color:#231f20;border:0;border-radius:10px;padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;margin-inline-start:auto;flex-shrink:0}
+#iosTip{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:50;align-items:center;justify-content:center;padding:20px}
+#iosTip.open{display:flex}
+.tipbox{background:#fff;border-radius:14px;padding:18px;max-width:340px;font-size:14px;font-weight:700;line-height:2;text-align:center}
+.tipbox b{color:#231f20}
+.tipbox button{margin-top:10px;width:100%;padding:11px;border:0;border-radius:10px;background:#231f20;color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
 #pnote{font-size:10px;color:#cfcfcf;text-align:center;padding:4px 0 0;font-weight:400}
 </style>
 </head>
 <body>
-<div class="banner">نسخة تجربة للمراجعة فقط — الإصدار 0.5 — الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
+<div class="banner">نسخة تجربة للمراجعة فقط — الإصدار 0.6 — الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
 <header>
 <div class="hrow">
+<button id="installBtn" hidden>⬇ تثبيت التطبيق</button>
 <img class="logo" src="logo.png" alt="GEVISS">
 <div>
 <h1>جيفز مصر | الطلبات</h1>
@@ -131,6 +143,7 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 <button id="close">إغلاق</button>
 </div>
 </div></div>
+<div id="iosTip"><div class="tipbox">لتثبيت التطبيق على الآيفون:<br>1) افتح اللينك في <b>سفاري</b><br>2) اضغط زرار <b>مشاركة</b> (مربع فوقه سهم لفوق)<br>3) اختر <b>«إضافة إلى الشاشة الرئيسية»</b><br>هيظهر أيقونة «جيفز مصر» زي أي تطبيق.<button id="iosTipClose">تمام</button></div></div>
 <div id="lb"><img id="lbImg" alt=""><div id="lbTools"><button id="lbRotL" title="لف شمال">⟲</button><button id="lbRotR" title="لف يمين">⟳</button><button id="lbPrev" style="display:none">›</button><button id="lbNext" style="display:none">‹</button><button id="lbClose">✕</button></div></div>
 <div id="amodal"><div class="sheet">
 <h2>إدارة الأسعار</h2>
@@ -418,6 +431,25 @@ document.getElementById('aFile').addEventListener('change',async e=>{
  }catch(err){msg.textContent='تعذر قراءة الملف';}
  e.target.value='';
 });
+
+
+// ===== install (PWA) =====
+(function(){
+ const iBtn=document.getElementById('installBtn');
+ let deferred=null;
+ const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+ if(!standalone&&isIOS)iBtn.hidden=false;
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone)iBtn.hidden=false;});
+ window.addEventListener('appinstalled',()=>{iBtn.hidden=true;});
+ iBtn.addEventListener('click',async()=>{
+  if(deferred){deferred.prompt();try{const r=await deferred.userChoice;if(r.outcome==='accepted')iBtn.hidden=true;}catch(e){}deferred=null;}
+  else if(isIOS){document.getElementById('iosTip').classList.add('open');}
+  else{document.getElementById('iosTip').classList.add('open');}
+ });
+ document.getElementById('iosTipClose').addEventListener('click',()=>document.getElementById('iosTip').classList.remove('open'));
+ document.getElementById('iosTip').addEventListener('click',e=>{if(e.target.id==='iosTip')e.target.classList.remove('open');});
+})();
 
 renderGrid();renderBar();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
