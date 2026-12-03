@@ -46,6 +46,9 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 #crumbs{display:none;align-items:center;gap:6px;padding:8px 10px 0;font-size:12.5px;font-weight:800;color:#231f20}
 #crumbs .back{background:#231f20;color:#fff;border:0;border-radius:8px;padding:5px 12px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit}
 #crumbs .sep{color:#999}
+#crumbs .cb{cursor:pointer;color:#1565c0;text-decoration:underline;text-underline-offset:3px}
+#crumbs .cb:active{opacity:.6}
+#crumbs .cbcur{color:#231f20}
 .gcards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:10px}
 .gcard{background:#fff;border:1.5px solid #e4e4e6;border-radius:14px;padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.06)}
 .gcard img{width:100%;height:96px;object-fit:contain;background:transparent}
@@ -168,7 +171,7 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 <div class="hrow">
 <img class="logo" src="logo.png" alt="GEVISS">
 <h1 style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">جيفز مصر | الطلبات</h1>
-<span id="verTop" style="flex:0 0 auto;font-size:10.5px;font-weight:800;color:#d8d8dc;background:rgba(255,255,255,.14);padding:3px 9px;border-radius:999px;letter-spacing:.2px">الإصدار 6</span>
+<span id="verTop" style="flex:0 0 auto;font-size:10.5px;font-weight:800;color:#d8d8dc;background:rgba(255,255,255,.14);padding:3px 9px;border-radius:999px;letter-spacing:.2px">الإصدار 7</span>
 <button id="installBtn" hidden>⬇ تثبيت</button>
 </div>
 <div class="srow"><input id="q" type="search" placeholder="🔍 ابحث بالاسم أو الكود…"></div>
@@ -176,7 +179,7 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 130px">الإصدار 6</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 130px">الإصدار 7</div>
 <div id="bar"><div class="cartb">
 <div class="t" id="barTxt">0 صنف — الصافي: —</div>
 <button id="view" disabled>عرض الطلب</button>
@@ -359,15 +362,18 @@ function renderGrid(){
  if(q){cr.style.display='none';g.className='grid';renderItems(g,(it)=>it.name.includes(q)||(it.code||'').toLowerCase().includes(q.toLowerCase()));return;}
  if(view.page==='orders'){
   cr.style.display='flex';
-  cr.innerHTML=`<button class="back" id="cback">‹ رجوع</button><span>الرئيسية</span><span class="sep">‹</span><span>سجل الطلبات</span>`;
+  cr.innerHTML=`<button class="back" id="cback">‹ رجوع</button><span class="cb" id="cbHome">الرئيسية</span><span class="sep">‹</span><span class="cbcur">سجل الطلبات</span>`;
   document.getElementById('cback').onclick=()=>{view={page:'cat',g:null,s:null};renderGrid();window.scrollTo(0,0);};
+  document.getElementById('cbHome').onclick=()=>{view={page:'cat',g:null,s:null};renderGrid();window.scrollTo(0,0);};
   if(Date.now()-odFetchAt>20000&&!odBusy){odBusy=true;refreshMyOrders().then(ch=>{odBusy=false;odFetchAt=Date.now();if(ch)renderGrid();}).catch(()=>{odBusy=false;});}
   renderOrdersList(g);return;
  }
  if(view.page==='od'){
   cr.style.display='flex';
-  cr.innerHTML=`<button class="back" id="cback">‹ رجوع</button><span>الرئيسية</span><span class="sep">‹</span><span>سجل الطلبات</span><span class="sep">‹</span><span>طلب ${view.id.slice(-5)}</span>`;
+  cr.innerHTML=`<button class="back" id="cback">‹ رجوع</button><span class="cb" id="cbHome">الرئيسية</span><span class="sep">‹</span><span class="cb" id="cbOrders">سجل الطلبات</span><span class="sep">‹</span><span class="cbcur">طلب ${view.id.slice(-5)}</span>`;
   document.getElementById('cback').onclick=()=>{view={page:'orders'};renderGrid();window.scrollTo(0,0);};
+  document.getElementById('cbHome').onclick=()=>{view={page:'cat',g:null,s:null};renderGrid();window.scrollTo(0,0);};
+  document.getElementById('cbOrders').onclick=()=>{view={page:'orders'};renderGrid();window.scrollTo(0,0);};
   renderOrderDetail(g,view.id);return;
  }
  if(!view.g){
@@ -392,8 +398,10 @@ function renderGrid(){
  const inG=ITEMS.map((it,i)=>({it,i})).filter(x=>pathOf(x.it)[0]===view.g);
  const subs=[...new Set(inG.map(x=>pathOf(x.it)[1]).filter(Boolean))];
  cr.style.display='flex';
- cr.innerHTML=`<button class="back" id="cback">‹ رجوع</button><span>الرئيسية</span><span class="sep">‹</span><span>${view.g}</span>`+(view.s?`<span class="sep">‹</span><span>${view.s}</span>`:'');
+ cr.innerHTML=`<button class="back" id="cback">‹ رجوع</button><span class="cb" id="cbHome">الرئيسية</span><span class="sep">‹</span>`+(view.s?`<span class="cb" id="cbGroup">${view.g}</span><span class="sep">‹</span><span class="cbcur">${view.s}</span>`:`<span class="cbcur">${view.g}</span>`);
  document.getElementById('cback').onclick=()=>{view=view.s?{page:'cat',g:view.g,s:null}:{page:'cat',g:null,s:null};renderGrid();window.scrollTo(0,0);};
+ document.getElementById('cbHome').onclick=()=>{view={page:'cat',g:null,s:null};renderGrid();window.scrollTo(0,0);};
+ const cbg=document.getElementById('cbGroup');if(cbg)cbg.onclick=()=>{view={page:'cat',g:view.g,s:null};renderGrid();window.scrollTo(0,0);};
  if(!view.s&&subs.length>1){
   g.className='gcards';g.innerHTML='';
   subs.forEach(s=>{
