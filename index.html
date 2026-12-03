@@ -186,17 +186,6 @@ function cartonN(it){const n=Number(it.carton);return n>0?n:0;}
 function unitOf(i){return (cart[i]&&cart[i].u)||unitSel[i]||'p';}
 function uprice(it,u){return it.p==null?null:it.p*(u==='c'?cartonN(it):1);}
 function unitQtyLabel(it,q,u){return u==='c'?q+' كرتونة = '+(q*cartonN(it))+' قطعة':q+' قطعة';}
-let activeGroup=localStorage.getItem('gv_group')||'الكل';
-if(!GROUPS.includes(activeGroup))activeGroup='الكل';
-function renderTabs(){
- const t=document.getElementById('tabs');t.innerHTML='';
- GROUPS.forEach(g=>{
-  const b=document.createElement('button');
-  b.textContent=g;if(g===activeGroup)b.className='on';
-  b.onclick=()=>{activeGroup=g;localStorage.setItem('gv_group',g);renderTabs();renderGrid();};
-  t.appendChild(b);
- });
-}
 let discPct=Number(localStorage.getItem('gv_disc')||0);
 const fmt=n=>Number(n).toLocaleString('ar-EG',{maximumFractionDigits:2});
 function save(){localStorage.setItem('gv_cart',JSON.stringify(cart));localStorage.setItem('gv_disc',discPct);localStorage.setItem('gv_units',JSON.stringify(unitSel));renderBar();}
