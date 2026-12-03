@@ -155,7 +155,7 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 </style>
 </head>
 <body>
-<div class="banner">نسخة تجربة للمراجعة — الإصدار 2</div>
+<div class="banner">نسخة تجربة للمراجعة — الإصدار 3</div>
 <header>
 <div class="hrow">
 <img class="logo" src="logo.png" alt="GEVISS">
@@ -785,9 +785,9 @@ const SET_TWO_ENABLED=false; // طقم الضلفتين مخفي لحد ما ت�
 let SET={s:1,n:1,spl:'',scs:'',cov:'',ov:{}};
 function setLines(){
  const L=[];const two=SET.s===2;
- SET_BASE.forEach(([n,a,b])=>{const i=setIdx(n);if(i>=0)L.push({i,q:two?b:a});});
  if(SET.spl!=='')L.push({i:Number(SET.spl),q:1,k:'spl'});
  if(SET.scs!=='')L.push({i:Number(SET.scs),q:1,k:'scs'});
+ SET_BASE.forEach(([n,a,b])=>{const i=setIdx(n);if(i>=0)L.push({i,q:two?b:a});});
  if(SET.cov!=='')L.push({i:Number(SET.cov),q:two?2:1,k:'cov'});
  L.forEach(l=>{l.q=l.q*SET.n;const o=SET.ov[l.i];if(o!=null)l.q=o;});
  return L;
@@ -799,6 +799,7 @@ function setRender(){
  const L=setLines();let tot=0;
  const rows=L.map(l=>{const it=ITEMS[l.i];const pr=it.p==null?0:it.p*l.q;tot+=pr;
   return `<div class="setrow"><div class="sn">${it.name}<small>${it.code||''}</small></div><div class="sq"><button data-d="-1" data-i="${l.i}">−</button><span>${l.q}</span><button data-d="1" data-i="${l.i}">+</button></div><div class="sp">${it.p==null?'—':fmt(pr)+' ج'}</div></div>`;}).join('');
+ const ph=(SET.spl===''?'<div class="setrow na"><div class="sn">السبلونة<small>اختر المقاس من فوق</small></div></div>':'')+(SET.scs===''?'<div class="setrow na"><div class="sn">المقص<small>اختر المقاس من فوق</small></div></div>':'');
  const miss=two?SET_MISSING.map(([n,,q])=>`<div class="setrow na"><div class="sn">${n}<small>غير مضاف بعد في القائمة</small></div><div class="sq"><span>${q}</span></div><div class="sp"></div></div>`).join(''):'';
  const ready=SET.spl!==''&&SET.scs!==''&&SET.cov!=='';
  box.innerHTML=`<h3><span>طقم مفصلي قلاب</span><button id="setx">✕</button></h3>
@@ -808,7 +809,7 @@ function setRender(){
  <label class="setf">مقاس المقص<select id="setscs">${opt(SCS,SET.scs,'اختر المقاس')}</select></label>
  <label class="setf">لون الغطاء<select id="setcov">${covOpt}</select></label>
  <div class="setnote">الكميات قابلة للتعديل بـ + و − قبل الإضافة للسلة، وتقدر تعدلها بعد كده من الأصناف نفسها.</div>
- ${rows}${miss}
+ ${ph}${rows}${miss}
  ${two?'<div class="setnote">الأصناف المطفية في الأسفل لازمة لطقم الضلفتين لكن لسه مش في قائمة الأسعار، هتتطلب بالتليفون.</div>':''}
  <div class="settot"><span>إجمالي الطقم (سعر الجمهور)</span><span>${fmt(tot)} ج</span></div>
  <button id="setadd" ${ready?'':'disabled'}>${ready?'أضف الطقم للسلة':'اختر المقاسين واللون أولاً'}</button>`;
