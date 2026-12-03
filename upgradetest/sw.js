@@ -1,35 +1,19 @@
-const C='geviss-v0.5.1';
+const C='geviss-v0.7';
 const A=['./','index.html','manifest.json','logo.png','icon-180.png','icon-192.png','icon-512.png',
-'img/akh.png',
-'img/akk.png',
-'img/ckk.png',
-'img/cyl.png',
-'img/double.png',
-'img/hm90.png',
-'img/isk.png',
-'img/isp202.png',
-'img/ispm.png',
-'img/ispsur.png',
-'img/ispz.png',
-'img/kdh.png',
-'img/kik.png',
-'img/kk360.png',
-'img/knm.png',
-'img/kpt.png',
-'img/ksm.png',
-'img/mks.png',
-'img/pdp.png',
-'img/pme.png',
-'img/pmebeige.png',
-'img/single.png',
-'img/sks.png',
-'img/sm606.png',
-'img/srg_long.png',
-'img/srg_short.png',
-'img/tmp.png',
-'img/vmk.png',
-'img/wc25.png',
-'img/wc35.png'];
+'icon-192-maskable.png','icon-512-maskable.png',
+'img/akh.png','img/akk.png','img/ckk.png','img/cyl.png','img/double.png','img/hm90.png','img/isk.png',
+'img/isp202.png','img/ispm.png','img/ispsur.png','img/ispz.png','img/kdh.png','img/kik.png',
+'img/kk360.png','img/knm.png','img/kpt.png','img/ksm.png','img/mks.png','img/pdp.png','img/pme.png',
+'img/pmebeige.png','img/single.png','img/sks.png','img/sm606.png','img/srg_long.png','img/srg_short.png',
+'img/tmp.png','img/vmk.png','img/wc25.png','img/wc35.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
-self.addEventListener('fetch',e=>{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(n=>{const cp=n.clone();if(e.request.url.startsWith('http'))caches.open(C).then(c=>c.put(e.request,cp));return n;}).catch(()=>r)));});
+self.addEventListener('fetch',e=>{
+ if(e.request.method!=='GET')return;
+ const url=new URL(e.request.url);
+ if(url.origin===location.origin && (e.request.mode==='navigate' || url.pathname.endsWith('index.html') || url.pathname.endsWith('/'))){
+  e.respondWith(fetch(e.request).then(n=>{const cp=n.clone();caches.open(C).then(c=>c.put('./',cp));return n;}).catch(()=>caches.match('./')));
+  return;
+ }
+ e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(n=>{if(url.origin===location.origin){const cp=n.clone();caches.open(C).then(c=>c.put(e.request,cp));}return n;}).catch(()=>r)));
+});
