@@ -193,14 +193,14 @@ function renderGrid(){
  ITEMS.forEach((it,i)=>{
   if(q && !(it.name.includes(q)||(it.code||'').toLowerCase().includes(q.toLowerCase())))return;
   const c=document.createElement('div');c.className='card';
-  const u=unitOf(i);const n=cartonN(it);const q=(cart[i]&&cart[i].q)||0;
+  const u=unitOf(i);const n=cartonN(it);const cq=(cart[i]&&cart[i].q)||0;
   c.innerHTML=`${it.img?`<img class="pimg" loading="lazy" src="${it.img}" alt="">`:''}
    <div class="name">${it.name}</div>
    ${it.code?`<div class="code">${it.code}</div>`:''}
    ${cartonTxt(it)}
    ${priceTxt(it,u)}
    ${n?`<div class="unit-sw"><button data-u="p" data-i="${i}" class="${u==='p'?'on':''}">قطعة</button><button data-u="c" data-i="${i}" class="${u==='c'?'on':''}">كرتونة</button></div>`:''}
-   <div class="stepper"><button data-a="+" data-i="${i}">+</button><div class="qty" id="q${i}">${q}</div><button data-a="-" data-i="${i}">−</button></div>`;
+   <div class="stepper"><button data-a="+" data-i="${i}">+</button><div class="qty" id="q${i}">${cq}</div><button data-a="-" data-i="${i}">−</button></div>`;
   g.appendChild(c);
  });
 }
