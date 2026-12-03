@@ -167,7 +167,8 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 <header>
 <div class="hrow">
 <img class="logo" src="logo.png" alt="GEVISS">
-<h1>جيفز مصر | الطلبات</h1>
+<h1 style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">جيفز مصر | الطلبات</h1>
+<span id="verTop" style="flex:0 0 auto;font-size:10.5px;font-weight:800;color:#d8d8dc;background:rgba(255,255,255,.14);padding:3px 9px;border-radius:999px;letter-spacing:.2px">الإصدار 6</span>
 <button id="installBtn" hidden>⬇ تثبيت</button>
 </div>
 <div class="srow"><input id="q" type="search" placeholder="🔍 ابحث بالاسم أو الكود…"></div>
@@ -175,7 +176,7 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:9px;color:#b0b0b5;text-align:center;padding:0 10px 90px">الإصدار 5</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 130px">الإصدار 6</div>
 <div id="bar"><div class="cartb">
 <div class="t" id="barTxt">0 صنف — الصافي: —</div>
 <button id="view" disabled>عرض الطلب</button>
@@ -299,13 +300,34 @@ function normStatus(st){const s=String(st||'').trim();
 function stepIdx(st){const i=ORD_STATUSES.indexOf(normStatus(st));return i<0?0:i+1;}
 function nextStatus(st){const s=normStatus(st);const i=ORD_STATUSES.indexOf(s);return i<0?ORD_STATUSES[0]:ORD_STATUSES[Math.min(i+1,ORD_STATUSES.length-1)];}
 const ST_COLOR={};ST_COLOR[ST_RECV]=['#e3f2fd','#1565c0'];ST_COLOR[ST_WORK]=['#fff4e5','#b45309'];ST_COLOR[ST_READY]=['#e8f5e9','#2e7d32'];ST_COLOR[ST_DONE]=['#eceff1','#455a64'];ST_COLOR[ST_CANCEL]=['#fdecec','#c62828'];
-function statusChip(st){const s=normStatus(st);const c=ST_COLOR[s]||ST_COLOR[ST_RECV];return `<span style="font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;background:${c[0]};color:${c[1]};white-space:nowrap">${s}</span>`;}
+function statusChip(st,legacy){if(legacy)return `<span style="font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;background:#eceff1;color:#607d8b;white-space:nowrap">قديم</span>`;const s=normStatus(st);const c=ST_COLOR[s]||ST_COLOR[ST_RECV];return `<span style="font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;background:${c[0]};color:${c[1]};white-space:nowrap">${s}</span>`;}
 function stepperHTML(st){const s=normStatus(st);if(s===ST_CANCEL)return '';const i=stepIdx(s);
  return `<div class="ostep">${ST_STEPS.map((t,k)=>`<div class="ost${k<i?' on':''}${k===i?' cur':''}"><b></b><em>${t}</em></div>`).join('')}</div>`;}
 function newUid(){try{if(crypto&&crypto.randomUUID)return crypto.randomUUID();}catch(e){}
  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return (c==='x'?r:(r&0x3|0x8)).toString(16);});}
 function orderNo(o){const u=(o&&o.uid)||'';return (u?u.replace(/-/g,'').slice(-6):String((o&&o.id)||'').slice(-5)).toUpperCase();}
 function trackURL(uid){return location.origin+location.pathname+'?t='+encodeURIComponent(uid);}
+function removeLocalOrder(id){
+ const ords=loadOrders();const i=ords.findIndex(x=>x.id===id);if(i<0)return false;
+ try{const bk=JSON.parse(localStorage.getItem('gv_removed')||'[]');bk.unshift({at:Date.now(),order:ords[i]});localStorage.setItem('gv_removed',JSON.stringify(bk.slice(0,100)));}catch(e){}
+ ords.splice(i,1);saveOrders(ords);return true;
+}
+function migrateV6(){
+ let ords=loadOrders();if(!ords.length)return;
+ ords.forEach(o=>{if(!o.uid)o.legacy=true;});
+ const seen={};const keep=[];
+ ords.slice().sort((a,b)=>(b.ts||0)-(a.ts||0)).forEach(o=>{
+  const k=[o.net,o.pcs,(o.lines||[]).length,(o.cust&&o.cust.name)||'',new Date(o.ts||0).toISOString().slice(0,10)].join('|');
+  const prev=seen[k];
+  if(prev){
+   if(!prev.uid&&o.uid){const i=keep.indexOf(prev);if(i>=0)keep.splice(i,1);keep.push(o);seen[k]=o;return;}
+   try{const bk=JSON.parse(localStorage.getItem('gv_removed')||'[]');bk.unshift({at:Date.now(),order:prev});localStorage.setItem('gv_removed',JSON.stringify(bk.slice(0,100)));}catch(e){}
+   return;
+  }
+  seen[k]=o;keep.push(o);
+ });
+ saveOrders(keep);
+}
 function saveOrderRecord(rec){const ords=loadOrders();const i=ords.findIndex(x=>x.id===rec.id);if(i>=0)ords[i]=rec;else ords.push(rec);saveOrders(ords);}
 async function refreshMyOrders(){
  try{await syncPendingOrders();}catch(e){}
@@ -413,12 +435,14 @@ function renderOrdersList(g){
   const d=document.createElement('div');d.className='card';d.style.cursor='pointer';
   const dt=new Date(o.ts);
   d.style.gridColumn='1/-1';
-  d.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><div style="font-weight:800;font-size:13px;color:#8a8a8e">طلب #${orderNo(o)}</div>${statusChip(o.status)}</div>
+  d.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><div style="font-weight:800;font-size:13px;color:#8a8a8e">طلب #${orderNo(o)}</div><div style="display:flex;align-items:center;gap:6px">${statusChip(o.status,o.legacy)}<button data-del="${o.id}" title="حذف من سجلي" style="border:0;background:#f1f1f2;color:#8a8a8e;border-radius:8px;padding:3px 9px;font-size:13px;font-weight:800;font-family:inherit;cursor:pointer">✕</button></div></div>
    <div class="name" style="height:auto;font-size:15px">${o.cust&&o.cust.name||'بدون اسم'}</div>
    <div class="code">${dt.toLocaleDateString('ar-EG')} ${dt.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</div>
    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><div class="carton">${o.lines.length} صنف — ${o.pcs} قطعة${o.shared?'':' — لم تتم المشاركة'}</div><div class="price" style="white-space:nowrap">${fmt(o.net)} ج</div></div>
-   ${stepperHTML(o.status)}`;
+   ${o.legacy?'<div class="code" style="color:#b45309;font-weight:800">طلب قديم — مش متسجل على السيرفر، مفيش متابعة لحالته</div>':stepperHTML(o.status)}`;
   d.onclick=()=>{view={page:'od',id:o.id};renderGrid();window.scrollTo(0,0);};
+  const db=d.querySelector('[data-del]');
+  if(db)db.onclick=(ev)=>{ev.stopPropagation();if(!confirm('حذف الطلب من سجل جهازك؟'))return;removeLocalOrder(o.id);renderGrid();};
   g.appendChild(d);
  });
  const rc=document.createElement('div');rc.className='card';rc.style.gridColumn='1/-1';
@@ -446,9 +470,9 @@ function renderOrderDetail(g,id){
  if(!o){g.innerHTML='<div style="grid-column:1/-1;padding:20px;text-align:center">الطلب غير موجود</div>';return;}
  const head=document.createElement('div');head.className='card';head.style.gridColumn='1/-1';
  const dt=new Date(o.ts);
- head.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><div class="name" style="height:auto">${o.cust&&o.cust.name||''}</div>${statusChip(o.status)}</div>
+ head.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><div class="name" style="height:auto">${o.cust&&o.cust.name||''}</div>${statusChip(o.status,o.legacy)}</div>
   <div class="code">طلب #${orderNo(o)} — ${dt.toLocaleDateString('ar-EG')} ${dt.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</div>
-  ${stepperHTML(o.status)}
+  ${o.legacy?'<div class="code" style="color:#b45309;font-weight:800">طلب قديم — مش متسجل على السيرفر، مفيش متابعة لحالته</div>':stepperHTML(o.status)}
   <div class="carton" style="margin-top:6px">تليفون: ${o.cust&&o.cust.phone||'—'}${o.cust&&o.cust.phone2?' — احتياطي: '+o.cust.phone2:''}</div>
   <div class="carton">العنوان: ${o.cust&&o.cust.addr||'—'}</div>
   <div class="carton">الإجمالي: ${fmt(o.sum)} ج${o.disc?` — خصم: ${fmt(o.disc)} ج`:''}</div>
@@ -468,7 +492,7 @@ function renderOrderDetail(g,id){
  };
  head.querySelector('#odDel').onclick=()=>{
   if(!confirm('حذف الطلب من سجل جهازك بس؟ الطلب نفسه بيفضل عند المصنع.'))return;
-  saveOrders(ords.filter(x=>x.id!==id));
+  removeLocalOrder(id);
   view={page:'orders'};renderGrid();
  };
 }
@@ -972,6 +996,7 @@ document.getElementById('aFile').addEventListener('change',async e=>{
  document.getElementById('iosTip').addEventListener('click',e=>{if(e.target.id==='iosTip')e.target.classList.remove('open');});
 })();
 
+try{migrateV6();}catch(e){}
 renderGrid();renderBar();
 // auto-refresh once when a new service worker takes control (cart/customer data persist in localStorage)
 if('serviceWorker' in navigator){let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;location.reload();});}
