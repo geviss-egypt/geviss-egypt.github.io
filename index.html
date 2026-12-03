@@ -223,6 +223,7 @@ function cartonTxt(it){const n=cartonN(it);return `<div class="carton">${n?`ال
 function pathOf(it){
  const s=it.name;
  if(s.includes('زاما'))return ['سكاكات وترباسات وزاما','زاما'];
+ if(s==='ترباس دبل تلت 1 ضلفه')return ['مفصلي قلاب','مفصلات قلاب'];
  if(s.includes('دراع'))return ['دراعات',null];
  if(s.includes('فتح للخارج'))return ['سبلونات','فتح للخارج'];
  if(s.includes('غطاء'))return ['مفصلي قلاب','أغطية'];
