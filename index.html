@@ -112,6 +112,15 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 .arow .acd{color:#8a8a8e;font-size:10px;direction:ltr}
 .arow input{width:90px;padding:7px;font-size:14px;border:1px solid #d4d4d8;border-radius:8px;text-align:center;font-family:inherit}
 .arow input.changed{border-color:#10803c;background:#f0fdf4}
+.otab{flex:1;padding:8px;border:1px solid #e9e9eb;background:#fff;border-radius:999px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;color:#231f20}
+.otab.on{background:#231f20;color:#fff;border-color:#231f20}
+.ostep{display:flex;gap:2px;margin-top:9px}
+.ost{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.ost b{width:9px;height:9px;border-radius:50%;background:#e0e0e4;display:block}
+.ost.on b,.ost.cur b{background:#10803c}
+.ost.cur b{box-shadow:0 0 0 3px rgba(16,128,60,.18)}
+.ost em{font-size:9px;font-style:normal;color:#9a9a9e;text-align:center;line-height:1.25}
+.ost.on em,.ost.cur em{color:#10803c;font-weight:800}
 #aBar{display:flex;gap:8px;padding:10px 14px 16px;align-items:center}
 #aBar button{flex:1;padding:12px;border:0;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;background:#10803c;color:#fff}
 #aBar #aClose{background:#f1f1f2;color:#231f20}
@@ -166,7 +175,7 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:9px;color:#b0b0b5;text-align:center;padding:0 10px 90px">الإصدار 4</div>
+<div id="ver" style="font-size:9px;color:#b0b0b5;text-align:center;padding:0 10px 90px">الإصدار 5</div>
 <div id="bar"><div class="cartb">
 <div class="t" id="barTxt">0 صنف — الصافي: —</div>
 <button id="view" disabled>عرض الطلب</button>
@@ -274,10 +283,53 @@ function pathOf(it){
 const GROUP_STYLE={'سبلونات':['#e8f1fb','#c4dcf3'],'مفصلي قلاب':['#e9f7ee','#c6e7d2'],'سكاكات وترباسات وزاما':['#fdf1e3','#f3d9b8'],'مفصلات':['#f3e8fb','#dec8f0'],'كوالين وتسكيك':['#e3f4f4','#bde3e3'],'دراعات':['#fdf7e0','#f0e2ae'],'عجل':['#fdecec','#f5c8c8'],'أخرى':['#ececf1','#d5d5de']};
 const MAIN_ORDER=['سبلونات','مفصلي قلاب','سكاكات وترباسات وزاما','مفصلات','كوالين وتسكيك','دراعات','عجل','أخرى'];
 let view={page:'cat',g:null,s:null};
-const ORD_STATUSES=['جديد','مؤكد','مسلّم'];
+const ST_RECV='تم استلام الطلب',ST_WORK='تحت التنفيذ',ST_READY='جاهز للتحميل',ST_DONE='تم التسليم',ST_CANCEL='ملغي';
+const ORD_STATUSES=[ST_RECV,ST_WORK,ST_READY,ST_DONE];
+const ST_STEPS=['اتبعت',ST_RECV,ST_WORK,ST_READY,ST_DONE];
 function loadOrders(){try{return JSON.parse(localStorage.getItem('gv_orders')||'[]');}catch(e){return[];}}
 function saveOrders(o){localStorage.setItem('gv_orders',JSON.stringify(o));}
-function statusChip(st){const m={'جديد':'background:#fef3c7;color:#92400e','مؤكد':'background:#e3f2fd;color:#1565c0','مسلّم':'background:#e8f5e9;color:#2e7d32'};return `<span style="font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;${m[st]||m['جديد']}">${st}</span>`;}
+function normStatus(st){const s=String(st||'').trim();
+ if(s===ST_RECV||s===ST_WORK||s===ST_READY||s===ST_DONE||s===ST_CANCEL)return s;
+ if(s==='جديد')return ST_RECV;if(s==='مؤكد')return ST_WORK;if(s==='مسلّم'||s==='مسلم')return ST_DONE;
+ if(/cancel|ملغ/i.test(s))return ST_CANCEL;
+ if(/deliver|تسليم/i.test(s))return ST_DONE;
+ if(/ready|جاهز/i.test(s))return ST_READY;
+ if(/progress|تنفيذ|تصنيع/i.test(s))return ST_WORK;
+ return ST_RECV;}
+function stepIdx(st){const i=ORD_STATUSES.indexOf(normStatus(st));return i<0?0:i+1;}
+function nextStatus(st){const s=normStatus(st);const i=ORD_STATUSES.indexOf(s);return i<0?ORD_STATUSES[0]:ORD_STATUSES[Math.min(i+1,ORD_STATUSES.length-1)];}
+const ST_COLOR={};ST_COLOR[ST_RECV]=['#e3f2fd','#1565c0'];ST_COLOR[ST_WORK]=['#fff4e5','#b45309'];ST_COLOR[ST_READY]=['#e8f5e9','#2e7d32'];ST_COLOR[ST_DONE]=['#eceff1','#455a64'];ST_COLOR[ST_CANCEL]=['#fdecec','#c62828'];
+function statusChip(st){const s=normStatus(st);const c=ST_COLOR[s]||ST_COLOR[ST_RECV];return `<span style="font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;background:${c[0]};color:${c[1]};white-space:nowrap">${s}</span>`;}
+function stepperHTML(st){const s=normStatus(st);if(s===ST_CANCEL)return '';const i=stepIdx(s);
+ return `<div class="ostep">${ST_STEPS.map((t,k)=>`<div class="ost${k<i?' on':''}${k===i?' cur':''}"><b></b><em>${t}</em></div>`).join('')}</div>`;}
+function newUid(){try{if(crypto&&crypto.randomUUID)return crypto.randomUUID();}catch(e){}
+ return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return (c==='x'?r:(r&0x3|0x8)).toString(16);});}
+function orderNo(o){const u=(o&&o.uid)||'';return (u?u.replace(/-/g,'').slice(-6):String((o&&o.id)||'').slice(-5)).toUpperCase();}
+function trackURL(uid){return location.origin+location.pathname+'?t='+encodeURIComponent(uid);}
+function saveOrderRecord(rec){const ords=loadOrders();const i=ords.findIndex(x=>x.id===rec.id);if(i>=0)ords[i]=rec;else ords.push(rec);saveOrders(ords);}
+async function refreshMyOrders(){
+ try{await syncPendingOrders();}catch(e){}
+ const ords=loadOrders();
+ const ids=ords.filter(o=>o.uid).map(o=>o.uid);
+ if(!ids.length)return false;
+ let rows=null;
+ try{
+  const r=await fetch(SUPA_URL+'/rest/v1/rpc/order_status',{method:'POST',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+SUPA_ANON,'Content-Type':'application/json'},body:JSON.stringify({ids})});
+  if(!r.ok)return false;
+  rows=await r.json();
+ }catch(e){return false;}
+ if(!Array.isArray(rows))return false;
+ const by={};rows.forEach(x=>{by[x.id]=x;});
+ let changed=false;
+ ords.forEach(o=>{
+  if(!o.uid)return;
+  const h=by[o.uid];
+  if(h){if(!o.synced){o.synced=true;changed=true;}if(o.status!==h.status){o.status=h.status;changed=true;}if(o.gone){delete o.gone;changed=true;}}
+  else if(o.synced&&!o.gone&&normStatus(o.status)!==ST_CANCEL){o.gone=true;o.goneAt=Date.now();changed=true;}
+ });
+ if(changed)saveOrders(ords);
+ return changed;
+}
 function renderGrid(){
  const q=(document.getElementById('q').value||'').trim();
  const cr=document.getElementById('crumbs');
@@ -287,6 +339,7 @@ function renderGrid(){
   cr.style.display='flex';
   cr.innerHTML=`<button class="back" id="cback">‹ رجوع</button><span>الرئيسية</span><span class="sep">‹</span><span>سجل الطلبات</span>`;
   document.getElementById('cback').onclick=()=>{view={page:'cat',g:null,s:null};renderGrid();window.scrollTo(0,0);};
+  if(Date.now()-odFetchAt>20000&&!odBusy){odBusy=true;refreshMyOrders().then(ch=>{odBusy=false;odFetchAt=Date.now();if(ch)renderGrid();}).catch(()=>{odBusy=false;});}
   renderOrdersList(g);return;
  }
  if(view.page==='od'){
@@ -338,21 +391,54 @@ function renderGrid(){
  renderItems(g,()=>true,fl.map(x=>x.i));
  if(view.g==='مفصلي قلاب')setBtnAdd(g);
 }
+let odTab='all',odFetchAt=0,odBusy=false;
 function renderOrdersList(g){
  g.className='grid';g.innerHTML='';
- const ords=loadOrders().slice().reverse();
- if(!ords.length){g.innerHTML='<div style="grid-column:1/-1;text-align:center;color:#8a8a8e;font-weight:700;padding:30px 10px">لا توجد طلبات محفوظة بعد — الطلبات تتحفظ هنا تلقائيًا بعد المشاركة</div>';return;}
- ords.forEach(o=>{
+ const all=loadOrders().slice().reverse().filter(o=>!o.gone);
+ const wrap=document.createElement('div');
+ wrap.style.cssText='grid-column:1/-1;display:flex;gap:6px;align-items:center';
+ wrap.innerHTML=[['all','الكل'],['active','جاري'],['done','اتسلّم']].map(([k,t])=>`<button data-t="${k}" class="otab${odTab===k?' on':''}">${t}</button>`).join('')
+  +`<button id="odRef" class="otab" style="flex:0 0 44px">↻</button>`;
+ g.appendChild(wrap);
+ wrap.querySelectorAll('.otab[data-t]').forEach(b=>{b.onclick=()=>{odTab=b.dataset.t;renderGrid();};});
+ wrap.querySelector('#odRef').onclick=async()=>{if(odBusy)return;odBusy=true;await refreshMyOrders();odBusy=false;odFetchAt=Date.now();renderGrid();};
+ const list=all.filter(o=>odTab==='all'?true:odTab==='done'?normStatus(o.status)===ST_DONE:normStatus(o.status)!==ST_DONE);
+ if(!list.length){
+  const e=document.createElement('div');
+  e.style.cssText='grid-column:1/-1;text-align:center;color:#8a8a8e;font-weight:700;padding:24px 10px';
+  e.textContent=all.length?'مفيش طلبات في القسم ده':'لا توجد طلبات محفوظة بعد — الطلبات تتحفظ هنا تلقائيًا بعد المشاركة';
+  g.appendChild(e);
+ }
+ list.forEach(o=>{
   const d=document.createElement('div');d.className='card';d.style.cursor='pointer';
   const dt=new Date(o.ts);
   d.style.gridColumn='1/-1';
-  d.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><div style="font-weight:800;font-size:13px;color:#8a8a8e">طلب #${o.id.slice(-5)}</div>${statusChip(o.status)}</div>
-   <div class="name" style="height:auto;font-size:15px">${o.cust.name||'بدون اسم'}</div>
+  d.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><div style="font-weight:800;font-size:13px;color:#8a8a8e">طلب #${orderNo(o)}</div>${statusChip(o.status)}</div>
+   <div class="name" style="height:auto;font-size:15px">${o.cust&&o.cust.name||'بدون اسم'}</div>
    <div class="code">${dt.toLocaleDateString('ar-EG')} ${dt.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</div>
-   <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><div class="carton">${o.lines.length} صنف — ${o.pcs} قطعة${o.shared?'':' — لم تتم المشاركة'}</div><div class="price" style="white-space:nowrap">${fmt(o.net)} ج</div></div>`;
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><div class="carton">${o.lines.length} صنف — ${o.pcs} قطعة${o.shared?'':' — لم تتم المشاركة'}</div><div class="price" style="white-space:nowrap">${fmt(o.net)} ج</div></div>
+   ${stepperHTML(o.status)}`;
   d.onclick=()=>{view={page:'od',id:o.id};renderGrid();window.scrollTo(0,0);};
   g.appendChild(d);
  });
+ const rc=document.createElement('div');rc.className='card';rc.style.gridColumn='1/-1';
+ rc.innerHTML=`<div class="name" style="height:auto;font-size:14px">استرجع طلباتي برقم الموبايل</div>
+  <div class="code">لو غيّرت التليفون — اكتب نفس الرقم اللي طلبت بيه. بيرجّع الحالة والتاريخ وعدد الأصناف والإجمالي بس.</div>
+  <div style="display:flex;gap:6px;margin-top:6px"><input id="odPh" inputmode="tel" placeholder="01xxxxxxxxx" style="flex:1;padding:10px;border:1px solid #d4d4d8;border-radius:9px;font-family:inherit;font-size:15px"><button id="odPhGo" style="background:#231f20;color:#fff;border:0;border-radius:9px;padding:10px 14px;font-weight:800;font-family:inherit">استرجاع</button></div>
+  <div id="odPhOut" style="margin-top:8px"></div>`;
+ g.appendChild(rc);
+ rc.querySelector('#odPhGo').onclick=async()=>{
+  const ph=(rc.querySelector('#odPh').value||'').replace(/[^0-9]/g,'');
+  const out=rc.querySelector('#odPhOut');
+  if(ph.length<9){out.innerHTML='<div style="color:#DC2626;font-weight:800;font-size:12px">اكتب رقم صحيح</div>';return;}
+  out.innerHTML='<div class="code">جارٍ البحث…</div>';
+  try{
+   const r=await fetch(SUPA_URL+'/rest/v1/rpc/order_status_by_phone',{method:'POST',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+SUPA_ANON,'Content-Type':'application/json'},body:JSON.stringify({p_phone:ph})});
+   const rows=await r.json();
+   if(!Array.isArray(rows)||!rows.length){out.innerHTML='<div class="code">مفيش طلبات على الرقم ده</div>';return;}
+   out.innerHTML=rows.map(x=>{const dt=new Date(x.created_at);return `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;border-top:1px dashed #e5e5e5;padding-top:6px;margin-top:6px"><div><div style="font-weight:800;font-size:13px">طلب #${String(x.no).padStart(3,'0')}</div><div class="code">${dt.toLocaleDateString('ar-EG')} ${dt.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})} — ${x.lines} صنف</div></div><div style="text-align:left"><div class="price" style="white-space:nowrap">${x.net!=null?fmt(x.net)+' ج':''}</div>${statusChip(x.status)}</div></div>`;}).join('');
+  }catch(e){out.innerHTML='<div style="color:#DC2626;font-weight:800;font-size:12px">مشكلة في الاتصال</div>';}
+ };
 }
 function renderOrderDetail(g,id){
  g.className='grid';g.innerHTML='';
@@ -360,16 +446,16 @@ function renderOrderDetail(g,id){
  if(!o){g.innerHTML='<div style="grid-column:1/-1;padding:20px;text-align:center">الطلب غير موجود</div>';return;}
  const head=document.createElement('div');head.className='card';head.style.gridColumn='1/-1';
  const dt=new Date(o.ts);
- head.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><div class="name" style="height:auto">${o.cust.name||''}</div>${statusChip(o.status)}</div>
-  <div class="code">${dt.toLocaleDateString('ar-EG')} ${dt.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</div>
-  <div class="carton">تليفون: ${o.cust.phone||'—'}${o.cust.phone2?' — احتياطي: '+o.cust.phone2:''}</div>
-  <div class="carton">العنوان: ${o.cust.addr||'—'}</div>
+ head.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><div class="name" style="height:auto">${o.cust&&o.cust.name||''}</div>${statusChip(o.status)}</div>
+  <div class="code">طلب #${orderNo(o)} — ${dt.toLocaleDateString('ar-EG')} ${dt.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</div>
+  ${stepperHTML(o.status)}
+  <div class="carton" style="margin-top:6px">تليفون: ${o.cust&&o.cust.phone||'—'}${o.cust&&o.cust.phone2?' — احتياطي: '+o.cust.phone2:''}</div>
+  <div class="carton">العنوان: ${o.cust&&o.cust.addr||'—'}</div>
   <div class="carton">الإجمالي: ${fmt(o.sum)} ج${o.disc?` — خصم: ${fmt(o.disc)} ج`:''}</div>
   <div class="price">${fmt(o.net)} ج <span class="unit">الصافي (سعر الجمهور)</span></div>
   <div style="display:flex;gap:6px;margin-top:4px">
    <button id="odShare" style="flex:1;background:#10803c;color:#fff;border:0;border-radius:9px;padding:9px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit">مشاركة تانية</button>
-   <button id="odStatus" style="flex:1;background:#231f20;color:#fff;border:0;border-radius:9px;padding:9px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit">تغيير الحالة</button>
-   <button id="odDel" style="background:#f1f1f2;color:#DC2626;border:0;border-radius:9px;padding:9px 12px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit">حذف</button>
+   <button id="odDel" style="background:#f1f1f2;color:#DC2626;border:0;border-radius:9px;padding:9px 12px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit">حذف من سجلي</button>
   </div>`;
  g.appendChild(head);
  o.lines.forEach(l=>{
@@ -378,17 +464,10 @@ function renderOrderDetail(g,id){
   g.appendChild(d);
  });
  head.querySelector('#odShare').onclick=async()=>{
-  const text=orderTextFromRecord(o);
-  if(navigator.share){try{await navigator.share({title:'طلب جيفز مصر',text});o.shared=true;saveOrders(ords);renderGrid();}catch(e){}}
-  else{try{await navigator.clipboard.writeText(text);alert('تم نسخ الطلب — الصقه في واتساب');o.shared=true;saveOrders(ords);renderGrid();}catch(e){alert(text);}}
- };
- head.querySelector('#odStatus').onclick=()=>{
-  const i=ORD_STATUSES.indexOf(o.status);
-  o.status=ORD_STATUSES[(i+1)%ORD_STATUSES.length];
-  saveOrders(ords);renderGrid();
+  await shareOrderText(o);renderGrid();
  };
  head.querySelector('#odDel').onclick=()=>{
-  if(!confirm('حذف هذا الطلب من السجل؟'))return;
+  if(!confirm('حذف الطلب من سجل جهازك بس؟ الطلب نفسه بيفضل عند المصنع.'))return;
   saveOrders(ords.filter(x=>x.id!==id));
   view={page:'orders'};renderGrid();
  };
@@ -505,34 +584,77 @@ document.getElementById('back1').onclick=()=>{document.getElementById('step2').s
 document.getElementById('close1').onclick=()=>document.getElementById('modal').classList.remove('open');
 document.getElementById('close').onclick=()=>document.getElementById('modal').classList.remove('open');
 document.getElementById('clear').onclick=()=>{for(const k in cart)delete cart[k];discPct=0;save();renderGrid();document.getElementById('modal').classList.remove('open');};
-function recordOrder(shared){
- const t=totals();if(!t.cnt)return;
+function buildOrderRecord(){
+ const t=totals();if(!t.cnt)return null;
  const lines=[];
  for(const k in cart){const e=cart[k];if(!e||!e.q)continue;const it=ITEMS[k];const up=uprice(it,e.u);
   lines.push({name:it.name,label:unitQtyLabel(it,e.q,e.u),total:up!=null?up*e.q:null});}
- const ords=loadOrders();
- const rec={id:'o'+Date.now(),ts:Date.now(),cust:custInfo(),lines,pcs:t.pcs,sum:t.sum,discPct,disc:t.disc,net:t.net,status:'جديد',shared};
- ords.push(rec);
- saveOrders(ords);
- pushOrder(rec);
+ return {id:'o'+Date.now(),uid:newUid(),ts:Date.now(),cust:custInfo(),lines,pcs:t.pcs,sum:t.sum,discPct,disc:t.disc,net:t.net,status:ST_RECV,shared:false,synced:false};
 }
 async function pushOrder(o){
- try{await fetch(SUPA_URL+'/rest/v1/orders',{method:'POST',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+SUPA_ANON,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({status:o.status,payload:o})});}catch(e){}
+ if(!o||!o.uid)return false;
+ try{
+  const r=await fetch(SUPA_URL+'/rest/v1/orders',{method:'POST',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+SUPA_ANON,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({id:o.uid,status:normStatus(o.status),payload:o})});
+  if(r.ok||r.status===409){o.synced=true;saveOrderRecord(o);return true;}
+ }catch(e){}
+ return false;
 }
-document.getElementById('share').onclick=async()=>{
+async function syncPendingOrders(){
+ const ords=loadOrders();let n=0;
+ for(const o of ords){if(!o.synced&&o.uid){if(await pushOrder(o))n++;}}
+ return n;
+}
+function orderShareText(rec){
+ let text=orderTextFromRecord(rec);
+ if(rec.uid)text+='\n------------------------------\nتابع حالة طلبك من اللينك ده:\n'+trackURL(rec.uid);
+ return text;
+}
+async function shareOrderText(rec){
+ const text=orderShareText(rec);
+ if(navigator.share){try{await navigator.share({title:'طلب جيفز مصر',text});rec.shared=true;saveOrderRecord(rec);return true;}catch(e){return false;}}
+ try{await navigator.clipboard.writeText(text);alert('تم نسخ الطلب — الصقه في واتساب');rec.shared=true;saveOrderRecord(rec);return true;}catch(e){alert(text);return false;}
+}
+function showSent(rec,ok){
+ const old=document.getElementById('sntov');if(old)old.remove();
+ const ov=document.createElement('div');ov.id='sntov';
+ ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:90;display:flex;align-items:flex-end';
+ const dt=new Date(rec.ts);
+ ov.innerHTML=`<div style="background:#fff;width:100%;border-radius:16px 16px 0 0;padding:16px 14px 22px;max-height:92vh;overflow:auto">
+  <div style="text-align:center"><span style="display:inline-flex;width:46px;height:46px;border-radius:50%;align-items:center;justify-content:center;font-size:26px;font-weight:800;background:${ok?'#e8f5e9':'#fff4e5'};color:${ok?'#10803c':'#b45309'}">${ok?'✓':'!'}</span></div>
+  <div style="text-align:center;font-weight:800;font-size:17px;margin-top:6px">${ok?'تم استلام طلبك':'الطلب اتحفظ على جهازك'}</div>
+  <div style="text-align:center;font-weight:800;font-size:12px;color:#8a8a8e;margin-top:3px">طلب #${orderNo(rec)} — ${dt.toLocaleDateString('ar-EG')} ${dt.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</div>
+  ${ok?`<div style="display:flex;justify-content:center;margin-top:10px">${statusChip(rec.status)}</div>${stepperHTML(rec.status)}`
+      :`<div style="text-align:center;font-size:12px;font-weight:700;color:#b45309;margin-top:8px;line-height:1.7">مفيش اتصال بالسيرفر دلوقتي.<br>الطلب محفوظ ومش هيضيع — اضغط «إرسال تاني» لما النت يرجع.</div>`}
+  <div style="display:flex;gap:8px;margin-top:14px">
+   <button id="sntShare" style="flex:1;background:#10803c;color:#fff;border:0;border-radius:10px;padding:12px;font-size:14px;font-weight:800;font-family:inherit">إرسال نسخة على واتساب</button>
+   <button id="sntOk" style="flex:0 0 84px;background:#f1f1f2;color:#231f20;border:0;border-radius:10px;padding:12px;font-size:14px;font-weight:800;font-family:inherit">تم</button>
+  </div>
+  ${ok?'':'<button id="sntRetry" style="width:100%;margin-top:8px;background:#231f20;color:#fff;border:0;border-radius:10px;padding:12px;font-size:14px;font-weight:800;font-family:inherit">إرسال تاني</button>'}
+ </div>`;
+ document.body.appendChild(ov);
+ ov.querySelector('#sntOk').onclick=()=>ov.remove();
+ ov.querySelector('#sntShare').onclick=async()=>{await shareOrderText(rec);};
+ const rt=ov.querySelector('#sntRetry');
+ if(rt)rt.onclick=async()=>{rt.textContent='جارٍ الإرسال…';rt.disabled=true;const ok2=await pushOrder(rec);ov.remove();showSent(rec,ok2);};
+}
+async function sendOrder(){
+ if(window._sending)return;
  const miss=validateCust();if(miss){alert('من فضلك أكمل بيانات صاحب الطلب:\n'+miss);return;}
- const text=orderText();
- let shared=false;
- if(navigator.share){try{await navigator.share({title:'طلب جيفز مصر',text});shared=true;}catch(e){}}
- else{try{await navigator.clipboard.writeText(text);shared=true;alert('تم نسخ الطلب — الصقه في واتساب');}catch(e){alert(text);}}
- recordOrder(shared);
- if(shared){
-  for(const k in cart)delete cart[k];discPct=0;save();
-  document.getElementById('modal').classList.remove('open');
-  document.getElementById('step2').style.display='none';document.getElementById('step1').style.display='flex';
-  view={page:'orders'};renderGrid();window.scrollTo(0,0);
- }
-};
+ const rec=buildOrderRecord();if(!rec)return;
+ window._sending=true;
+ const btn=document.getElementById('share');const oldTxt=btn.textContent;
+ btn.textContent='جارٍ إرسال الطلب…';btn.disabled=true;
+ saveOrderRecord(rec);
+ const ok=await pushOrder(rec);
+ window._sending=false;btn.textContent=oldTxt;btn.disabled=false;
+ for(const k in cart)delete cart[k];discPct=0;save();
+ document.getElementById('modal').classList.remove('open');
+ document.getElementById('step2').style.display='none';document.getElementById('step1').style.display='flex';
+ odFetchAt=Date.now();
+ view={page:'orders'};renderGrid();window.scrollTo(0,0);
+ showSent(rec,ok);
+}
+document.getElementById('share').onclick=async()=>{await sendOrder();};
 
 // ===== Supabase price store =====
 const SUPA_URL='https://zeaatjgjlgwydzrxfmzn.supabase.co';
@@ -677,37 +799,119 @@ function setAMode(m){aMode=m;
 document.getElementById('aTabP').onclick=()=>setAMode('prices');
 document.getElementById('aTabO').onclick=()=>setAMode('orders');
 document.getElementById('aRef').onclick=()=>{if(aMode==='orders')fetchOrdersAdmin();else renderAdmin();};
-let adminOrders=[];
+let adminOrders=[],aArchive=[],aFilter='all',aBusy=false;
+function aToast(msg){
+ const m=document.getElementById('aMsg');if(!m)return;
+ m.textContent=msg;m.style.cssText='position:fixed;bottom:70px;left:12px;right:12px;background:#231f20;color:#fff;padding:10px;border-radius:10px;text-align:center;font-weight:700;z-index:70';
+ clearTimeout(window._aT);window._aT=setTimeout(()=>{m.textContent='';m.style.cssText='';},3500);
+}
 async function fetchOrdersAdmin(){
  const L=document.getElementById('aList');
  L.innerHTML='<div style="text-align:center;color:#8a8a8e;padding:24px;font-weight:700">جارٍ تحميل الطلبات الواردة…</div>';
+ const h={apikey:SUPA_ANON,Authorization:'Bearer '+adminTok};
  try{
-  const r=await fetch(SUPA_URL+'/rest/v1/orders?select=id,created_at,status,payload&order=created_at.desc&limit=100',{headers:{apikey:SUPA_ANON,Authorization:'Bearer '+adminTok}});
-  if(!r.ok){L.innerHTML='<div style="text-align:center;color:#DC2626;padding:24px;font-weight:700">فشل التحميل — سجل دخول تاني</div>';return;}
-  adminOrders=await r.json();
+  const [r1,r2]=await Promise.all([
+   fetch(SUPA_URL+'/rest/v1/orders?select=id,created_at,status,payload,archived_at&archived_at=is.null&order=created_at.desc&limit=100',{headers:h}),
+   fetch(SUPA_URL+'/rest/v1/orders?select=id,created_at,status,payload,archived_at&archived_at=not.is.null&order=archived_at.desc&limit=200',{headers:h})
+  ]);
+  if(!r1.ok){L.innerHTML='<div style="text-align:center;color:#DC2626;padding:24px;font-weight:700">فشل التحميل — سجل دخول تاني</div>';return;}
+  adminOrders=await r1.json();
+  aArchive=r2.ok?await r2.json():[];
  }catch(e){L.innerHTML='<div style="text-align:center;color:#DC2626;padding:24px;font-weight:700">مشكلة في الاتصال</div>';return;}
+ await purgeOldArchive();
  renderOrdersAdmin();
+}
+async function purgeOldArchive(){
+ const cut=Date.now()-30*864e5;
+ const old=aArchive.filter(o=>o.archived_at&&Date.parse(o.archived_at)<cut);
+ if(!old.length)return;
+ try{
+  const r=await fetch(SUPA_URL+'/rest/v1/orders?archived_at=lt.'+encodeURIComponent(new Date(cut).toISOString()),{method:'DELETE',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+adminTok,Prefer:'return=representation'}});
+  if(r.ok){const gone=await r.json();aArchive=aArchive.filter(o=>!(o.archived_at&&Date.parse(o.archived_at)<cut));aToast('اتمسح '+gone.length+' طلب عدّى عليه 30 يوم في الأرشيف');}
+ }catch(e){}
+}
+async function patchOrder(id,body){
+ try{const r=await fetch(SUPA_URL+'/rest/v1/orders?id=eq.'+id,{method:'PATCH',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+adminTok,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(body)});return r.ok;}catch(e){return false;}
+}
+async function deleteOrderHard(id){
+ try{const r=await fetch(SUPA_URL+'/rest/v1/orders?id=eq.'+id,{method:'DELETE',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+adminTok,Prefer:'return=minimal'}});return r.ok;}catch(e){return false;}
+}
+function orderDetailsHTML(p){
+ return (p.lines||[]).map(l=>`• ${l.name} × ${l.label}${l.total!=null?' = '+fmt(l.total)+' ج':''}`).join('<br>')
+  +(p.cust&&p.cust.addr?'<br>العنوان: '+p.cust.addr:'')+(p.cust&&p.cust.phone2?'<br>تليفون احتياطي: '+p.cust.phone2:'')
+  +(p.disc>0?'<br>الخصم: '+fmt(p.disc)+' ج':'');
 }
 function renderOrdersAdmin(){
  const L=document.getElementById('aList');L.innerHTML='';
- if(!adminOrders.length){L.innerHTML='<div style="text-align:center;color:#8a8a8e;padding:24px;font-weight:700">لا توجد طلبات واردة بعد</div>';return;}
- adminOrders.forEach(o=>{
+ const chips=[['all','الكل'],['recv',ST_RECV],['work',ST_WORK],['ready',ST_READY],['done',ST_DONE],['arch','الأرشيف']];
+ const cw=document.createElement('div');cw.style.cssText='display:flex;gap:6px;flex-wrap:wrap;padding:6px 0 10px';
+ cw.innerHTML=chips.map(([k,t])=>`<button data-f="${k}" class="otab${aFilter===k?' on':''}" style="flex:0 0 auto;padding:7px 12px">${t}</button>`).join('')
+  +(aFilter==='arch'?'<button id="aClear" style="flex:0 0 auto;padding:7px 12px;border:0;border-radius:999px;background:#DC2626;color:#fff;font-size:12px;font-weight:800;font-family:inherit">مسح الأرشيف نهائيًا</button>':'');
+ L.appendChild(cw);
+ cw.querySelectorAll('.otab[data-f]').forEach(b=>{b.onclick=()=>{aFilter=b.dataset.f;renderOrdersAdmin();};});
+ const cl=cw.querySelector('#aClear');
+ if(cl)cl.onclick=async()=>{
+  const n=aArchive.length;if(!n){aToast('الأرشيف فاضي');return;}
+  if(!confirm('هيتمسح '+n+' طلب من الأرشيف نهائيًا — مش قابل للتراجع. متأكد؟'))return;
+  if(!confirm('تأكيد أخير: هيتحذف '+n+' طلب فعلًا ونهائيًا.'))return;
+  try{
+   const r=await fetch(SUPA_URL+'/rest/v1/orders?archived_at=not.is.null',{method:'DELETE',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+adminTok,Prefer:'return=representation'}});
+   if(!r.ok)throw new Error('HTTP '+r.status);
+   const gone=await r.json();aArchive=[];aToast('اتمسح '+gone.length+' طلب من الأرشيف');renderOrdersAdmin();
+  }catch(e){aToast('تعذّر المسح: '+(e.message||e));}
+ };
+ let list=[];
+ if(aFilter==='arch')list=aArchive;
+ else if(aFilter==='all')list=adminOrders;
+ else if(aFilter==='recv')list=adminOrders.filter(o=>normStatus(o.status)===ST_RECV);
+ else if(aFilter==='work')list=adminOrders.filter(o=>normStatus(o.status)===ST_WORK);
+ else if(aFilter==='ready')list=adminOrders.filter(o=>normStatus(o.status)===ST_READY);
+ else if(aFilter==='done')list=adminOrders.filter(o=>normStatus(o.status)===ST_DONE);
+ if(!list.length){const e=document.createElement('div');e.style.cssText='text-align:center;color:#8a8a8e;padding:24px;font-weight:700';e.textContent=aFilter==='arch'?'الأرشيف فاضي':'لا توجد طلبات في القسم ده';L.appendChild(e);return;}
+ list.forEach(o=>{
   const p=o.payload||{};const dt=new Date(o.created_at);
   const d=document.createElement('div');d.className='orow';
-  const det=(p.lines||[]).map(l=>`• ${l.name} × ${l.label}${l.total!=null?' = '+fmt(l.total)+' ج':''}`).join('<br>')
-   +(p.cust&&p.cust.addr?'<br>العنوان: '+p.cust.addr:'')+(p.cust&&p.cust.phone2?'<br>تليفون احتياطي: '+p.cust.phone2:'')
-   +(p.disc>0?'<br>الخصم: '+fmt(p.disc)+' ج':'');
+  const isArch=!!o.archived_at;
+  const archDays=isArch?Math.max(0,30-Math.floor((Date.now()-Date.parse(o.archived_at))/864e5)):0;
   d.innerHTML=`<div class="orow-top"><div class="oname">${p.cust&&p.cust.name||'بدون اسم'}</div><span class="ochip">${statusChip(o.status)}</span></div>
    <div class="ocode">${dt.toLocaleDateString('ar-EG')} ${dt.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}${p.cust&&p.cust.phone?' — '+p.cust.phone:''}</div>
-   <div style="display:flex;justify-content:space-between;align-items:center"><div class="ocode">${(p.lines||[]).length} صنف — ${p.pcs||0} قطعة</div><div class="oprice">${p.net!=null?fmt(p.net)+' ج':''}</div></div>
-   <div class="odetails" style="display:none">${det}</div>`;
+   <div style="display:flex;justify-content:space-between;align-items:center"><div class="ocode">${(p.lines||[]).length} صنف — ${p.pcs||0} قطعة${isArch?' — باقي '+archDays+' يوم في الأرشيف':''}</div><div class="oprice">${p.net!=null?fmt(p.net)+' ج':''}</div></div>
+   <div class="odetails" style="display:none">${orderDetailsHTML(p)}</div>`;
   d.querySelector('.orow-top').onclick=()=>{const x=d.querySelector('.odetails');x.style.display=x.style.display==='none'?'block':'none';};
   d.querySelector('.ochip').onclick=async e=>{
    e.stopPropagation();
-   const i=ORD_STATUSES.indexOf(o.status);o.status=ORD_STATUSES[(i+1)%ORD_STATUSES.length];
-   try{await fetch(SUPA_URL+'/rest/v1/orders?id=eq.'+o.id,{method:'PATCH',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+adminTok,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({status:o.status})});}catch(err){}
-   renderOrdersAdmin();
+   if(isArch)return;
+   const nx=nextStatus(o.status);
+   if(nx===normStatus(o.status)){aToast('الطلب خلص خلاص — انقله للأرشيف');return;}
+   o.status=nx;
+   if(await patchOrder(o.id,{status:nx})){aToast('الحالة بقت: '+nx);renderOrdersAdmin();}
+   else aToast('مش عارف أغيّر الحالة — جرّب تحديث');
   };
+  const bar=document.createElement('div');bar.style.cssText='display:flex;gap:6px;margin-top:6px;flex-wrap:wrap';
+  if(isArch){
+   bar.innerHTML=`<button data-a="restore" style="padding:7px 10px;border:0;border-radius:8px;background:#10803c;color:#fff;font-size:12px;font-weight:800;font-family:inherit">استرجاع</button>
+    <button data-a="hard" style="padding:7px 10px;border:0;border-radius:8px;background:#fdecec;color:#c62828;font-size:12px;font-weight:800;font-family:inherit">حذف نهائي</button>`;
+  }else{
+   bar.innerHTML=`<button data-a="archive" style="padding:7px 10px;border:0;border-radius:8px;background:#f1f1f2;color:#231f20;font-size:12px;font-weight:800;font-family:inherit">أرشفة</button>
+    <button data-a="cancel" style="padding:7px 10px;border:0;border-radius:8px;background:#fdecec;color:#c62828;font-size:12px;font-weight:800;font-family:inherit">إلغاء الطلب</button>`;
+  }
+  bar.onclick=async e=>{
+   const b=e.target.closest('button');if(!b)return;e.stopPropagation();
+   const act=b.dataset.a;
+   if(act==='archive'){
+    if(!confirm('أرشفة الطلب؟ هيفضل في الأرشيف 30 يوم وبعدها يتمسح لوحده.'))return;
+    if(await patchOrder(o.id,{archived_at:new Date().toISOString()})){aToast('اتنقل للأرشيف');fetchOrdersAdmin();}else aToast('تعذّرت الأرشفة');
+   }else if(act==='restore'){
+    if(await patchOrder(o.id,{archived_at:null})){aToast('رجع للقايمة');fetchOrdersAdmin();}else aToast('تعذّر الاسترجاع');
+   }else if(act==='hard'){
+    if(!confirm('حذف الطلب نهائيًا؟ مش قابل للتراجع.'))return;
+    if(await deleteOrderHard(o.id)){aToast('اتحذف نهائيًا');fetchOrdersAdmin();}else aToast('تعذّر الحذف');
+   }else if(act==='cancel'){
+    if(!confirm('إلغاء الطلب؟ العميل هيشوف «ملغي».'))return;
+    if(await patchOrder(o.id,{status:ST_CANCEL})){o.status=ST_CANCEL;aToast('اتلغى');renderOrdersAdmin();}else aToast('تعذّر الإلغاء');
+   }
+  };
+  d.appendChild(bar);
   L.appendChild(d);
  });
 }
@@ -847,6 +1051,30 @@ function setBtnAdd(g){
  const b=document.createElement('button');b.className='setbtn';b.textContent='طقم مفصلي قلاب — اطلب الطقم كامل';
  b.onclick=setOpen;g.insertBefore(b,g.firstChild);
 }
+
+async function openTrack(){
+ let uid='';
+ try{uid=new URLSearchParams(location.search).get('t')||'';}catch(e){}
+ if(!uid)return;
+ const ov=document.createElement('div');ov.id='trov';
+ ov.style.cssText='position:fixed;inset:0;background:#f6f6f7;z-index:80;overflow:auto;padding:16px';
+ ov.innerHTML='<div style="max-width:420px;margin:0 auto"><div class="card" id="trCard" style="padding:14px;text-align:center;font-weight:700;color:#8a8a8e">جارٍ تحميل حالة الطلب…</div><button id="trBack" style="width:100%;margin-top:10px;padding:12px;border:0;border-radius:10px;font-weight:800;font-family:inherit;background:#231f20;color:#fff">المتجر</button></div>';
+ document.body.appendChild(ov);
+ ov.querySelector('#trBack').onclick=()=>{try{history.replaceState(null,'',location.pathname);}catch(e){}ov.remove();};
+ const card=ov.querySelector('#trCard');
+ try{
+  const r=await fetch(SUPA_URL+'/rest/v1/rpc/order_status',{method:'POST',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+SUPA_ANON,'Content-Type':'application/json'},body:JSON.stringify({ids:[uid]})});
+  const rows=await r.json();
+  if(!Array.isArray(rows)||!rows.length){card.innerHTML='<div style="font-weight:800;padding:10px">الطلب غير موجود أو اتشال</div>';return;}
+  const o=rows[0];const dt=new Date(o.created_at);
+  card.style.textAlign='right';card.style.color='inherit';
+  card.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><div style="font-weight:800;font-size:14px">طلب #${uid.replace(/-/g,'').slice(-6).toUpperCase()}</div>${statusChip(o.status)}</div>
+   <div class="code">${dt.toLocaleDateString('ar-EG')} ${dt.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</div>
+   <div class="carton">${o.lines} صنف — الإجمالي ${o.net!=null?fmt(o.net)+' ج':'—'}</div>
+   ${stepperHTML(o.status)}`;
+ }catch(e){card.innerHTML='<div style="font-weight:800;padding:10px;color:#DC2626">مشكلة في الاتصال — جرّب تاني</div>';}
+}
+if(/[?&]t=/.test(location.search)){try{openTrack();}catch(e){}}
 </script>
 </body>
 </html>
