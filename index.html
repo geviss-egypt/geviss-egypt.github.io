@@ -57,6 +57,29 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 #pfoot{font-size:10px;color:#8a8a8e;text-align:center;padding:12px 10px 4px;font-weight:400}
 #bar button{background:#DC2626;color:#fff;border:0;border-radius:9px;padding:8px 16px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;flex-shrink:0}
 #bar button:disabled{background:#bbb}
+#bar .cartico{position:relative;background:#231f20;color:#fff;border:0;border-radius:10px;width:44px;height:38px;font-size:19px;cursor:pointer;flex-shrink:0;font-family:inherit;padding:0}
+#cartBadge{position:absolute;top:-6px;left:-6px;min-width:19px;height:19px;border-radius:999px;background:#DC2626;color:#fff;font-size:11px;font-weight:800;display:none;align-items:center;justify-content:center;padding:0 4px;border:2px solid #fff}
+.addbtn{margin-top:auto;width:100%;background:#B12704;color:#fff;border:0;border-radius:10px;padding:10px 6px;font-size:13px;font-weight:800;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.addbtn:active{opacity:.85}
+.crow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border-radius:12px;padding:9px 10px;box-shadow:0 1px 4px rgba(0,0,0,.08);grid-column:1/-1}
+.crowbot{flex:1 0 100%;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px;padding-top:7px;border-top:1px solid #f0f0f2}
+.crow img{width:56px;height:56px;object-fit:contain;background:#f7f7f8;border-radius:9px;flex-shrink:0}
+.crow .ci2{flex:1;min-width:0}
+.crow .cnm{font-size:13px;font-weight:800;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.crow .csub{font-size:11px;color:#6B7A8C;margin-top:2px}
+.crow .cpr{font-size:13px;font-weight:800;color:#B12704;white-space:nowrap}
+.crow .cst{display:flex;align-items:center;border:1px solid #d4d4d8;border-radius:9px;overflow:hidden;flex-shrink:0}
+.crow .cst button{width:32px;height:32px;border:0;background:#231f20;color:#fff;font-size:17px;cursor:pointer;font-family:inherit}
+.crow .cst .q{min-width:30px;text-align:center;font-weight:800;font-size:14px}
+.crow .cdel{background:#f1f1f2;color:#B12704;border:0;border-radius:9px;height:32px;padding:0 12px;font-size:12.5px;font-weight:800;cursor:pointer;flex-shrink:0;font-family:inherit}
+.carttot{grid-column:1/-1;background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.carttot .tr{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;color:#444}
+.carttot .tr.f{font-size:16px;font-weight:800;color:#231f20;border-top:2px solid #231f20;margin-top:6px;padding-top:8px}
+.cartacts{grid-column:1/-1;display:flex;gap:8px}
+.cartacts button{flex:1;border:0;border-radius:12px;padding:13px;font-size:15px;font-weight:800;font-family:inherit;cursor:pointer}
+#goCheck{background:#B12704;color:#fff}
+#emptyCart{background:#f1f1f2;color:#231f20;flex:0 0 108px;font-size:13px}
+.gvtoast{position:fixed;bottom:96px;left:12px;right:12px;background:#231f20;color:#fff;padding:11px;border-radius:12px;text-align:center;z-index:60;font-weight:800;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:20}
 #modal.open{display:flex;align-items:flex-end}
 .sheet{background:#fff;width:100%;max-height:88vh;border-radius:16px 16px 0 0;display:flex;flex-direction:column}
@@ -171,7 +194,7 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 <div class="hrow">
 <img class="logo" src="logo.png" alt="GEVISS">
 <h1 style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">جيفز مصر | الطلبات</h1>
-<span id="verTop" style="flex:0 0 auto;font-size:10.5px;font-weight:800;color:#d8d8dc;background:rgba(255,255,255,.14);padding:3px 9px;border-radius:999px;letter-spacing:.2px">الإصدار 7</span>
+<span id="verTop" style="flex:0 0 auto;font-size:10.5px;font-weight:800;color:#d8d8dc;background:rgba(255,255,255,.14);padding:3px 9px;border-radius:999px;letter-spacing:.2px">الإصدار 8</span>
 <button id="installBtn" hidden>⬇ تثبيت</button>
 </div>
 <div class="srow"><input id="q" type="search" placeholder="🔍 ابحث بالاسم أو الكود…"></div>
@@ -179,10 +202,11 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 130px">الإصدار 7</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 130px">الإصدار 8</div>
 <div id="bar"><div class="cartb">
+<button id="cartBtn" class="cartico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="9" cy="20" r="1.7"/><circle cx="18" cy="20" r="1.7"/><path d="M2.5 3.5h2.8l2.3 11.5h11.6L21.5 7.5H6.2"/></svg><span id="cartBadge">0</span></button>
 <div class="t" id="barTxt">0 صنف — الصافي: —</div>
-<button id="view" disabled>عرض الطلب</button>
+<button id="view" disabled>السلة</button>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -376,6 +400,13 @@ function renderGrid(){
   document.getElementById('cbOrders').onclick=()=>{view={page:'orders'};renderGrid();window.scrollTo(0,0);};
   renderOrderDetail(g,view.id);return;
  }
+ if(view.page==='cart'){
+  cr.style.display='flex';
+  cr.innerHTML=`<button class="back" id="cback">‹ رجوع</button><span class="cb" id="cbHome">الرئيسية</span><span class="sep">‹</span><span class="cbcur">السلة</span>`;
+  document.getElementById('cback').onclick=()=>{view={page:'cat',g:null,s:null};renderGrid();window.scrollTo(0,0);};
+  document.getElementById('cbHome').onclick=()=>{view={page:'cat',g:null,s:null};renderGrid();window.scrollTo(0,0);};
+  renderCartPage(g);return;
+ }
  if(!view.g){
   cr.style.display='none';g.className='gcards';g.innerHTML='';
   MAIN_ORDER.forEach(m=>{
@@ -531,7 +562,7 @@ function renderItems(g,filterFn,order){
    ${cartonTxt(it)}
    ${priceTxt(it,u)}
    ${n?`<div class="unit-sw"><button data-u="p" data-i="${i}" class="${u==='p'?'on':''}">قطعة</button><button data-u="c" data-i="${i}" class="${u==='c'?'on':''}">كرتونة</button></div>`:'<div class="unit-sw"><button class="on" style="pointer-events:none">قطعة فقط</button></div>'}
-   <div class="stepper"><button data-a="+" data-i="${i}">+</button><div class="qty" id="q${i}">${cq}</div><button data-a="-" data-i="${i}">−</button></div>`;
+   ${cq>0?`<div class="stepper"><button data-a="+" data-i="${i}">+</button><div class="qty" id="q${i}">${cq}</div><button data-a="-" data-i="${i}">−</button></div>`:`<button class="addbtn" data-a="+" data-i="${i}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="9" cy="20" r="1.7"/><circle cx="18" cy="20" r="1.7"/><path d="M2.5 3.5h2.8l2.3 11.5h11.6L21.5 7.5H6.2"/></svg> إضافة للسلة</button>`}`;
   g.appendChild(c);
  });
 }
@@ -544,7 +575,49 @@ function totals(){
 function renderBar(){
  const t=totals();
  document.getElementById('barTxt').textContent=t.cnt?`${t.cnt} صنف (${t.pcs} قطعة) — الصافي: ${fmt(t.net)} ج`:'السلة فارغة — اختر الكميات';
+ const bd=document.getElementById('cartBadge');
+ if(bd){bd.textContent=t.cnt;bd.style.display=t.cnt?'flex':'none';}
  document.getElementById('view').disabled=t.cnt===0;
+}
+function toast(msg){
+ const t=document.createElement('div');t.className='gvtoast';t.textContent=msg;
+ document.body.appendChild(t);setTimeout(()=>t.remove(),2200);
+}
+function renderCartPage(g){
+ g.className='grid';g.innerHTML='';
+ const t=totals();
+ if(!t.cnt){
+  const d=document.createElement('div');
+  d.style.cssText='grid-column:1/-1;text-align:center;padding:44px 10px 30px';
+  d.innerHTML='<div style="line-height:1.1"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#c9c9cf" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.7"/><circle cx="18" cy="20" r="1.7"/><path d="M2.5 3.5h2.8l2.3 11.5h11.6L21.5 7.5H6.2"/></svg></div><div style="margin-top:10px;font-size:16px;font-weight:800;color:#231f20">السلة فاضية</div><div style="margin-top:4px;font-size:12.5px;color:#8a8a8e;font-weight:400">اختار الأصناف واضغط «إضافة للسلة»</div>';
+  g.appendChild(d);return;
+ }
+ for(const k in cart){
+  const e=cart[k];if(!e||!e.q)continue;
+  const it=ITEMS[k];const up=uprice(it,e.u);
+  const row=document.createElement('div');row.className='crow';
+  row.innerHTML=`${it.img?`<img loading="lazy" src="${it.img}" alt="">`:''}
+   <div class="ci2"><div class="cnm">${it.name}</div><div class="csub">${unitQtyLabel(it,e.q,e.u)}${it.code?' — '+it.code:''}</div></div>
+   <div class="cpr">${up==null?'—':fmt(up*e.q)+' ج'}</div>
+   <div class="crowbot"><div class="cst"><button data-a="+" data-i="${k}">+</button><div class="q" id="q${k}">${e.q}</div><button data-a="-" data-i="${k}">−</button></div><button class="cdel" data-cdel="${k}">✕ حذف</button></div>`;
+  g.appendChild(row);
+ }
+ const tot=document.createElement('div');tot.className='carttot';
+ tot.innerHTML=`<div class="tr"><span>عدد الأصناف</span><span>${t.cnt}</span></div>
+  <div class="tr"><span>إجمالي القطع</span><span>${t.pcs}</span></div>
+  <div class="tr"><span>الإجمالي قبل الخصم</span><span>${fmt(t.sum)} ج</span></div>
+  ${discPct>0?`<div class="tr"><span>الخصم ${discPct}%</span><span>− ${fmt(t.disc)} ج</span></div>`:''}
+  <div class="tr f"><span>الصافي</span><span>${fmt(t.net)} ج</span></div>`;
+ g.appendChild(tot);
+ const acts=document.createElement('div');acts.className='cartacts';
+ acts.innerHTML='<button id="goCheck">إتمام الطلب ‹</button><button id="emptyCart">تفريغ السلة</button>';
+ g.appendChild(acts);
+ document.getElementById('goCheck').onclick=openCheckout;
+ document.getElementById('emptyCart').onclick=()=>{if(!confirm('تفريغ السلة؟'))return;for(const k in cart)delete cart[k];discPct=0;save();renderGrid();};
+}
+function openCart(){
+ if(!totals().cnt){toast('السلة فاضية — اختار الأصناف الأول');return;}
+ view={page:'cart',g:null,s:null};renderGrid();window.scrollTo(0,0);
 }
 function orderText(){
  const t=totals();
@@ -571,13 +644,19 @@ document.getElementById('grid').addEventListener('click',e=>{
  const pim=e.target.closest('img.pimg');
  if(pim){lbOpen(pim.getAttribute('src'));return;}
  const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.cdel){delete cart[b.dataset.cdel];save();renderGrid();return;}
  const i=b.dataset.i;
  if(b.dataset.u){unitSel[i]=b.dataset.u;if(cart[i])cart[i].u=b.dataset.u;save();renderGrid();return;}
  if(!b.dataset.a)return;
  let e0=cart[i]||{q:0,u:unitSel[i]||'p'};
+ const was0=e0.q===0;
  let v=b.dataset.a==='+'?e0.q+1:Math.max(0,e0.q-1);
  if(v===0)delete cart[i];else cart[i]={q:v,u:e0.u};
- document.getElementById('q'+i).textContent=v;save();
+ save();
+ const qe=document.getElementById('q'+i);
+ if(qe)qe.textContent=v;
+ if(view.page==='cart'||!qe||v===0)renderGrid();
+ if(was0&&v===1&&view.page!=='cart')toast('تمت الإضافة للسلة ✓');
 });
 document.getElementById('q').addEventListener('input',renderGrid);
 document.getElementById('disc').addEventListener('input',e=>{
@@ -590,7 +669,7 @@ function renderTotals(){
  document.getElementById('tDisc').textContent=fmt(t.disc)+' ج';
  document.getElementById('tNet').textContent=fmt(t.net)+' ج';
 }
-document.getElementById('view').onclick=()=>{
+function openCheckout(){
  const L=document.getElementById('lines');L.innerHTML='';
  for(const k in cart){const e=cart[k];if(!e||!e.q)continue;const it=ITEMS[k];
   const up=uprice(it,e.u);
@@ -602,7 +681,9 @@ document.getElementById('view').onclick=()=>{
  document.getElementById('step1').style.display='flex';
  document.getElementById('step2').style.display='none';
  document.getElementById('modal').classList.add('open');
-};
+}
+document.getElementById('view').onclick=openCart;
+document.getElementById('cartBtn').onclick=openCart;
 function goStep2(){
  const miss=validateCust();
  if(miss){alert('من فضلك أكمل البيانات الإجبارية:\n'+miss);return;}
@@ -1061,7 +1142,7 @@ function setAdd(){
   cart[l.i]={q:base+l.q,u:'p'};unitSel[l.i]='p';
  });
  save();setClose();renderGrid();
- const t=document.createElement('div');t.textContent='تمت إضافة الطقم للسلة — راجع الطلب من «عرض الطلب»';
+ const t=document.createElement('div');t.textContent='تمت إضافة الطقم للسلة — راجع السلة';
  t.style.cssText='position:fixed;bottom:90px;left:12px;right:12px;background:#231f20;color:#fff;padding:12px;border-radius:12px;text-align:center;z-index:60;font-weight:700';
  document.body.appendChild(t);setTimeout(()=>t.remove(),3500);
 }
