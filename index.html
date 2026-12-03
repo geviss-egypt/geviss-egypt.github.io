@@ -195,7 +195,7 @@ function priceTxt(it,u){
  const lbl=u==='c'?'سعر الجمهور / كرتونة':'سعر الجمهور / قطعة';
  return`<div class="price">${fmt(up)} ج <span class="unit">${lbl}</span></div>`;
 }
-function cartonTxt(it){const n=cartonN(it);return n?`<div class="carton">الكرتونة: ${n} قطعة${it.p!=null?' = '+fmt(it.p*n)+' ج':''}</div>`:'';}
+function cartonTxt(it){const n=cartonN(it);return `<div class="carton">${n?`الكرتونة: ${n} قطعة${it.p!=null?' = '+fmt(it.p*n)+' ج':''}`:''}</div>`;}
 function pathOf(it){
  const s=it.name;
  if(s.includes('زاما'))return ['سكاكات وترباسات وزاما','زاما'];
@@ -355,7 +355,7 @@ function renderItems(g,filterFn,order){
   const u=unitOf(i);const n=cartonN(it);const cq=(cart[i]&&cart[i].q)||0;
   c.innerHTML=`${it.img?`<img class="pimg" loading="lazy" src="${it.img}" alt="">`:''}
    <div class="name">${it.name}</div>
-   ${it.code?`<div class="code">${it.code}</div>`:''}
+   <div class="code">${it.code||''}</div>
    ${cartonTxt(it)}
    ${priceTxt(it,u)}
    ${n?`<div class="unit-sw"><button data-u="p" data-i="${i}" class="${u==='p'?'on':''}">قطعة</button><button data-u="c" data-i="${i}" class="${u==='c'?'on':''}">كرتونة</button></div>`:'<div class="unit-sw"><button class="on" style="pointer-events:none">قطعة فقط</button></div>'}
