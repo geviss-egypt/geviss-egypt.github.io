@@ -518,7 +518,7 @@ body.dark .waconf .wc-share,body.dark .waconf .wc-skip{background:#232837!import
 <header>
 <div class="hrow2">
 <div class="avatar"><img class="logo" src="img/geviss-web-logo.png" alt="GEVISS"></div>
-<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 28</div></div></div>
+<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 29</div></div></div>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
 <div class="srow"><input id="q" type="search" placeholder="ابحث بالاسم أو الكود…"></div>
@@ -526,7 +526,7 @@ body.dark .waconf .wc-share,body.dark .waconf .wc-skip{background:#232837!import
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 28</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 29</div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -542,7 +542,7 @@ body.dark .waconf .wc-share,body.dark .waconf .wc-skip{background:#232837!import
 <div class="mt">تتبّع طلب</div>
 <div class="mrow"><input id="trIn" placeholder="الصق لينك تتبع الطلب هنا"><button id="trGo">تتبّع</button></div>
 <button class="mb" id="moreOrders">سجل الطلبات</button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 28</div>
+<div class="mver" id="mver">جيفز مصر — الإصدار 29</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -1826,6 +1826,9 @@ async function priceListPages(){
     y+=bl.h;
    }
   }
+  if(logo){const wmW=W*0.70,sc=wmW/logo.width,wmH=logo.height*sc;
+   ctx.save();ctx.globalAlpha=0.06;ctx.globalCompositeOperation='multiply';
+   ctx.drawImage(logo,(W-wmW)/2,(H-wmH)/2-20,wmW,wmH);ctx.restore();}
   T('Geviss Egypt  |  '+(pi+1)+' / '+pages.length,W/2,H-34,{al:'center',f:FN('normal',22),c:'#9a9a9e'});
   out.push(cv);
  }
