@@ -472,6 +472,10 @@ header{padding:7px 12px 8px!important}
 #nav #admLink{flex:0 0 34px;width:34px;padding:4px 0;color:#b9b9be;align-self:center;gap:0}
 #nav #admLink svg{width:17px;height:17px}
 body.dark #nav #admLink{color:#7d8ba6}
+/* ===== v25: الشريط السفلي يفضل ظاهر في الإدارة ===== */
+body:has(#amodal.open) #nav{z-index:31}
+#amodal.open{bottom:var(--navh,72px)}
+#amodal .sheet{height:auto;min-height:0;flex:1}
 /* ===== v24: تأكيد واتساب ===== */
 .waconf{background:#fff;border:1.5px solid #10803c;border-radius:12px;padding:8px 10px;margin:4px 0 10px}
 .waconf-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:13px;margin-bottom:6px;color:#231f20}
@@ -514,7 +518,7 @@ body.dark .waconf .wc-share,body.dark .waconf .wc-skip{background:#232837!import
 <header>
 <div class="hrow2">
 <div class="avatar"><img class="logo" src="img/geviss-web-logo.png" alt="GEVISS"></div>
-<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 24</div></div></div>
+<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 25</div></div></div>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
 <div class="srow"><input id="q" type="search" placeholder="ابحث بالاسم أو الكود…"></div>
@@ -522,7 +526,7 @@ body.dark .waconf .wc-share,body.dark .waconf .wc-skip{background:#232837!import
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 24</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 25</div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -538,7 +542,7 @@ body.dark .waconf .wc-share,body.dark .waconf .wc-skip{background:#232837!import
 <div class="mt">تتبّع طلب</div>
 <div class="mrow"><input id="trIn" placeholder="الصق لينك تتبع الطلب هنا"><button id="trGo">تتبّع</button></div>
 <button class="mb" id="moreOrders">سجل الطلبات</button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 24</div>
+<div class="mver" id="mver">جيفز مصر — الإصدار 25</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -1699,6 +1703,12 @@ setInterval(async()=>{
  if(await autoArchiveDone())fetchOrdersAdmin();
 },60000);
 
+/* v25: الشريط السفلي في الإدارة */
+(function(){const nv=document.getElementById('nav');if(!nv)return;
+const sz=()=>document.documentElement.style.setProperty('--navh',nv.offsetHeight+'px');sz();addEventListener('resize',sz);setTimeout(sz,500);
+nv.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!amodal.classList.contains('open'))return;
+if(b.id==='admLink'){e.stopImmediatePropagation();e.preventDefault();return;}
+amodal.classList.remove('open');},true);})();
 /* ===== v24: تأكيد واتساب للعميل (زي القرشي) — الأدمن يضغط «إرسال» بس، مفيش إرسال تلقائي ===== */
 const LS_WA_DONE='gvWaConfirmDone',LS_WA_BASE='gvWaConfirmBase';
 function waDoneSet(){try{return new Set(JSON.parse(localStorage.getItem(LS_WA_DONE)||'[]').map(String));}catch(e){return new Set();}}
