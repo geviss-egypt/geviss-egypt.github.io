@@ -690,6 +690,22 @@ body.dark #grid .iincart{background:#12301f;color:#5ee08f}
 }
 @keyframes rwpop{0%{transform:scale(1)}45%{transform:scale(1.2) rotate(-7deg)}72%{transform:scale(.95) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
 </style>
+<style id="v46sticky">
+#rwcard.rwsticky{position:sticky;top:var(--hdrH,99px);z-index:4;margin:10px 10px 0;padding:8px 12px 6px;border-radius:13px;background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.10)}
+#rwcard.rwsticky .rwt{font-size:13px}
+#rwcard.rwsticky .rws{font-size:10px;margin-top:1px;line-height:1.5}
+#rwcard.rwsticky .rwpts b{font-size:18px}
+#rwcard.rwsticky .rwpts span{font-size:9.5px;margin-top:2px}
+#rwcard.rwsticky .rwtrack{height:44px;margin-top:2px}
+#rwcard.rwsticky .rwroad{top:24px;height:9px}
+#rwcard.rwsticky .rwfill{height:9px}
+#rwcard.rwsticky .rwchest{top:9px;width:18px;left:2px}
+#rwcard.rwsticky .rwcarton{top:8px;width:22px;margin-right:-11px}
+#rwcard.rwsticky .rwflag{top:0;font-size:9px;padding:1px 5px}
+#rwcard.rwsticky .rwdist{margin-top:0;font-size:10px}
+@media (max-width:340px){#rwcard.rwsticky{padding:7px 11px 5px}#rwcard.rwsticky .rws{display:none}#rwcard.rwsticky .rwtrack{height:40px;margin-top:1px}#rwcard.rwsticky .rwroad{top:22px}#rwcard.rwsticky .rwchest{top:7px}#rwcard.rwsticky .rwcarton{top:6px}}
+body.dark #rwcard.rwsticky{background:#131b30}
+</style>
 </head>
 <body>
 <div id="gate">
@@ -722,7 +738,7 @@ body.dark #grid .iincart{background:#12301f;color:#5ee08f}
 <header>
 <div class="hrow2">
 <div class="avatar"><img class="logo" src="img/geviss-web-logo.png" alt="GEVISS"></div>
-<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 45</div></div></div>
+<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 46</div></div></div>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
 <div class="srow"><input id="q" type="search" placeholder="ابحث بالاسم أو الكود…"></div>
@@ -730,7 +746,7 @@ body.dark #grid .iincart{background:#12301f;color:#5ee08f}
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 45</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 46</div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -747,7 +763,7 @@ body.dark #grid .iincart{background:#12301f;color:#5ee08f}
 <div class="mrow"><input id="trIn" placeholder="الصق لينك تتبع الطلب هنا"><button id="trGo">تتبّع</button></div>
 <button class="mb" id="moreOrders">سجل الطلبات</button>
 <button class="mb" id="moreWelcome">شاشة الترحيب (معاينة)</button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 45</div>
+<div class="mver" id="mver">جيفز مصر — الإصدار 46</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -1131,6 +1147,7 @@ function accWrap(){
  w.innerHTML=h;return w;
 }
 function renderGrid(){
+ var _rcOld=document.getElementById('rwcard');if(_rcOld)_rcOld.remove();
  document.body.classList.toggle('visitor',!custVerified());
  if(typeof setNav==='function')setNav();
  const q=(document.getElementById('q').value||'').trim();
@@ -1169,9 +1186,7 @@ function renderGrid(){
  }
  if(!view.g){
   cr.style.display='none';g.className='gcards';g.innerHTML='';
-  const bn=document.createElement('div');bn.className='hbanner';bn.innerHTML='<div class="bt">جاهز تطلب؟</div><div class="bs">افتح القسم وضيف الأصناف للسلة</div>';bn.onclick=()=>{const t=document.getElementById('homeSec');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});};g.appendChild(bn);
-  const st=document.createElement('div');st.id='homeSec';st.className='hsec';st.textContent='هتطلب من أنهي قسم؟';g.appendChild(st);
-  if(custVerified())g.appendChild(rewardsCard());
+  if(custVerified()){var _rc=rewardsCard();_rc.classList.add('rwsticky');g.parentNode.insertBefore(_rc,g);}
   g.appendChild(accWrap());
   const SKIP_OLD_CARDS=true;
   if(!SKIP_OLD_CARDS)MAIN_ORDER.forEach(m=>{
@@ -3102,6 +3117,10 @@ setTimeout(entryInit,40);
  }
 }catch(e){}})();
 
+</script>
+<script id="v46hdr">
+(function(){function setHdrH(){try{var h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hdrH',Math.round(h.getBoundingClientRect().height)+'px');}catch(e){}}
+setHdrH();window.addEventListener('resize',setHdrH);window.addEventListener('orientationchange',setHdrH);setTimeout(setHdrH,500);setTimeout(setHdrH,1500);})();
 </script>
 </body>
 </html>
