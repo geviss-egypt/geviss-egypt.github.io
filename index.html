@@ -518,7 +518,7 @@ body.dark .waconf .wc-share,body.dark .waconf .wc-skip{background:#232837!import
 <header>
 <div class="hrow2">
 <div class="avatar"><img class="logo" src="img/geviss-web-logo.png" alt="GEVISS"></div>
-<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 29</div></div></div>
+<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 30</div></div></div>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
 <div class="srow"><input id="q" type="search" placeholder="ابحث بالاسم أو الكود…"></div>
@@ -526,7 +526,7 @@ body.dark .waconf .wc-share,body.dark .waconf .wc-skip{background:#232837!import
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 29</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 30</div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -542,7 +542,7 @@ body.dark .waconf .wc-share,body.dark .waconf .wc-skip{background:#232837!import
 <div class="mt">تتبّع طلب</div>
 <div class="mrow"><input id="trIn" placeholder="الصق لينك تتبع الطلب هنا"><button id="trGo">تتبّع</button></div>
 <button class="mb" id="moreOrders">سجل الطلبات</button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 29</div>
+<div class="mver" id="mver">جيفز مصر — الإصدار 30</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -1787,7 +1787,7 @@ async function priceListPages(){
    T('PRICE LIST',W/2,284,{al:'center',f:FN('bold',26),c:GREY});
    ctx.fillStyle='#e6e6e9';ctx.fillRect(PAD,312,W-2*PAD,2);
    T('تاريخ القائمة: '+dateTxt,W-PAD,300,{f:FN('bold',24),c:GREY,al:'right'});
-   T('الأسعار بالجنيه المصري للقطعة',PAD,300,{f:FN('normal',24),c:GREY,al:'left'});
+   T('الأسعار بالجنيه — القطعة، والكرتونة = القطعة × عدد القطع',PAD,300,{f:FN('normal',21),c:GREY,al:'left'});
   }else{
    ctx.fillStyle=RED;ctx.fillRect(0,0,W,10);
    if(logo){const sc=Math.min(190/logo.width,56/logo.height);const lw=logo.width*sc,lh=logo.height*sc;ctx.drawImage(logo,W-PAD-lw,34+(56-lh)/2,lw,lh);}
@@ -1807,6 +1807,9 @@ async function priceListPages(){
    }else{
     bl.items.forEach((it,k)=>{
      const x=W-PAD-CW-k*(CW+GAP),CH=bl.h-GAP;
+     const isSet=/^عجل/.test(String(it.name));
+     const SETCARTON={'G.BCS.PRN':4};
+     const setsOf=o=>{const n=cartonN(o);const d=SETCARTON[String(o.code||'')];return d?n/d:n;};
      ctx.fillStyle='#fff';ctx.fillRect(x,y,CW,CH);
      ctx.strokeStyle='#dcdce0';ctx.lineWidth=2;ctx.strokeRect(x+1,y+1,CW-2,CH-2);
      const ti=it.img&&imgs.get(it.img);
@@ -1818,10 +1821,20 @@ async function priceListPages(){
      ctx.font=FN('bold',21);const ln=wrapAr(ctx,it.name,CW-24);
      T(ln[0],x+CW-12,ib+18,{f:FN('bold',21)});
      if(ln[1])T(ln.slice(1).join(' '),x+CW-12,ib+42,{f:FN('bold',21)});
-     const meta=[it.code||'',cartonN(it)?('كرتونة '+cartonN(it)):''].filter(Boolean).join(' | ');
+     const meta=[it.code||'',cartonN(it)?('كرتونة '+(isSet?setsOf(it)+' طقم':cartonN(it))):''].filter(Boolean).join(' | ');
      if(meta){let fs=17;ctx.font=FN('normal',fs);while(fs>12&&ctx.measureText(meta).width>CW-24){fs--;ctx.font=FN('normal',fs);}T(meta,x+CW-12,ib+68,{f:FN('normal',fs),c:GREY});}
      ctx.fillStyle='#fbeeea';ctx.fillRect(x+1,y+CH-43,CW-2,42);
-     T(NUM(it.p)+' ج',x+CW/2,y+CH-22,{al:'center',f:FN('bold',29),c:RED});
+     const cn=cartonN(it);
+     const cpF=v=>{const r=Math.round(v*10)/10;return NUM(r);};
+     if(cn){
+      ctx.fillStyle='#ecd7cf';ctx.fillRect(x+Math.round(CW/2)-0.5,y+CH-37,1,30);
+      T(isSet?'سعر الطقم (4 عجلات)':'القطعة',x+CW-10,y+CH-30,{al:'right',f:FN('normal',isSet?12:14),c:'#8a6a60'});
+      T(NUM(it.p)+' ج',x+CW-10,y+CH-13,{al:'right',f:FN('bold',22),c:RED});
+      T('الكرتونة',x+10,y+CH-30,{al:'left',f:FN('normal',14),c:'#8a6a60'});
+      T(cpF(isSet?(it.p*setsOf(it)):(it.p*cn))+' ج',x+10,y+CH-13,{al:'left',f:FN('bold',22),c:RED});
+     }else{
+      T(NUM(it.p)+' ج',x+CW/2,y+CH-22,{al:'center',f:FN('bold',29),c:RED});
+     }
     });
     y+=bl.h;
    }
