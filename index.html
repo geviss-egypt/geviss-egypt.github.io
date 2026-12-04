@@ -612,14 +612,19 @@ body.dark .shipopt{background:#131b30;border-color:#26314f;color:#e8ecf5}
    <div class="gerr" id="gateErr"></div>
    <input class="gf" id="gName" placeholder="اسم المحل / الاسم" autocomplete="organization">
    <input class="gf" id="gPhone" placeholder="رقم الموبايل" inputmode="tel" autocomplete="tel">
-   <input class="gf" id="gCity" placeholder="المدينة" autocomplete="address-level2">
+   <select class="gf" id="gGov" autocomplete="address-level1"><option value="">المحافظة</option><option value="القاهرة">القاهرة</option><option value="الجيزة">الجيزة</option><option value="الإسكندرية">الإسكندرية</option><option value="الدقهلية">الدقهلية</option><option value="البحر الأحمر">البحر الأحمر</option><option value="البحيرة">البحيرة</option><option value="الفيوم">الفيوم</option><option value="الغربية">الغربية</option><option value="الإسماعيلية">الإسماعيلية</option><option value="المنوفية">المنوفية</option><option value="المنيا">المنيا</option><option value="القليوبية">القليوبية</option><option value="الوادي الجديد">الوادي الجديد</option><option value="السويس">السويس</option><option value="أسوان">أسوان</option><option value="أسيوط">أسيوط</option><option value="بني سويف">بني سويف</option><option value="بورسعيد">بورسعيد</option><option value="دمياط">دمياط</option><option value="الشرقية">الشرقية</option><option value="جنوب سيناء">جنوب سيناء</option><option value="كفر الشيخ">كفر الشيخ</option><option value="مطروح">مطروح</option><option value="الأقصر">الأقصر</option><option value="قنا">قنا</option><option value="شمال سيناء">شمال سيناء</option><option value="سوهاج">سوهاج</option></select>
+   <input class="gf" id="gCity" placeholder="المدينة / المركز" autocomplete="address-level2">
+   <input class="gf" id="gArea" placeholder="المنطقة / القرية">
+   <input class="gf" id="gStreet" placeholder="الشارع ورقم العمارة / علامة مميزة (اختياري)">
    <button class="gbtn" id="gGo">تسجيل</button>
    <button class="gvbtn" id="gVisitor">تصفح كزائر (من غير أسعار)</button>
    <div class="gnote" id="gateNote"></div>
   </div>
   <div class="gcard" id="gatePend" style="display:none">
    <h2>طلبك قيد المراجعة</h2>
-   <div class="gsub">وصلنا بياناتك. بنراجع رقمك إنه عميل عندنا، وأول ما يتم التأكيد الأسعار هتفتح لوحدها.</div>
+   <div class="gsub">وصلنا بياناتك وهي متسجلة عند الإدارة. أول ما يتم التأكيد الأسعار هتفتح لوحدها.</div>
+   <div class="gnote" id="gPendNote"></div>
+   <div class="gsub" style="margin-top:8px">الشاشة دي هتتحدث لوحدها أول ما يتم التأكيد.</div>
    <button class="gvbtn" id="gVisitor2">تصفح كزائر لحد ما يتم التأكيد</button>
   </div>
  </div>
@@ -627,7 +632,7 @@ body.dark .shipopt{background:#131b30;border-color:#26314f;color:#e8ecf5}
 <header>
 <div class="hrow2">
 <div class="avatar"><img class="logo" src="img/geviss-web-logo.png" alt="GEVISS"></div>
-<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 36</div></div></div>
+<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 38</div></div></div>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
 <div class="srow"><input id="q" type="search" placeholder="ابحث بالاسم أو الكود…"></div>
@@ -635,7 +640,7 @@ body.dark .shipopt{background:#131b30;border-color:#26314f;color:#e8ecf5}
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 36</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 38</div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -651,7 +656,7 @@ body.dark .shipopt{background:#131b30;border-color:#26314f;color:#e8ecf5}
 <div class="mt">تتبّع طلب</div>
 <div class="mrow"><input id="trIn" placeholder="الصق لينك تتبع الطلب هنا"><button id="trGo">تتبّع</button></div>
 <button class="mb" id="moreOrders">سجل الطلبات</button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 36</div>
+<div class="mver" id="mver">جيفز مصر — الإصدار 38</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -706,7 +711,7 @@ body.dark .shipopt{background:#131b30;border-color:#26314f;color:#e8ecf5}
 <button id="aCancel">إلغاء</button>
 </div>
 <div id="aPanel" style="display:none;flex:1;display:none;flex-direction:column;min-height:60vh">
-<div id="aTabs"><button id="aTabD" class="on">ملخص</button><button id="aTabO">الطلبات</button><button id="aTabP">الأسعار</button><button id="aTabT">أدوات</button><button id="aRef" title="تحديث" style="flex:0 0 44px">↻</button></div>
+<div id="aTabs"><button id="aTabD" class="on">ملخص</button><button id="aTabO">الطلبات</button><button id="aTabP">الأسعار</button><button id="aTabT">أدوات</button><button id="aTabR">التسجيل <span id="aRegN"></span></button><button id="aRef" title="تحديث" style="flex:0 0 44px">↻</button></div>
 <div id="aTools">
 <button id="aPdf" type="button">📄 تصدير PDF</button>
 <input id="aQ" type="search" placeholder="بحث…">
@@ -729,15 +734,31 @@ const CONFIG={
  verifyMode:'blocklist',   // 'blocklist' = يمنع أرقام الموزعين بس | 'existing' = لازم الرقم عنده طلب قديم | 'off' = مفيش تحقق
  blockedPhones:[],         // أرقام موزعين بالنص (اختياري — الأفضل blockedHashes)
  blockedHashes:["035f0223b5fd4fc8168af54303553ac3765160a0e6415369774347f80856fefb","037053742dab9d6e6313cef8788d11afd7d26c8201030a6a7486f1bd7a013f92","05dce43720fe280fb60e0d3fb1544d113d4f11429254cb8a63b01ccb1011ed61","09c2b0d660616847f51e0bff741e42d1dc64f9761abd7ee735fafb0c08e6f69c","0b6120a9c6033175948df81a4d54e4e8876f3f031fe0f27cc0c52c2b31f55e3a","0d7d3a9aa62122e24d9a4b083b2c9d87cc6ac6d83f2952bba0b730b2202f04a7","1d261eb8f99d28cdc44f4dbc4c973b306f08435dc6dadb2e19479ab4933cfd92","2091994cd57d28e2cfd5cfb7ce19411552f51a09a16965f2d2a9606a957fc2f3","2552df965ea1ec1745313550a62dfa4c683442f57e4f414ec69abca2868e2859","340ac13d7fc389f1cb47769e9ed3a8ac74d4e6928cd8a1c9f736b748c0dce2e0","3d9925f00dd57f55f07ae6fc518e45c04909e015b70b7783f371426fe87f1e48","3ff3076e174b03f54f277361d56a10f20635e3388304d85198f2ed8ca1f20828","4239cae9ba87373a93ac18efd87b449a7c0b7ea7f804bc1a17a5f59cc5be9142","42ea759a12649677f45464ede9cd495ca7cf0f69b0dfc561f863d2685ff141e0","51f602d5093301c147b3ca3d5349ab3b2b428a491e8ca1bc94ee0f749e257bec","53158922de6847a00b056a8e2dbdcd5a31da5b0f2ca05118404f647ab360d328","53ea5351bc953abd4c47631841bfc3d7bd89ad658fdd9a2d14b42f2c2e12aa7c","668aa2642a039273a23178555aababff73baf74ea38493a3c16756033848a681","67a1a8097772fbf2406091b24893c6651bc7c65b7e14308f90ab1c5279b6242c","6dd195579692470bc74290af42d4eeb4f97468a04bc7f10c077f8d28b07c3e95","7e247b414e17201bbbea744e359fe85f0324bd9160048c66b5429e7913921627","8443c936b923ac3112c50a37c30c268ec621f2863ebf2766e0cbbfcb13da6e4d","87427203818c3103e6c6eb53ac7c32b9841f38e9612a502ab968bcdaa564f010","932c4635edf2904326d83fb2a4d948a15c2c963ef9a33415c11772a009cf9ff0","93c88ea1a84c9cb09bc2214e56a5ba86f2db8be039c663c1fdde46ffed8b14d7","9ead7a65854269cf40133850516479ac676d9e204b249aa6ec214d522175ed7b","a224ae638a168a107587911f68f0498f415e5a8e5e4bc665587d519bd3025167","a3bcafbaac67922c7a8adc2ff004f236aa0a10bf2559a5ebdc671f77d0f52171","afc13c2edeebed7bc5ed5bd3b7126e69aec30f0b7747c3ea2265db47f0e1c17c","b4664fefe70d4be479d8ed76c6e96dcdef0671cb4d4f951d89d45c23d607e4f6","b8af421783baf6358a10e727f5d5ac1120ec5eea3ffeb73e1d3d9336034288c6","bf511059d14839d1eca7ebb46d931ff44e7b62a17cf983d5946408299d966733","c1136f845b0221f64e501e44ec77a064b788621ec7bf7683b1ac11c3a7d504a3","c8e215bbc073de2b32e263dc1e253dd9c09d210a1ad806cb3d675285a118874e","e0b8e53b4958668e7a56ddecd817d30e5e2caceffec6167c74d145fd1d54d5c5","e158cca28bc96faadcf20e9f2eb003caa0a57b765290c869dd8edb6c93f37458","e216089cb8242f3868209b82ddbab4f803152fd2bb3b94de63f48fffbae8c2f8","e402b68321722061a3dc8696b6b341dc935cf4595ce4933e4e195491de95d095","e54d0964ba285f137d421b84047156b179c66cddbac7dc0131b4edc7aebb91eb","e99f1d747800bebcbe62b0ad8e318e35f5106fb05f1d8c021f59290e0ffa5c9e","ebf046fa4a2025c40eb55f55bef6881c89654bbbf3296d59814a47b40e953aed","f8a1ddfb21ab5a85fa4c0952abeed59b3db2cae522034186d1f20ddb1f86a739"],         // بصمات SHA-256 لأرقام الموزعين بعد التطبيع 01xxxxxxxxx — الأرقام نفسها مش موجودة في الملف
+ requireApproval:true,     // كل تسجيل جديد بيقف على الموافقة لحد ما الإدارة توافق
  freeShipping:true,
  pickup:true,
  pickupNote:'استلام من وكيل أو موزع — بدون ذكر أسماء'
 };
 let CUST=null;try{CUST=JSON.parse(localStorage.getItem('gv_cust')||'null');}catch(e){CUST=null;}
 function setCust(c){CUST=c;try{localStorage.setItem('gv_cust',JSON.stringify(c));}catch(e){}}
-function custVerified(){if(!CUST)return false;if(CONFIG.verifyMode==='off')return true;return CUST.status==='verified';}
+function isAdminDevice(){try{return localStorage.getItem('gv_admin')==='1';}catch(e){return false;}}
+function syncChip(){const rc=document.getElementById('regChip');if(rc)rc.textContent=custVerified()?'حسابي':'سجّل';}
+function setAdminDevice(v){try{v?localStorage.setItem('gv_admin','1'):localStorage.removeItem('gv_admin');}catch(e){}}
+function custVerified(){if(isAdminDevice())return true;if(!CUST)return false;if(CONFIG.verifyMode==='off')return true;return CUST.status==='verified';}
 function isVisitorMode(){try{return localStorage.getItem('gv_visitor')==='1';}catch(e){return false;}}
 function setVisitorMode(v){try{v?localStorage.setItem('gv_visitor','1'):localStorage.removeItem('gv_visitor');}catch(e){}}
+async function sendCustomerRequest(c){
+ try{
+  await fetch(SUPA_URL+'/rest/v1/rpc/customer_request',{method:'POST',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+SUPA_ANON,'Content-Type':'application/json'},body:JSON.stringify({p_name:c.name||'',p_phone:c.phone||'',p_gov:c.gov||'',p_city:c.city||'',p_area:c.area||'',p_street:c.street||''})});
+ }catch(e){}
+}
+async function checkCustomerStatus(ph){
+ try{
+  const r=await fetch(SUPA_URL+'/rest/v1/rpc/customer_status',{method:'POST',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+SUPA_ANON,'Content-Type':'application/json'},body:JSON.stringify({p_phone:ph})});
+  const t=(await r.text())||'';
+  return t.replace(/^"|"$/g,'').trim();
+ }catch(e){return '';}
+}
 let PTS=null;try{PTS=JSON.parse(localStorage.getItem('gv_pts')||'null');}catch(e){PTS=null;}
 function ptsTotal(){return (PTS&&CUST&&PTS.phone===CUST.phone)?(Number(PTS.total)||0):0;}
 function savePts(t,n){PTS={phone:CUST.phone,total:t,n:n,ts:Date.now()};try{localStorage.setItem('gv_pts',JSON.stringify(PTS));}catch(e){}}
@@ -1748,6 +1769,16 @@ function openAdmin(){amodal.classList.add('open');document.getElementById('aLock
  lg.addEventListener('touchstart',start,{passive:true});lg.addEventListener('touchend',cancel);lg.addEventListener('touchmove',cancel);
  lg.addEventListener('mousedown',start);lg.addEventListener('mouseup',cancel);lg.addEventListener('mouseleave',cancel);
  if(/[?&]admin\b/.test(location.search))openAdmin();
+ try{
+  const gl=document.querySelector('#gate .ghead img');
+  if(gl){
+   let n=0,tm=null;gl.style.cursor='default';
+   gl.addEventListener('click',()=>{n++;clearTimeout(tm);tm=setTimeout(()=>{n=0;},2500);if(n>=5){n=0;openAdmin();}});
+   let ht=null;const gs=()=>{ht=setTimeout(openAdmin,700);};const gc=()=>{clearTimeout(ht);};
+   gl.addEventListener('touchstart',gs,{passive:true});gl.addEventListener('touchend',gc);gl.addEventListener('touchmove',gc);
+   gl.addEventListener('mousedown',gs);gl.addEventListener('mouseup',gc);gl.addEventListener('mouseleave',gc);
+  }
+ }catch(e){}
 })();
 document.getElementById('aCancel').onclick=()=>amodal.classList.remove('open');
 document.getElementById('aClose').onclick=()=>amodal.classList.remove('open');
@@ -1758,7 +1789,8 @@ document.getElementById('aEnter').onclick=async()=>{
  try{
   const r=await fetch(SUPA_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:SUPA_ANON,'Content-Type':'application/json'},body:JSON.stringify({email:ADMIN_EMAIL,password:pw})});
   if(!r.ok){err.textContent='كلمة السر غير صحيحة';return;}
-  const j=await r.json();adminTok=j.access_token;
+  const j=await r.json();adminTok=j.access_token;setAdminDevice(true);
+  try{closeGate();syncChip();renderGrid();}catch(e){}
   err.textContent='';document.getElementById('aLock').style.display='none';
   const p=document.getElementById('aPanel');p.style.display='flex';setAMode('dash');
  }catch(e){err.textContent='مشكلة في الاتصال — حاول تاني';}
@@ -1795,7 +1827,7 @@ document.getElementById('aSave').onclick=async()=>{
 };
 let aMode='dash';
 function setAMode(m){aMode=m;
- [['aTabD','dash'],['aTabO','orders'],['aTabP','prices'],['aTabT','tools']].forEach(([id,k])=>document.getElementById(id).classList.toggle('on',m===k));
+ [['aTabD','dash'],['aTabO','orders'],['aTabP','prices'],['aTabT','tools'],['aTabR','reg']].forEach(([id,k])=>document.getElementById(id).classList.toggle('on',m===k));
  const tools=document.getElementById('aTools');
  tools.style.display=(m==='prices'||m==='orders')?'flex':'none';
  document.getElementById('aFileLbl').style.display=m==='prices'?'inline-block':'none';
@@ -1806,13 +1838,54 @@ function setAMode(m){aMode=m;
  if(m==='prices')renderAdmin();
  else if(m==='orders')fetchOrdersAdmin();
  else if(m==='dash')fetchOrdersAdmin(true);
+ else if(m==='reg')fetchRegAdmin();
  else renderTools();
 }
 document.getElementById('aTabD').onclick=()=>setAMode('dash');
 document.getElementById('aTabP').onclick=()=>setAMode('prices');
 document.getElementById('aTabO').onclick=()=>setAMode('orders');
 document.getElementById('aTabT').onclick=()=>setAMode('tools');
-document.getElementById('aRef').onclick=()=>{if(aMode==='orders')fetchOrdersAdmin();else if(aMode==='dash')fetchOrdersAdmin(true);else if(aMode==='prices')renderAdmin();else renderTools();};
+document.getElementById('aTabR').onclick=()=>setAMode('reg');
+document.getElementById('aRef').onclick=()=>{if(aMode==='orders')fetchOrdersAdmin();else if(aMode==='dash')fetchOrdersAdmin(true);else if(aMode==='prices')renderAdmin();else if(aMode==='reg')fetchRegAdmin();else renderTools();};
+async function regPatch(phone,status){
+ try{
+  const r=await fetch(SUPA_URL+'/rest/v1/customers?phone=eq.'+encodeURIComponent(phone),{method:'PATCH',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+adminTok,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({status:status,updated_at:new Date().toISOString()})});
+  return r.ok;
+ }catch(e){return false;}
+}
+async function fetchRegAdmin(){
+ const L=document.getElementById('aList');L.innerHTML='<div style="padding:10px;color:#8a8a8e">جارٍ التحميل…</div>';
+ let rows=null,err='';
+ try{
+  const r=await fetch(SUPA_URL+'/rest/v1/customers?select=phone,name,city,status,created_at&order=created_at.desc&limit=100',{headers:{apikey:SUPA_ANON,Authorization:'Bearer '+adminTok}});
+  if(r.ok)rows=await r.json();else err='جدول العملاء مش موجود على السيرفر لسه — نفّذ ملف supabase-customers.sql الأول.';
+ }catch(e){err='مشكلة في الاتصال';}
+ L.innerHTML='';
+ if(err){const d=document.createElement('div');d.style.cssText='padding:12px 10px;color:#B12704;font-weight:700;font-size:12.5px';d.textContent=err;L.appendChild(d);return;}
+ if(!rows){return;}
+ const pend=rows.filter(x=>x.status==='pending');
+ const n=document.getElementById('aRegN');if(n)n.textContent=pend.length?('('+pend.length+')'):'';
+ if(!rows.length){const d=document.createElement('div');d.style.cssText='padding:12px 10px;color:#8a8a8e';d.textContent='مفيش تسجيلات لسه';L.appendChild(d);return;}
+ rows.forEach(x=>{
+  const d=document.createElement('div');
+  d.style.cssText='padding:9px 10px;border-bottom:1px solid #f0f0f2;font-size:12.5px';
+  const dt=x.created_at?new Date(x.created_at).toLocaleDateString('ar-EG-u-nu-latn'):'';
+  const ad=[x.gov,x.city,x.area,x.street].filter(Boolean).join(' — ');
+  const st=x.status==='accepted'?'مقبول':(x.status==='rejected'?'مرفوض':'منتظر');
+  const col=x.status==='accepted'?'#1f7a3f':(x.status==='rejected'?'#B12704':'#b45309');
+  d.innerHTML='<div style="display:flex;justify-content:space-between;gap:6px"><b>'+(x.name||'—')+'</b><span style="color:'+col+';font-weight:800">'+st+'</span></div>'+
+   '<div style="color:#6f6f76;margin-top:2px">'+((x.phone||'')+' · '+dt)+'</div>'+
+   '<div style="color:#231f20;margin-top:2px;font-weight:600">'+((ad||'—'))+'</div>'+
+   '';
+  const bar=document.createElement('div');bar.style.cssText='display:flex;gap:6px;margin-top:6px';
+  const b1=document.createElement('button');b1.textContent='موافقة';b1.style.cssText='flex:1;padding:6px;border:0;border-radius:8px;background:#1f7a3f;color:#fff;font-weight:800;font-family:inherit';
+  const b2=document.createElement('button');b2.textContent='رفض';b2.style.cssText='flex:1;padding:6px;border:1px solid #e3e3e6;border-radius:8px;background:#fff;color:#B12704;font-weight:800;font-family:inherit';
+  b1.onclick=async()=>{b1.disabled=true;b1.textContent='…';if(await regPatch(x.phone,'accepted')){fetchRegAdmin();}else{b1.disabled=false;b1.textContent='موافقة';alert('فشل — جرب تسجيل دخول الإدارة تاني');}};
+  b2.onclick=async()=>{b2.disabled=true;b2.textContent='…';if(await regPatch(x.phone,'rejected')){fetchRegAdmin();}else{b2.disabled=false;b2.textContent='رفض';}};
+  bar.appendChild(b1);bar.appendChild(b2);d.appendChild(bar);
+  L.appendChild(d);
+ });
+}
 function waNum(ph){let d=arDigits(String(ph||'')).replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('0'))d='20'+d.slice(1);return d;}
 function parsePcs(l){const s=String(l&&l.label||'');let m=s.match(/=\s*(\d+)\s*(?:قطعة|طقم)/);if(m)return Number(m[1]);m=s.match(/^(\d+)/);return m?Number(m[1]):0;}
 function auditOrder(p){
@@ -2468,6 +2541,8 @@ if(/[?&]t=/.test(location.search)){try{openTrack();}catch(e){}}
 function openGate(){
  const g=document.getElementById('gate');if(!g)return;
  const pend=!!(CUST&&CUST.status==='pending');
+ const pn=document.getElementById('gPendNote');if(pn&&pend)pn.textContent='رقمك المسجل: '+((CUST&&CUST.phone)||'');
+ if(pend)startPendPoll();
  document.getElementById('gateForm').style.display=pend?'none':'block';
  document.getElementById('gatePend').style.display=pend?'block':'none';
  document.getElementById('gateNote').textContent=CONFIG.verifyMode==='existing'?'بنتحقق من الرقم إنه عميل مسجّل عندنا قبل ما الأسعار تفتح':'الأسعار بتفتح بعد التسجيل — وبنمنع أرقام الموزعين';
@@ -2499,23 +2574,30 @@ async function phoneIsBlocked(p){
 async function doRegister(){
  const nm=(document.getElementById('gName').value||'').trim();
  const ph=arDigits(document.getElementById('gPhone').value||'').replace(/[^0-9]/g,'');
+ const gv=(document.getElementById('gGov').value||'').trim();
  const ct=(document.getElementById('gCity').value||'').trim();
+ const ar=(document.getElementById('gArea').value||'').trim();
+ const st=(document.getElementById('gStreet').value||'').trim();
  gateErr('');gateOk('');
  if(nm.length<2){gateErr('اكتب اسم المحل أو الاسم');return;}
  if(ph.length<9){gateErr('اكتب رقم موبايل صحيح');return;}
- if(ct.length<2){gateErr('اكتب المدينة');return;}
+ if(!gv){gateErr('اختار المحافظة');return;}
+ if(ct.length<2){gateErr('اكتب المدينة أو المركز');return;}
+ if(ar.length<2){gateErr('اكتب المنطقة أو القرية');return;}
  const btn=document.getElementById('gGo');btn.disabled=true;btn.textContent='جارٍ التحقق…';
  let status='verified';
  try{
   if(CONFIG.verifyMode==='blocklist'&&await phoneIsBlocked(ph))status='blocked';
   else if(CONFIG.verifyMode==='existing')status=(await phoneHasOrders(ph))?'verified':'pending';
   else if(CONFIG.verifyMode==='off')status='verified';
+  if(CONFIG.requireApproval)status='pending';
  }catch(e){}
  btn.disabled=false;btn.textContent='تسجيل';
  if(status==='blocked'){gateErr('الرقم ده مسجّل عندنا كموزع — تطبيق جيفز للعملاء. لو في مشكلة اتواصل مع الإدارة.');return;}
- setCust({name:nm,phone:ph,city:ct,status:status,ts:Date.now()});
+ setCust({name:nm,phone:ph,gov:gv,city:ct,area:ar,street:st,status:status,ts:Date.now()});
+ try{const ca=document.getElementById('cAddr');if(ca&&!ca.value.trim())ca.value=[gv,ct,ar,st].filter(Boolean).join(' - ');}catch(e){}
  const rc=document.getElementById('regChip');if(rc)rc.textContent='حسابي';
- if(status==='pending'){openGate();return;}
+ if(status==='pending'){sendCustomerRequest({name:nm,phone:ph,gov:gv,city:ct,area:ar,street:st});openGate();return;}
  setVisitorMode(false);
  const gn=document.getElementById('greetName');if(gn)gn.textContent='أهلاً '+nm;
  closeGate();toast('تم التسجيل — الأسعار اتفتحت ✓');
@@ -2524,14 +2606,24 @@ async function doRegister(){
 document.getElementById('gGo').onclick=doRegister;
 document.getElementById('gVisitor').onclick=()=>{setVisitorMode(true);closeGate();toast('بتتصفح كزائر — الأسعار مخفية');renderGrid();};
 document.getElementById('gVisitor2').onclick=()=>{setVisitorMode(true);closeGate();renderGrid();};
+let pendTimer=null;
+function startPendPoll(){
+ if(pendTimer)return;
+ pendTimer=setInterval(async()=>{
+  if(!CUST||CUST.status!=='pending'){clearInterval(pendTimer);pendTimer=null;return;}
+  const st=await checkCustomerStatus(CUST.phone);
+  if(st==='accepted'){clearInterval(pendTimer);pendTimer=null;setCust(Object.assign({},CUST,{status:'verified'}));closeGate();syncChip();renderGrid();fetchPoints();toast('تم التأكيد — الأسعار اتفتحت ✓');}
+ },45000);
+}
 document.getElementById('gPhone').addEventListener('keydown',e=>{if(e.key==='Enter')doRegister();});
 function gv34Init(){
  document.body.classList.toggle('visitor',!custVerified());
  if(/[?&]t=/.test(location.search))return;              // صفحة تتبع طلب — مش محتاجة تسجيل
- if(!CUST){if(!isVisitorMode())openGate();}
+ if(!CUST){if(!isVisitorMode()&&!isAdminDevice())openGate();}
  else{
   if(CUST.name){const gn=document.getElementById('greetName');if(gn)gn.textContent='أهلاً '+CUST.name;}
   if(CUST.status==='pending'&&!isVisitorMode())openGate();
+  if(CUST.status==='pending'){startPendPoll();checkCustomerStatus(CUST.phone).then(st=>{if(st==='accepted'){setCust(Object.assign({},CUST,{status:'verified'}));closeGate();syncChip();renderGrid();fetchPoints();}});}
   if(custVerified())fetchPoints();
  }
  // زر تسجيل صغير في الهيدر
