@@ -681,6 +681,15 @@ body.dark #grid .iincart{background:#12301f;color:#5ee08f}
 @media (max-width:369px){#gate h2{font-size:20px!important}#gate .gf{font-size:13px!important;padding:12px!important}#gate .gbtn{font-size:15px!important;padding:14px!important}}
 
 </style>
+<style id="v45anim">
+.rwcard .rwfill{will-change:width}
+.rwcard .rwcarton{will-change:right}
+@media (prefers-reduced-motion: no-preference){
+ .rwcard .rwfill{transition:width .9s cubic-bezier(.22,.61,.36,1)}
+ .rwcard .rwcarton{transition:right .9s cubic-bezier(.22,.61,.36,1)}
+}
+@keyframes rwpop{0%{transform:scale(1)}45%{transform:scale(1.2) rotate(-7deg)}72%{transform:scale(.95) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+</style>
 </head>
 <body>
 <div id="gate">
@@ -713,7 +722,7 @@ body.dark #grid .iincart{background:#12301f;color:#5ee08f}
 <header>
 <div class="hrow2">
 <div class="avatar"><img class="logo" src="img/geviss-web-logo.png" alt="GEVISS"></div>
-<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 44</div></div></div>
+<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 45</div></div></div>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
 <div class="srow"><input id="q" type="search" placeholder="ابحث بالاسم أو الكود…"></div>
@@ -721,7 +730,7 @@ body.dark #grid .iincart{background:#12301f;color:#5ee08f}
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 44</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 45</div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -737,7 +746,8 @@ body.dark #grid .iincart{background:#12301f;color:#5ee08f}
 <div class="mt">تتبّع طلب</div>
 <div class="mrow"><input id="trIn" placeholder="الصق لينك تتبع الطلب هنا"><button id="trGo">تتبّع</button></div>
 <button class="mb" id="moreOrders">سجل الطلبات</button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 44</div>
+<button class="mb" id="moreWelcome">شاشة الترحيب (معاينة)</button>
+<div class="mver" id="mver">جيفز مصر — الإصدار 45</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -1017,9 +1027,31 @@ function rwHTML(){
 }
 function rewardsCard(){
  const el=document.createElement('div');el.className='rwcard';el.id='rwcard';el.style.gridColumn='1/-1';
- el.innerHTML=rwHTML();return el;
+ el.innerHTML=rwHTML();rwAnimate(el);return el;
 }
-function updateRewards(){const el=document.getElementById('rwcard');if(el&&custVerified())el.innerHTML=rwHTML();}
+function updateRewards(){const el=document.getElementById('rwcard');if(el&&custVerified()){el.innerHTML=rwHTML();rwAnimate(el);}}
+let rwAnimated=false;
+function rwAnimate(el){
+ try{
+  if(!el)return;
+  const pts=rwPts(),disc=Number(CONFIG.pointsDiscount)||5000;
+  if(rwAnimated||!(pts>0))return;
+  rwAnimated=true;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const fill=el.querySelector('.rwfill'),cart=el.querySelector('.rwcarton'),chest=el.querySelector('.rwchest');
+  const tw=fill?fill.style.width:'',tr=cart?cart.style.right:'';
+  if(fill){fill.style.transition='none';fill.style.width='0px';}
+  if(cart){cart.style.transition='none';cart.style.right='6px';}
+  void el.offsetWidth;
+  if(fill)fill.style.transition='';
+  if(cart)cart.style.transition='';
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+   if(fill)fill.style.width=tw;
+   if(cart)cart.style.right=tr;
+  });});
+  if(chest&&pts>=disc)chest.style.animation='rwpop .7s cubic-bezier(.34,1.56,.64,1) .95s both';
+ }catch(e){}
+}
 // ===== v42: عرض المنتج بعائلات مقاسات (شريحة مقاس + وحدة + كمية) =====
 var gvFamSel={};
 function gvNum(t){return String(t||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);});}
@@ -2684,6 +2716,7 @@ function applyTheme(d){
  document.getElementById('moreX').onclick=()=>mo.classList.remove('open');
  mo.addEventListener('click',e=>{if(e.target===mo)mo.classList.remove('open');});
  document.getElementById('moreOrders').onclick=()=>{mo.classList.remove('open');go({page:'orders'});};
+ document.getElementById('moreWelcome').onclick=()=>{mo.classList.remove('open');location.href=location.pathname+'?welcome';};
  document.getElementById('trGo').onclick=()=>{
   const v=document.getElementById('trIn').value||'';const m=v.match(/[?&]t=([0-9a-fA-F-]{20,})/);
   if(!m){toast('الصق لينك التتبع كامل');return;}
@@ -2982,6 +3015,7 @@ function bioHelp(d){
  sh.querySelector('#bshSec').onclick=function(){if(secMode==='gate'){shut();hideEntry();openGate();}else{shut();}};
  sh.querySelector('#bshX').onclick=shut;bd.onclick=shut;
 }
+var WELCOME_PREVIEW=/[?&]welcome\b/.test(location.search);
 function showEntry(st){
  css();cssBio();var d=el();d.innerHTML=entryHTML(st);d.classList.add('on');document.body.classList.add('locked');
  try{if(window.__wireAdmin)window.__wireAdmin(d.querySelector('.chip'));}catch(e){}
@@ -3014,6 +3048,12 @@ function showEntry(st){
   };
   d.querySelector('#entLogin').onclick=function(e){if(e)e.preventDefault();hideEntry();openGate();};
   d.querySelector('#entVis').onclick=function(e){if(e)e.preventDefault();setVisitorMode(true);hideEntry();closeGate();};
+  if(WELCOME_PREVIEW){
+   var vv=d.querySelector('#entVis');if(vv)vv.textContent='رجوع للتطبيق';
+   vv.onclick=function(e){if(e)e.preventDefault();hideEntry();};
+   var gv1=document.getElementById('gVisitor');if(gv1)gv1.onclick=function(){closeGate();};
+   var gv2=document.getElementById('gVisitor2');if(gv2)gv2.onclick=function(){closeGate();};
+  }
  }
 }
 function showBioBar(){
@@ -3033,6 +3073,7 @@ function showBioBar(){
 }
 function entryInit(){
  try{
+  if(WELCOME_PREVIEW){showEntry('new');return;}
   if(/[?&]t=/.test(location.search))return;
   if(/[?&]admin\b/.test(location.search))return;
   if(isAdminDevice())return;
