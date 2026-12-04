@@ -481,13 +481,13 @@ body.dark .orow button[data-a=archive]{background:#232837 !important;color:#e6e9
 <div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div></div>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
-<div id="verTop">الإصدار 21</div>
+<div id="verTop">الإصدار 22</div>
 <div class="srow"><input id="q" type="search" placeholder="ابحث بالاسم أو الكود…"></div>
 </header>
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 21<span id="admLink" role="button" aria-label="lock" tabindex="0" style="color:#c9c9ce;display:inline-block;vertical-align:-2px;margin-inline-start:8px;padding:4px 6px;cursor:pointer"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 22<span id="admLink" role="button" aria-label="lock" tabindex="0" style="color:#c9c9ce;display:inline-block;vertical-align:-2px;margin-inline-start:8px;padding:4px 6px;cursor:pointer"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -502,7 +502,7 @@ body.dark .orow button[data-a=archive]{background:#232837 !important;color:#e6e9
 <div class="mt">تتبّع طلب</div>
 <div class="mrow"><input id="trIn" placeholder="الصق لينك تتبع الطلب هنا"><button id="trGo">تتبّع</button></div>
 <button class="mb" id="moreOrders">سجل الطلبات</button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 21</div>
+<div class="mver" id="mver">جيفز مصر — الإصدار 22</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -888,9 +888,9 @@ function renderItems(g,filterFn,order){
  });
 }
 // شرائح الخصم التلقائي حسب إجمالي الكراتين في الطلب (القطع بتتحوّل لكراتين بحجم كرتونة كل صنف)
-const DISC_TIERS=[[15,20],[10,10],[5,8],[1,5],[0,3]]; // [الحد الأدنى للكراتين، نسبة الخصم] — من الأعلى للأقل
-function discFor(c){for(const [min,pc] of DISC_TIERS){if(min===15?c>15:c>=min)return pc;}return 3;}
-function nextTier(c){const up=[[1,5],[5,8],[10,10],[15.0001,20]];for(const [min,pc] of up){if(c<min)return {need:Math.max(0,Math.ceil((min-c)*100)/100),pc};}return null;}
+const DISC_TIERS=[[30,15],[20,10],[10,7],[5,5]]; // [الحد، نسبة الخصم]: الخصم بيبدأ بعد الحد (أكتر من الحد). من 1 لحد 5 كراتين 3%
+function discFor(c){for(const [thr,pc] of DISC_TIERS){if(c>thr)return pc;}return 3;}
+function nextTier(c){const up=[[5,5],[10,7],[20,10],[30,15]];for(const [thr,pc] of up){if(c<=thr)return {over:Math.round((thr-c)*100)/100,pc,st:1};}return null;}
 function totals(){
  let cnt=0,pcs=0,sum=0,ctn=0;
  for(const k in cart){const e=cart[k];if(!e||!e.q)continue;const it=ITEMS[k];const n=cartonN(it);const m=e.u==='c'?n:1;cnt++;pcs+=e.q*m;if(n>0)ctn+=e.u==='c'?e.q:e.q/n;const up=uprice(it,e.u);if(up!=null)sum+=up*e.q;}
@@ -938,7 +938,7 @@ function renderCartPage(g){
   <div class="tr"><span>الإجمالي قبل الخصم</span><span>${fmt(t.sum)} ج</span></div>
   ${discPct>0?`<div class="tr"><span>الخصم ${discPct}%</span><span>− ${fmt(t.disc)} ج</span></div>`:''}
   <div class="tr f"><span>الصافي</span><span>${fmt(t.net)} ج</span></div>
-  <div class="setnote" style="margin:8px 0 0">إجمالي الطلب ${fmt(t.ctn)} كرتونة — الخصم تلقائي.${(()=>{const n=nextTier(t.ctn);return n?` زوّد ${fmt(n.need)} كرتونة كمان ويبقى الخصم ${n.pc}%`:' وصلت لأعلى خصم';})()}</div>`;
+  <div class="setnote" style="margin:8px 0 0">إجمالي الطلب ${fmt(t.ctn)} كرتونة — الخصم تلقائي.${(()=>{const n=nextTier(t.ctn);return n?(n.st?(n.over>0?` زوّد أكتر من ${fmt(n.over)} كرتونة كمان ويبقى الخصم ${n.pc}%`:` زوّد أي كمية كمان ويبقى الخصم ${n.pc}%`):` زوّد ${fmt(n.over)} كرتونة كمان ويبقى الخصم ${n.pc}%`):' وصلت لأعلى خصم';})()}</div>`;
  g.appendChild(tot);
  const acts=document.createElement('div');acts.className='cartacts';
  acts.innerHTML='<button id="goCheck">إتمام الطلب ‹</button>';
