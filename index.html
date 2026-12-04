@@ -472,6 +472,26 @@ header{padding:7px 12px 8px!important}
 #nav #admLink{flex:0 0 34px;width:34px;padding:4px 0;color:#b9b9be;align-self:center;gap:0}
 #nav #admLink svg{width:17px;height:17px}
 body.dark #nav #admLink{color:#7d8ba6}
+/* ===== v24: تأكيد واتساب ===== */
+.waconf{background:#fff;border:1.5px solid #10803c;border-radius:12px;padding:8px 10px;margin:4px 0 10px}
+.waconf-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:13px;margin-bottom:6px;color:#231f20}
+.waconf-head b{background:#10803c;color:#fff;border-radius:999px;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;padding:0 6px}
+.waconf-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid #ececef}
+.waconf .wc-info{display:flex;flex-direction:column;min-width:0;font-size:13px;color:#231f20;line-height:1.5}
+.waconf .wc-info b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.waconf .wc-info span{font-size:12px;color:#6f6f76;font-weight:700}
+.waconf .wc-btns{display:flex;gap:6px;flex-shrink:0}
+.waconf button{font-family:inherit;font-weight:800;font-size:12px;border:0;border-radius:8px;padding:8px 11px;cursor:pointer}
+.waconf .wc-send{background:#25D366;color:#fff}
+.waconf .wc-share{background:#f1f1f2;color:#231f20;border:1px solid #e0e0e2}
+.waconf .wc-skip{background:#f1f1f2;color:#6f6f76}
+.waconf .wc-bad{font-size:12px;color:#c62828;font-weight:700;align-self:center}
+.waconf .wc-all{background:transparent;color:#6f6f76;padding:2px 6px}
+.waconf .wc-more{font-size:12px;color:#6f6f76;padding-top:4px}
+body.dark .waconf{background:#0f1117!important;border-color:#2e9e5a!important}
+body.dark .waconf-head,body.dark .waconf .wc-info{color:#e8ecf5!important}
+body.dark .waconf .wc-info span,body.dark .waconf .wc-all,body.dark .waconf .wc-more{color:#c3cde0!important}
+body.dark .waconf .wc-share,body.dark .waconf .wc-skip{background:#232837!important;color:#e6e9f2!important;border-color:#2c3550!important}
 /* ===== v20: no squashed text ===== */
 .name{line-height:1.5;height:46px}
 .code{line-height:1.6;min-height:20px;height:auto;overflow:visible}
@@ -494,7 +514,7 @@ body.dark #nav #admLink{color:#7d8ba6}
 <header>
 <div class="hrow2">
 <div class="avatar"><img class="logo" src="img/geviss-web-logo.png" alt="GEVISS"></div>
-<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 23</div></div></div>
+<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 24</div></div></div>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
 <div class="srow"><input id="q" type="search" placeholder="ابحث بالاسم أو الكود…"></div>
@@ -502,7 +522,7 @@ body.dark #nav #admLink{color:#7d8ba6}
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 23</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 24</div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -518,7 +538,7 @@ body.dark #nav #admLink{color:#7d8ba6}
 <div class="mt">تتبّع طلب</div>
 <div class="mrow"><input id="trIn" placeholder="الصق لينك تتبع الطلب هنا"><button id="trGo">تتبّع</button></div>
 <button class="mb" id="moreOrders">سجل الطلبات</button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 23</div>
+<div class="mver" id="mver">جيفز مصر — الإصدار 24</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -1601,6 +1621,7 @@ function renderDash(){
   ${topL.length?topL.map(([n,q])=>`<div class="drow"><span>${esc(n)}</span><span>${fmt(q)}</span></div>`).join(''):'<div class="drow">لا توجد بيانات</div>'}
   <div class="dsec">أكبر العملاء (بالقيمة)</div>
   ${topC.length?topC.map(c=>`<div class="drow"><span>${esc(c.n)} — ${c.c} طلب</span><span>${fmt(c.v)} ج</span></div>`).join(''):'<div class="drow">لا توجد بيانات</div>'}`;
+ {const wt=waTrayEl();if(wt)L.insertBefore(wt,L.firstChild);}
 }
 function downloadBlob(blob,name){const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6000);}
 function csvCell(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"';}
@@ -1677,6 +1698,66 @@ setInterval(async()=>{
  if(!L||!L.offsetParent||!adminTok||aBusy)return;
  if(await autoArchiveDone())fetchOrdersAdmin();
 },60000);
+
+/* ===== v24: تأكيد واتساب للعميل (زي القرشي) — الأدمن يضغط «إرسال» بس، مفيش إرسال تلقائي ===== */
+const LS_WA_DONE='gvWaConfirmDone',LS_WA_BASE='gvWaConfirmBase';
+function waDoneSet(){try{return new Set(JSON.parse(localStorage.getItem(LS_WA_DONE)||'[]').map(String));}catch(e){return new Set();}}
+function waMarkDone(ids){const set=waDoneSet();(Array.isArray(ids)?ids:[ids]).forEach(i=>set.add(String(i)));try{localStorage.setItem(LS_WA_DONE,JSON.stringify(Array.from(set).slice(-800)));}catch(e){}}
+function waPhone(p){let d=arDigits(String(p==null?'':p)).replace(/\D/g,'');if(d.indexOf('0020')===0)d=d.slice(2);if(/^01[0-9]{9}$/.test(d))return '2'+d;if(/^201[0-9]{9}$/.test(d))return d;return '';}
+function waConfirmText(o){
+ const c=(o.payload&&o.payload.cust)||{};
+ const nm=String(c.name||'').replace(/\s+/g,' ').replace(/^(ال)?أستاذ\s+/,'').trim();
+ const who=nm?'أستاذ '+nm:'حضرتك';
+ return ['✨ *Geviss Egypt* ✨','━━━━━━━━━━━━━━','السلام عليكم '+who+' 🌹','معاك إدارة Geviss Egypt بخصوص طلب حضرتك رقم '+orderNo({uid:o.id}),'','✅ تم استلام طلبك','🔄 جاري مراجعته وتجهيزه','📞 وهنبلغك بالرد في أقرب وقت','','ولو محتاج أي تعديل إحنا تحت أمرك 🌸','أسرة Geviss Egypt تتمنى لك يوماً سعيداً 🌞','━━━━━━━━━━━━━━'].join('\n');
+}
+function waConfirmLink(o){const ph=waPhone(o.payload&&o.payload.cust&&o.payload.cust.phone);return ph?'https://wa.me/'+ph+'?text='+encodeURIComponent(waConfirmText(o)):'';}
+function waPending(){
+ let base=null;try{base=localStorage.getItem(LS_WA_BASE);}catch(e){}
+ if(!base){waMarkDone(adminOrders.map(o=>o.id));try{localStorage.setItem(LS_WA_BASE,String(Date.now()));}catch(e){}return [];}
+ const done=waDoneSet(),lim=Date.now()-3*864e5;
+ return adminOrders.filter(o=>!o.archived_at&&normStatus(o.status)===ST_RECV&&!done.has(String(o.id))&&Date.parse(o.created_at)>lim);
+}
+function waTrayEl(){
+ const list=waPending();if(!list.length)return null;
+ const t=document.createElement('div');t.className='waconf';
+ t.innerHTML=`<div class="waconf-head"><span>📨 تأكيد واتساب للعملاء</span><b>${list.length}</b></div>`+list.slice(0,6).map(o=>{const c=(o.payload&&o.payload.cust)||{};const ok=!!waConfirmLink(o);
+  return `<div class="waconf-row"><div class="wc-info"><b>${esc(c.name||'بدون اسم')}</b><span>#${orderNo({uid:o.id})}</span></div><div class="wc-btns">${ok?`<button class="wc-send" data-w="send" data-id="${esc(o.id)}">📨 واتساب</button>`:'<span class="wc-bad">رقم غير صالح</span>'}<button class="wc-share" data-w="share" data-id="${esc(o.id)}">↗ مشاركة</button><button class="wc-skip" data-w="skip" data-id="${esc(o.id)}">تخطي</button></div></div>`;}).join('')
+  +(list.length>6?`<div class="wc-more">+ ${list.length-6} تانيين بعد ما تخلّص دول</div>`:'')+'<div style="text-align:left"><button class="wc-all" data-w="all">تخطي الكل</button></div>';
+ t.onclick=e=>{const b=e.target.closest('button[data-w]');if(!b)return;e.stopPropagation();const w=b.dataset.w,id=b.dataset.id;const o=adminOrders.find(x=>String(x.id)===String(id));
+  if(w==='send'){const l=o?waConfirmLink(o):'';if(!l){aToast('رقم العميل مش صالح لواتساب');return;}waMarkDone(id);window.open(l,'_blank');}
+  else if(w==='share'){if(!o)return;waMarkDone(id);window.open('https://wa.me/?text='+encodeURIComponent(waConfirmText(o)),'_blank');}
+  else if(w==='skip')waMarkDone(id);
+  else if(w==='all')waMarkDone(waPending().map(x=>x.id));
+  if(aMode==='dash')renderDash();else renderOrdersAdmin();};
+ return t;
+}
+function waBeep(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const c=new AC(),o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=880;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(0.001,c.currentTime);g.gain.exponentialRampToValueAtTime(0.25,c.currentTime+0.02);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+0.35);o.start();o.stop(c.currentTime+0.36);setTimeout(()=>{try{c.close();}catch(e){}},600);}catch(e){}}
+async function waSysNotif(title,body){try{if(!('Notification' in window)||Notification.permission!=='granted')return;const opt={body:body,tag:'gv-admin-new',renotify:true,icon:'icon-192.png'};if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){const reg=await navigator.serviceWorker.getRegistration();if(reg&&reg.showNotification){await reg.showNotification(title,opt);return;}}new Notification(title,opt);}catch(e){}}
+let waAnnounced=new Set(),waPolling=false,waAsked=false;
+async function waPoll(){
+ if(waPolling||!adminTok||aBusy)return;
+ const L=document.getElementById('aList');if(!L||!L.offsetParent||(aMode!=='dash'&&aMode!=='orders'))return;
+ waPolling=true;
+ try{
+  if(!waAsked){waAsked=true;try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission();}catch(e){}}
+  const r=await fetch(SUPA_URL+'/rest/v1/orders?select=id,created_at,status,payload,archived_at&archived_at=is.null&order=created_at.desc&limit=100',{headers:{apikey:SUPA_ANON,Authorization:'Bearer '+adminTok}});
+  if(!r.ok)return;
+  const fresh=await r.json();if(!Array.isArray(fresh))return;
+  const sig=a=>a.map(o=>o.id+'|'+o.status).join(',');
+  if(sig(fresh)===sig(adminOrders))return;
+  adminOrders=fresh;
+  const pend=waPending().filter(o=>!waAnnounced.has(String(o.id)));
+  pend.forEach(o=>waAnnounced.add(String(o.id)));
+  if(pend.length){
+   const last=pend[0],c=(last.payload&&last.payload.cust)||{};
+   const txt=pend.length===1?'📨 طلب جديد من '+(c.name||'عميل')+' #'+orderNo({uid:last.id})+' — ابعتله التأكيد':'📨 '+pend.length+' طلبات جديدة محتاجة تأكيد واتساب';
+   waBeep();waSysNotif('🔔 جيفز مصر — طلب جديد',txt);aToast(txt);
+  }
+  if(aMode==='dash')renderDash();else renderOrdersAdmin();
+ }catch(e){}
+ finally{waPolling=false;}
+}
+setInterval(waPoll,45000);
 async function patchOrder(id,body){
  try{const r=await fetch(SUPA_URL+'/rest/v1/orders?id=eq.'+id,{method:'PATCH',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+adminTok,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(body)});return r.ok;}catch(e){return false;}
 }
@@ -1690,6 +1771,7 @@ function orderDetailsHTML(p){
 }
 function renderOrdersAdmin(){
  const L=document.getElementById('aList');L.innerHTML='';
+ {const wt=waTrayEl();if(wt)L.appendChild(wt);}
  const chips=[['all','الكل'],['recv',ST_RECV],['work',ST_WORK],['ready',ST_READY],['done',ST_DONE],['arch','الأرشيف']];
  const cw=document.createElement('div');cw.style.cssText='display:flex;gap:6px;flex-wrap:wrap;padding:6px 0 10px';
  cw.innerHTML=chips.map(([k,t])=>`<button data-f="${k}" class="otab${aFilter===k?' on':''}" style="flex:0 0 auto;padding:7px 12px">${t}</button>`).join('')
