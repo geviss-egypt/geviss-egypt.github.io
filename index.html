@@ -456,6 +456,22 @@ body.dark .crow .csub,body.dark .note,body.dark .setnote,body.dark .carttot .tr,
 body.dark .carttot .tr.f{color:#fff!important}
 
 body.dark .orow button[data-a=archive]{background:#232837 !important;color:#e6e9f2 !important}
+/* ===== v23: compact header + lock in nav ===== */
+header{padding:7px 12px 8px!important}
+.hrow2{gap:10px!important}
+.avatar{width:78px!important;height:38px!important;border-radius:12px!important}
+.avatar .logo{padding:6px 8px!important}
+#themeBtn{width:38px!important;height:38px!important;border-radius:12px!important;font-size:17px!important}
+.gh{font-size:17px!important;line-height:1.3!important}
+.gsrow{display:flex;align-items:baseline;gap:8px;min-width:0}
+.gsrow .gs{flex:0 1 auto;min-width:0;font-size:12px!important;line-height:1.35!important}
+.gsrow #verTop{flex:0 0 auto;padding:0!important;font-size:11px!important;line-height:1.35!important;background:none}
+.srow{padding-top:6px!important}
+#q{padding:9px 14px!important;font-size:14.5px!important;border-radius:14px!important}
+#ver{padding-bottom:104px!important}
+#nav #admLink{flex:0 0 34px;width:34px;padding:4px 0;color:#b9b9be;align-self:center;gap:0}
+#nav #admLink svg{width:17px;height:17px}
+body.dark #nav #admLink{color:#7d8ba6}
 /* ===== v20: no squashed text ===== */
 .name{line-height:1.5;height:46px}
 .code{line-height:1.6;min-height:20px;height:auto;overflow:visible}
@@ -478,16 +494,15 @@ body.dark .orow button[data-a=archive]{background:#232837 !important;color:#e6e9
 <header>
 <div class="hrow2">
 <div class="avatar"><img class="logo" src="img/geviss-web-logo.png" alt="GEVISS"></div>
-<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div></div>
+<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 23</div></div></div>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
-<div id="verTop">الإصدار 22</div>
 <div class="srow"><input id="q" type="search" placeholder="ابحث بالاسم أو الكود…"></div>
 </header>
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 22<span id="admLink" role="button" aria-label="lock" tabindex="0" style="color:#c9c9ce;display:inline-block;vertical-align:-2px;margin-inline-start:8px;padding:4px 6px;cursor:pointer"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 23</div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -495,6 +510,7 @@ body.dark .orow button[data-a=archive]{background:#232837 !important;color:#e6e9
 <button id="cartBtn" data-n="cart" aria-label="السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3h2.3l2.2 10.8h11.4l1.9-7.6H6.3"/><circle cx="9" cy="19.5" r="1.6"/><circle cx="17.5" cy="19.5" r="1.6"/></svg><span>السلة</span><i id="cartBadge"></i></button>
 <button data-n="pending" aria-label="المعلّق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>المعلّق</span><i id="pendBadge"></i></button>
 <button data-n="more" aria-label="المزيد"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg><span>المزيد</span></button>
+<button id="admLink" type="button" aria-label="الإدارة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
 </nav>
 <div id="moreov"><div class="msheet">
 <div class="mh"><b>المزيد</b><button id="moreX" aria-label="إغلاق">✕</button></div>
@@ -502,7 +518,7 @@ body.dark .orow button[data-a=archive]{background:#232837 !important;color:#e6e9
 <div class="mt">تتبّع طلب</div>
 <div class="mrow"><input id="trIn" placeholder="الصق لينك تتبع الطلب هنا"><button id="trGo">تتبّع</button></div>
 <button class="mb" id="moreOrders">سجل الطلبات</button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 22</div>
+<div class="mver" id="mver">جيفز مصر — الإصدار 23</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
