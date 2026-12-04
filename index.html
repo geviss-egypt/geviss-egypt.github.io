@@ -455,6 +455,7 @@ body.dark [style*="color:#8a8a8e"],body.dark [style*="color:#6B7A8C"],body.dark 
 body.dark .crow .csub,body.dark .note,body.dark .setnote,body.dark .carttot .tr,body.dark .carttot .ct-h{color:#d3dbea!important}
 body.dark .carttot .tr.f{color:#fff!important}
 
+body.dark .orow button[data-a=archive]{background:#232837 !important;color:#e6e9f2 !important}
 /* ===== v20: no squashed text ===== */
 .name{line-height:1.5;height:46px}
 .code{line-height:1.6;min-height:20px;height:auto;overflow:visible}
@@ -480,13 +481,13 @@ body.dark .carttot .tr.f{color:#fff!important}
 <div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div></div>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
-<div id="verTop">الإصدار 20</div>
+<div id="verTop">الإصدار 21</div>
 <div class="srow"><input id="q" type="search" placeholder="ابحث بالاسم أو الكود…"></div>
 </header>
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 20<span id="admLink" role="button" aria-label="lock" tabindex="0" style="color:#c9c9ce;display:inline-block;vertical-align:-2px;margin-inline-start:8px;padding:4px 6px;cursor:pointer"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 21<span id="admLink" role="button" aria-label="lock" tabindex="0" style="color:#c9c9ce;display:inline-block;vertical-align:-2px;margin-inline-start:8px;padding:4px 6px;cursor:pointer"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -501,7 +502,7 @@ body.dark .carttot .tr.f{color:#fff!important}
 <div class="mt">تتبّع طلب</div>
 <div class="mrow"><input id="trIn" placeholder="الصق لينك تتبع الطلب هنا"><button id="trGo">تتبّع</button></div>
 <button class="mb" id="moreOrders">سجل الطلبات</button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 20</div>
+<div class="mver" id="mver">جيفز مصر — الإصدار 21</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -1611,7 +1612,9 @@ function aToast(msg){
  m.textContent=msg;m.style.cssText='position:fixed;bottom:70px;left:12px;right:12px;background:#231f20;color:#fff;padding:10px;border-radius:10px;text-align:center;font-weight:700;z-index:70';
  clearTimeout(window._aT);window._aT=setTimeout(()=>{m.textContent='';m.style.cssText='';},3500);
 }
+let _fseq=0;
 async function fetchOrdersAdmin(dash){
+ const my=++_fseq;
  const L=document.getElementById('aList');
  L.innerHTML='<div style="text-align:center;color:#8a8a8e;padding:24px;font-weight:700">جارٍ التحميل…</div>';
  const h={apikey:SUPA_ANON,Authorization:'Bearer '+adminTok};
@@ -1621,21 +1624,43 @@ async function fetchOrdersAdmin(dash){
    fetch(SUPA_URL+'/rest/v1/orders?select=id,created_at,status,payload,archived_at&archived_at=not.is.null&order=archived_at.desc&limit=200',{headers:h})
   ]);
   if(!r1.ok){L.innerHTML='<div style="text-align:center;color:#DC2626;padding:24px;font-weight:700">فشل التحميل — سجل دخول تاني</div>';return;}
-  adminOrders=await r1.json();
-  aArchive=r2.ok?await r2.json():[];
+   const n1=await r1.json();const n2=r2.ok?await r2.json():[];
+  if(my!==_fseq)return;
+  adminOrders=n1;aArchive=n2;
  }catch(e){L.innerHTML='<div style="text-align:center;color:#DC2626;padding:24px;font-weight:700">مشكلة في الاتصال</div>';return;}
+ if(await autoArchiveDone()){fetchOrdersAdmin(dash);return;}
+ if(my!==_fseq)return;
  await purgeOldArchive();
  if(dash===true||aMode==='dash')renderDash();else renderOrdersAdmin();
 }
 async function purgeOldArchive(){
- const cut=Date.now()-30*864e5;
- const old=aArchive.filter(o=>o.archived_at&&Date.parse(o.archived_at)<cut);
+ /* delivered orders: deleted 24h after archive; other archived orders: 30 days */
+ const now=Date.now();
+ const dead=o=>{if(!o.archived_at)return false;const age=now-Date.parse(o.archived_at);return normStatus(o.status)===ST_DONE?age>=864e5:age>=30*864e5;};
+ const old=aArchive.filter(dead);
  if(!old.length)return;
  try{
-  const r=await fetch(SUPA_URL+'/rest/v1/orders?archived_at=lt.'+encodeURIComponent(new Date(cut).toISOString()),{method:'DELETE',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+adminTok,Prefer:'return=representation'}});
-  if(r.ok){const gone=await r.json();aArchive=aArchive.filter(o=>!(o.archived_at&&Date.parse(o.archived_at)<cut));aToast('اتمسح '+gone.length+' طلب عدّى عليه 30 يوم في الأرشيف');}
+  const ids=old.map(o=>o.id).join(',');
+  const r=await fetch(SUPA_URL+'/rest/v1/orders?id=in.('+ids+')',{method:'DELETE',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+adminTok,Prefer:'return=representation'}});
+  if(r.ok){const gone=await r.json();const g=new Set(gone.map(x=>x.id));aArchive=aArchive.filter(o=>!g.has(o.id));aToast('اتمسح '+gone.length+' طلب من الأرشيف');}
  }catch(e){}
 }
+const AUTO_ARCH_MS=5*60*1000;
+async function autoArchiveDone(){
+ let moved=0;
+ for(const o of adminOrders.slice()){
+  if(o.archived_at||normStatus(o.status)!==ST_DONE)continue;
+  const p=o.payload||{};
+  if(!p.doneAt){p.doneAt=Date.now();o.payload=p;await patchOrder(o.id,{payload:p});continue;}
+  if(Date.now()-p.doneAt>=AUTO_ARCH_MS){if(await patchOrder(o.id,{archived_at:new Date().toISOString()}))moved++;}
+ }
+ return moved;
+}
+setInterval(async()=>{
+ const L=document.getElementById('aList');
+ if(!L||!L.offsetParent||!adminTok||aBusy)return;
+ if(await autoArchiveDone())fetchOrdersAdmin();
+},60000);
 async function patchOrder(id,body){
  try{const r=await fetch(SUPA_URL+'/rest/v1/orders?id=eq.'+id,{method:'PATCH',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+adminTok,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(body)});return r.ok;}catch(e){return false;}
 }
@@ -1680,10 +1705,10 @@ function renderOrdersAdmin(){
   const p=o.payload||{};const dt=new Date(o.created_at);
   const d=document.createElement('div');d.className='orow';
   const isArch=!!o.archived_at;
-  const archDays=isArch?Math.max(0,30-Math.floor((Date.now()-Date.parse(o.archived_at))/864e5)):0;
+  const _dn=normStatus(o.status)===ST_DONE;const archLeft=isArch?(_dn?(Math.max(0,Math.ceil((864e5-(Date.now()-Date.parse(o.archived_at)))/36e5))+' ساعة'):(Math.max(0,30-Math.floor((Date.now()-Date.parse(o.archived_at))/864e5))+' يوم')):'';
   d.innerHTML=`<div class="orow-top"><div class="oname">${esc(p.cust&&p.cust.name||'بدون اسم')} <span class="ocode">#${orderNo({uid:o.id})}</span></div><span class="ochip">${statusChip(o.status)}</span></div>
    <div class="ocode">${dt.toLocaleDateString('ar-EG-u-nu-latn')} ${dt.toLocaleTimeString('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit'})}${p.cust&&p.cust.phone?' — '+esc(p.cust.phone):''}</div>
-   <div style="display:flex;justify-content:space-between;align-items:center"><div class="ocode">${(p.lines||[]).length} صنف — ${p.pcs||0} قطعة${isArch?' — باقي '+archDays+' يوم في الأرشيف':''}</div><div class="oprice">${p.net!=null?fmt(p.net)+' ج':''}</div></div>
+   <div style="display:flex;justify-content:space-between;align-items:center"><div class="ocode">${(p.lines||[]).length} صنف — ${p.pcs||0} قطعة${isArch?' — باقي '+archLeft+' في الأرشيف':''}</div><div class="oprice">${p.net!=null?fmt(p.net)+' ج':''}</div></div>
    <div class="odetails" style="display:none">${orderDetailsHTML(p)}</div>`;
   d.querySelector('.orow-top').onclick=()=>{const x=d.querySelector('.odetails');x.style.display=x.style.display==='none'?'block':'none';};
   d.querySelector('.ochip').onclick=async e=>{
@@ -1692,7 +1717,9 @@ function renderOrdersAdmin(){
    const nx=nextStatus(o.status);
    if(nx===normStatus(o.status)){aToast('الطلب خلص خلاص — انقله للأرشيف');return;}
    o.status=nx;
-   if(await patchOrder(o.id,{status:nx})){aToast('الحالة بقت: '+nx);renderOrdersAdmin();}
+   const body={status:nx};
+   if(nx===ST_DONE){p.doneAt=Date.now();o.payload=p;body.payload=p;}
+   if(await patchOrder(o.id,body)){aToast('الحالة بقت: '+nx);renderOrdersAdmin();}
    else aToast('مش عارف أغيّر الحالة — جرّب تحديث');
   };
   const bar=document.createElement('div');bar.style.cssText='display:flex;gap:6px;margin-top:6px;flex-wrap:wrap';
@@ -1701,19 +1728,23 @@ function renderOrdersAdmin(){
     <button data-a="hard" style="padding:7px 10px;border:0;border-radius:8px;background:#fdecec;color:#c62828;font-size:12px;font-weight:800;font-family:inherit">حذف نهائي</button>`;
   }else{
    bar.innerHTML=`<button data-a="archive" style="padding:7px 10px;border:0;border-radius:8px;background:#f1f1f2;color:#231f20;font-size:12px;font-weight:800;font-family:inherit">أرشفة</button>
-    <button data-a="cancel" style="padding:7px 10px;border:0;border-radius:8px;background:#fdecec;color:#c62828;font-size:12px;font-weight:800;font-family:inherit">إلغاء الطلب</button>`;
+    <button data-a="cancel" style="padding:7px 10px;border:0;border-radius:8px;background:#fdecec;color:#c62828;font-size:12px;font-weight:800;font-family:inherit">إلغاء الطلب</button>
+    <button data-a="del" style="padding:7px 10px;border:0;border-radius:8px;background:#c62828;color:#fff;font-size:12px;font-weight:800;font-family:inherit">حذف</button>`;
   }
   bar.onclick=async e=>{
    const b=e.target.closest('button');if(!b)return;e.stopPropagation();
    const act=b.dataset.a;
    if(act==='archive'){
-    if(!confirm('أرشفة الطلب؟ هيفضل في الأرشيف 30 يوم وبعدها يتمسح لوحده.'))return;
+    if(!confirm('أرشفة الطلب؟ لو مسلَّم يتمسح من الأرشيف بعد 24 ساعة، غير كده بعد 30 يوم.'))return;
     if(await patchOrder(o.id,{archived_at:new Date().toISOString()})){aToast('اتنقل للأرشيف');fetchOrdersAdmin();}else aToast('تعذّرت الأرشفة');
    }else if(act==='restore'){
     if(await patchOrder(o.id,{archived_at:null})){aToast('رجع للقايمة');fetchOrdersAdmin();}else aToast('تعذّر الاسترجاع');
    }else if(act==='hard'){
     if(!confirm('حذف الطلب نهائيًا؟ مش قابل للتراجع.'))return;
     if(await deleteOrderHard(o.id)){aToast('اتحذف نهائيًا');fetchOrdersAdmin();}else aToast('تعذّر الحذف');
+   }else if(act==='del'){
+    if(!confirm('حذف الطلب؟ هيتنقل للأرشيف وتقدر ترجّعه من هناك.'))return;
+    if(await patchOrder(o.id,{archived_at:new Date().toISOString()})){aToast('اتحذف من القايمة (موجود في الأرشيف)');fetchOrdersAdmin();}else aToast('تعذّر الحذف');
    }else if(act==='cancel'){
     if(!confirm('إلغاء الطلب؟ العميل هيشوف «ملغي».'))return;
     if(await patchOrder(o.id,{status:ST_CANCEL})){o.status=ST_CANCEL;aToast('اتلغى');renderOrdersAdmin();}else aToast('تعذّر الإلغاء');
