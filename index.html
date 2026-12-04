@@ -126,7 +126,7 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 #lbTools{position:absolute;top:10px;left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:41}
 #lbTools button{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer;font-family:inherit}
 #lbTools button:active{background:rgba(255,255,255,.35)}
-#amodal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:30}
+#amodal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:75}
 #amodal.open{display:flex;align-items:stretch;background:#f2f2f3}
 #amodal .sheet{height:100vh;height:100dvh;max-height:none;border-radius:0;background:#f2f2f3}
 #amodal .sheet>h2{background:#231f20;color:#fff;border:0;display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 12px}
@@ -632,7 +632,7 @@ body.dark .shipopt{background:#131b30;border-color:#26314f;color:#e8ecf5}
 <header>
 <div class="hrow2">
 <div class="avatar"><img class="logo" src="img/geviss-web-logo.png" alt="GEVISS"></div>
-<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 38</div></div></div>
+<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 39</div></div></div>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
 <div class="srow"><input id="q" type="search" placeholder="ابحث بالاسم أو الكود…"></div>
@@ -640,7 +640,7 @@ body.dark .shipopt{background:#131b30;border-color:#26314f;color:#e8ecf5}
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 38</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 39</div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -656,7 +656,7 @@ body.dark .shipopt{background:#131b30;border-color:#26314f;color:#e8ecf5}
 <div class="mt">تتبّع طلب</div>
 <div class="mrow"><input id="trIn" placeholder="الصق لينك تتبع الطلب هنا"><button id="trGo">تتبّع</button></div>
 <button class="mb" id="moreOrders">سجل الطلبات</button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 38</div>
+<div class="mver" id="mver">جيفز مصر — الإصدار 39</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -1757,28 +1757,28 @@ lb.addEventListener('dblclick',()=>{lbScale=lbScale>1.2?1:2.5;lbX=0;lbY=0;lbAppl
 
 // ===== admin =====
 const amodal=document.getElementById('amodal');
-function openAdmin(){amodal.classList.add('open');document.getElementById('aLock').style.display='flex';document.getElementById('aPanel').style.display='none';document.getElementById('aErr').textContent='';document.getElementById('aPass').value='';}
+function openAdmin(){const _g=document.getElementById('gate');amodal.style.bottom=(_g&&_g.classList.contains('open'))?'0':'';amodal.classList.add('open');setTimeout(()=>{try{amodal.style.bottom=(_g&&_g.classList.contains('open'))?'0':'';}catch(e){}},60);document.getElementById('aLock').style.display='flex';document.getElementById('aPanel').style.display='none';document.getElementById('aErr').textContent='';document.getElementById('aPass').value='';}
 (function(){
- let t=null;const lg=document.querySelector('.logo');
+ // v39: مدخل الإدارة — 5 دوسات سريعة أو ضغطة مطوّلة على أي لوجو أو رقم الإصدار
+ let n=0,tm=null,ht=null,sx=0,sy=0;
+ const tap=()=>{n++;clearTimeout(tm);tm=setTimeout(()=>{n=0;},2500);if(n>=5){n=0;openAdmin();}};
+ const startP=(e)=>{const p=e.touches?e.touches[0]:e;if(!p)return;sx=p.clientX;sy=p.clientY;clearTimeout(ht);ht=setTimeout(openAdmin,700);};
+ const moveP=(e)=>{const p=e.touches?e.touches[0]:e;if(!p)return;if(Math.abs(p.clientX-sx)>14||Math.abs(p.clientY-sy)>14)clearTimeout(ht);};
+ const endP=()=>clearTimeout(ht);
+ const wire=(el)=>{
+  if(!el)return;
+  el.style.cursor='default';el.style.webkitUserSelect='none';el.style.userSelect='none';el.style.webkitTouchCallout='none';
+  el.addEventListener('click',tap);
+  el.addEventListener('touchstart',startP,{passive:true});el.addEventListener('touchmove',moveP,{passive:true});
+  el.addEventListener('touchend',endP);el.addEventListener('touchcancel',endP);
+  el.addEventListener('mousedown',startP);el.addEventListener('mouseup',endP);el.addEventListener('mouseleave',endP);
+ };
+ wire(document.querySelector('.logo'));
+ wire(document.querySelector('#gate .ghead'));
+ ['ver','verTop','mver'].forEach(id=>wire(document.getElementById(id)));
  const al=document.getElementById('admLink');
  if(al){al.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openAdmin();});}
- const taps=(function(){let n=0,tm=null;return()=>{n++;clearTimeout(tm);tm=setTimeout(()=>{n=0;},2500);if(n>=5){n=0;openAdmin();}};})();
- ['ver','verTop'].forEach(id=>{const el=document.getElementById(id);if(!el)return;el.addEventListener('click',taps);el.style.cursor='default';});
- const start=()=>{t=setTimeout(openAdmin,700);};
- const cancel=()=>{clearTimeout(t);};
- lg.addEventListener('touchstart',start,{passive:true});lg.addEventListener('touchend',cancel);lg.addEventListener('touchmove',cancel);
- lg.addEventListener('mousedown',start);lg.addEventListener('mouseup',cancel);lg.addEventListener('mouseleave',cancel);
  if(/[?&]admin\b/.test(location.search))openAdmin();
- try{
-  const gl=document.querySelector('#gate .ghead img');
-  if(gl){
-   let n=0,tm=null;gl.style.cursor='default';
-   gl.addEventListener('click',()=>{n++;clearTimeout(tm);tm=setTimeout(()=>{n=0;},2500);if(n>=5){n=0;openAdmin();}});
-   let ht=null;const gs=()=>{ht=setTimeout(openAdmin,700);};const gc=()=>{clearTimeout(ht);};
-   gl.addEventListener('touchstart',gs,{passive:true});gl.addEventListener('touchend',gc);gl.addEventListener('touchmove',gc);
-   gl.addEventListener('mousedown',gs);gl.addEventListener('mouseup',gc);gl.addEventListener('mouseleave',gc);
-  }
- }catch(e){}
 })();
 document.getElementById('aCancel').onclick=()=>amodal.classList.remove('open');
 document.getElementById('aClose').onclick=()=>amodal.classList.remove('open');
@@ -1789,7 +1789,7 @@ document.getElementById('aEnter').onclick=async()=>{
  try{
   const r=await fetch(SUPA_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:SUPA_ANON,'Content-Type':'application/json'},body:JSON.stringify({email:ADMIN_EMAIL,password:pw})});
   if(!r.ok){err.textContent='كلمة السر غير صحيحة';return;}
-  const j=await r.json();adminTok=j.access_token;setAdminDevice(true);
+  const j=await r.json();adminTok=j.access_token;setAdminDevice(true);try{amodal.style.bottom='';}catch(e){}
   try{closeGate();syncChip();renderGrid();}catch(e){}
   err.textContent='';document.getElementById('aLock').style.display='none';
   const p=document.getElementById('aPanel');p.style.display='flex';setAMode('dash');
