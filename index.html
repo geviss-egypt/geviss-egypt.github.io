@@ -233,7 +233,7 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 16<span id="admLink" role="button" aria-label="lock" tabindex="0" style="color:#c9c9ce;display:inline-block;vertical-align:-2px;margin-inline-start:8px;padding:4px 6px;cursor:pointer"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 17<span id="admLink" role="button" aria-label="lock" tabindex="0" style="color:#c9c9ce;display:inline-block;vertical-align:-2px;margin-inline-start:8px;padding:4px 6px;cursor:pointer"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div>
 <button id="cartBtn" class="fab" aria-label="عربة التسوق"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3h2.3l2.2 10.8h11.4l1.9-7.6H6.3"/><circle cx="9" cy="19.5" r="1.6"/><circle cx="17.5" cy="19.5" r="1.6"/></svg><span id="cartBadge">0</span></button>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -817,7 +817,7 @@ function wrapChars(ctx,text,maxW){
  if(cur)out.push(cur);return out;
 }
 // يرجّع صفحات الطلب كـ canvas. paged=true => صفحات A4 (للـ PDF)، false => صورة واحدة طويلة (للمشاركة كصورة)
-async function orderSheetPages(rec,paged){
+async function orderSheetPages(rec,paged,compact){
  await ensureArFont();
  const W=1240,PH=1754,P=70,CW=W-P*2,R=W-P;
  const F=(w,px)=>w+' '+px+'px '+AR_FONT;
@@ -827,22 +827,29 @@ async function orderSheetPages(rec,paged){
  const cNo=64,cQty=220,cUp=hasUp?190:0,cTot=210,cName=CW-cNo-cQty-cUp-cTot;
  const xNo=R-cNo,xName=xNo-cName,xQty=xName-cQty,xUp=xQty-cUp;
  const mid=(a,b)=>(a+b)/2;
- const limit=paged?PH-120:1e9;
- const logo=await loadImg('logo.png');
+ const limit=paged?PH-(compact?100:120):1e9;
+ const logo=await loadImg('img/geviss-web-logo.png');
  const dt=new Date(rec.ts||Date.now());
  const dateTxt=dt.toLocaleDateString(DLOC,{day:'numeric',month:'long',year:'numeric'})+' — '+dt.toLocaleTimeString(DLOC,{hour:'2-digit',minute:'2-digit'});
  const T=(ctx,t,x,y,o)=>{o=o||{};ctx.direction=o.dir||'rtl';ctx.textAlign=o.al||'right';ctx.textBaseline=o.bl||'top';ctx.fillStyle=o.c||'#231f20';ctx.font=o.f||F('bold',28);ctx.fillText(t,x,y);};
  const blocks=[];
  // ---- header ----
- blocks.push({h:210+34,draw(ctx,y){
-  ctx.fillStyle='#231f20';ctx.fillRect(0,y,W,210);
-  const bw=330,bh=130,bx=R-bw,by=y+40;
-  rr(ctx,bx,by,bw,bh,22,'#ffffff');
-  if(logo){const sc=Math.min((bw-36)/logo.width,(bh-28)/logo.height);const lw=logo.width*sc,lh=logo.height*sc;ctx.drawImage(logo,bx+(bw-lw)/2,by+(bh-lh)/2,lw,lh);}
-  const tx=bx-40;
-  T(ctx,'طلب جديد',tx,y+38,{f:F('800',56),c:'#ffffff'});
-  T(ctx,'طلب رقم  #'+orderNo(rec),tx,y+112,{f:F('bold',30),c:'#ffffff'});
-  T(ctx,dateTxt,tx,y+156,{f:F('bold',24),c:'#cfcfcf'});
+ const HH=compact?116:176;
+ blocks.push({h:HH+14+3+(compact?14:30),draw(ctx,y){
+  ctx.fillStyle='#1565c0';ctx.fillRect(0,y,W,compact?10:14);
+  ctx.fillStyle='#f3f7fc';ctx.fillRect(0,y+14,W,HH);
+  ctx.fillStyle='#d6e2f2';ctx.fillRect(0,y+14+HH,W,3);
+  const bw=compact?330:380,bh=compact?80:100,bx=R-bw,by=y+14+(HH-bh)/2;
+  if(logo){const sc=Math.min(bw/logo.width,bh/logo.height);const lw=logo.width*sc,lh=logo.height*sc;ctx.drawImage(logo,bx+bw-lw,by+(bh-lh)/2,lw,lh);}
+  const tx=P;
+  if(compact){
+   T(ctx,'طلب جديد',tx,y+24,{f:F('800',44),c:'#1565c0',al:'left',dir:'rtl'});
+   T(ctx,'طلب رقم  '+orderNo(rec),tx,y+76,{f:F('bold',26),c:'#33475b',al:'left'});
+   T(ctx,dateTxt,tx,y+110,{f:F('bold',21),c:'#6B7A8C',al:'left'});
+  }else{
+  T(ctx,'طلب جديد',tx,y+42,{f:F('800',54),c:'#1565c0',al:'left',dir:'rtl'});
+  T(ctx,'طلب رقم  '+orderNo(rec),tx,y+112,{f:F('bold',30),c:'#33475b',al:'left'});
+  T(ctx,dateTxt,tx,y+156,{f:F('bold',23),c:'#6B7A8C',al:'left'});}
  }});
  // ---- customer ----
  const c=rec.cust||{};
@@ -855,18 +862,18 @@ async function orderSheetPages(rec,paged){
  if(curR.length)rowsC.push(curR);
  const colW=(CW-60)/2;
  m.font=F('bold',30);
- rowsC.forEach(r=>{r.forEach(ce=>{const w=(ce.span===2?CW-40:colW)-8;ce.lines=ce.ltr?[ce.v]:wrapAr(m,ce.v,w).slice(0,3);});r.h=34+Math.max(...r.map(ce=>ce.lines.length))*42+14;});
+ rowsC.forEach(r=>{r.forEach(ce=>{const w=(ce.span===2?CW-40:colW)-8;ce.lines=ce.ltr?[ce.v]:wrapAr(m,ce.v,w).slice(0,3);});r.h=(compact?30:34)+Math.max(...r.map(ce=>ce.lines.length))*(compact?38:42)+(compact?6:14);});
  if(rowsC.length){
   const bh=rowsC.reduce((a,r)=>a+r.h,0)+24;
-  blocks.push({h:bh+30,draw(ctx,y){
-   rr(ctx,P,y,CW,bh,22,'#f4f4f6');
+  blocks.push({h:bh+(compact?18:30),draw(ctx,y){
+   rr(ctx,P,y,CW,bh,22,'#f3f7fc');ctx.strokeStyle='#d6e2f2';ctx.lineWidth=2;ctx.stroke();
    let cy=y+14;
    rowsC.forEach(r=>{
     let xr=R-24;
     r.forEach(ce=>{
      const wcell=ce.span===2?CW-40:colW;
      T(ctx,ce.k,xr,cy,{f:F('bold',22),c:'#6B7A8C'});
-     ce.lines.forEach((ln,i)=>T(ctx,ln,xr,cy+32+i*42,{f:F('bold',30),dir:ce.ltr?'ltr':'rtl',al:'right'}));
+     ce.lines.forEach((ln,i)=>T(ctx,ln,xr,cy+(compact?28:32)+i*(compact?38:42),{f:F('bold',30),dir:ce.ltr?'ltr':'rtl',al:'right'}));
      xr-=wcell+20;
     });
     cy+=r.h;
@@ -875,13 +882,14 @@ async function orderSheetPages(rec,paged){
  }
  // ---- table head ----
  const head={h:64,isHead:true,draw(ctx,y){
-  ctx.fillStyle='#231f20';ctx.fillRect(P,y,CW,64);
-  const o={f:F('bold',24),c:'#ffffff',bl:'middle',al:'center'};
-  T(ctx,'م',mid(xNo,R),y+33,o);
-  T(ctx,'الصنف',xName+cName-18,y+33,Object.assign({},o,{al:'right'}));
-  T(ctx,'الكمية',mid(xQty,xName),y+33,o);
-  if(hasUp)T(ctx,'سعر الوحدة',mid(xUp,xQty),y+33,o);
-  T(ctx,'الإجمالي',mid(P,xUp),y+33,o);
+  ctx.fillStyle='#dce8f7';ctx.fillRect(P,y,CW,64);
+  ctx.fillStyle='#1565c0';ctx.fillRect(P,y+61,CW,3);
+  const o={f:F('800',24),c:'#12427a',bl:'middle',al:'center'};
+  T(ctx,'م',mid(xNo,R),y+31,o);
+  T(ctx,'الصنف',xName+cName-18,y+31,Object.assign({},o,{al:'right'}));
+  T(ctx,'الكمية',mid(xQty,xName),y+31,o);
+  if(hasUp)T(ctx,'سعر الوحدة',mid(xUp,xQty),y+31,o);
+  T(ctx,'الإجمالي',mid(P,xUp),y+31,o);
  }};
  blocks.push(head);
  // ---- rows ----
@@ -889,9 +897,10 @@ async function orderSheetPages(rec,paged){
   m.font=F('bold',29);
   const nm=wrapAr(m,l.name,cName-34).slice(0,3);
   const [q1,q2]=splitLabel(l.label);
-  const h=Math.max(92,22+nm.length*40+(l.code?30:0)+16);
+  const h=Math.max(compact?66:92,(compact?10:22)+nm.length*(compact?36:40)+(l.code?(compact?24:30):0)+(compact?6:16));
   blocks.push({h,isRow:true,draw(ctx,y){
-   if(i%2===1){ctx.fillStyle='#f8f8f9';ctx.fillRect(P,y,CW,h);}
+   if(i%2===1){ctx.fillStyle='#f6f9fd';ctx.fillRect(P,y,CW,h);}
+   ctx.strokeStyle='#e3ebf5';ctx.lineWidth=2;[xName+cName,xName,xQty,xUp,P].forEach((vx,k)=>{if(k===3&&!hasUp)return;ctx.beginPath();ctx.moveTo(vx,y);ctx.lineTo(vx,y+h);ctx.stroke();});ctx.beginPath();ctx.moveTo(R,y);ctx.lineTo(R,y+h);ctx.stroke();
    const cy=y+h/2;
    T(ctx,String(i+1),mid(xNo,R),cy,{f:F('bold',24),c:'#8a8a8e',al:'center',bl:'middle'});
    const th=nm.length*40+(l.code?30:0);let ny=y+(h-th)/2;
@@ -902,30 +911,33 @@ async function orderSheetPages(rec,paged){
    if(hasUp)T(ctx,NUM(l.up)+' ج',mid(xUp,xQty),cy,{f:F('bold',25),c:'#444',al:'center',bl:'middle'});
    if(l.total!=null)T(ctx,NUM(l.total)+' ج',mid(P,xUp),cy,{f:F('800',28),c:'#B12704',al:'center',bl:'middle'});
    else T(ctx,'غير متاح',mid(P,xUp),cy,{f:F('bold',22),c:'#DC2626',al:'center',bl:'middle'});
-   ctx.strokeStyle='#e8e8eb';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(P,y+h-1);ctx.lineTo(R,y+h-1);ctx.stroke();
+   ctx.strokeStyle='#d6e2f2';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(P,y+h-1);ctx.lineTo(R,y+h-1);ctx.stroke();
   }});
  });
  // ---- summary (totals + tracking) ----
  const tr=[['إجمالي القطع',NUM(rec.pcs||0)],['الإجمالي قبل الخصم',NUM(rec.sum||0)+' ج']];
- if(rec.discPct>0)tr.push(['الخصم '+rec.discPct+'%','- '+NUM(rec.disc||0)+' ج']);
- const boxW=560,rowH=52,finalH=82,boxH=tr.length*rowH+finalH+30;
+ if(rec.discPct>0)tr.push(['الخصم '+rec.discPct+'%',NUM(rec.disc||0)+' ج']);
+ const boxW=CW,rowH=compact?40:52,finalH=compact?68:82,boxH=tr.length*rowH+finalH+30;
  const url=rec.uid?trackURL(rec.uid):'';
- m.font=F('bold',21);
- const urlLines=url?wrapChars(m,url,CW-boxW-50).slice(0,4):[];
- const leftH=url?(44+urlLines.length*28+10):0;
- const sumH=Math.max(boxH,leftH);
- blocks.push({h:sumH+30+70,keep:true,draw(ctx,y){
-  y+=30;
+ const qi=url.indexOf('?');
+ const urlLines=url?(qi>0?[url.slice(0,qi),url.slice(qi)]:[url]):[];
+ const linkH=url?(compact?(14+40+urlLines.length*40+10):(26+44+urlLines.length*44+22)):0;
+ const sumH=boxH+(url?(compact?16:24)+linkH:0);
+ blocks.push({h:sumH+(compact?18:30)+(compact?50:70),keep:true,draw(ctx,y){
+  y+=compact?18:30;
   const bx=P;
-  rr(ctx,bx,y,boxW,boxH,22,'#f4f4f6');
+  rr(ctx,bx,y,boxW,boxH,22,'#f3f7fc');ctx.strokeStyle='#d6e2f2';ctx.lineWidth=2;ctx.stroke();
   let ty=y+14;
-  tr.forEach(r=>{T(ctx,r[0],bx+boxW-24,ty+8,{f:F('bold',26),c:'#444'});T(ctx,r[1],bx+24,ty+8,{f:F('bold',26),c:'#444',dir:'ltr',al:'left'});ty+=rowH;});
-  rr(ctx,bx+10,ty+4,boxW-20,finalH-10,16,'#231f20');
+  tr.forEach(r=>{T(ctx,r[0],bx+boxW-24,ty+8,{f:F('bold',26),c:'#33475b'});T(ctx,r[1],bx+24,ty+8,{f:F('bold',26),c:'#33475b',dir:'ltr',al:'left'});ty+=rowH;});
+  rr(ctx,bx+10,ty+4,boxW-20,finalH-10,16,'#10803c');
   T(ctx,'الصافي',bx+boxW-34,ty+4+(finalH-10)/2,{f:F('800',30),c:'#fff',bl:'middle'});
   T(ctx,NUM(rec.net||0)+' ج',bx+34,ty+4+(finalH-10)/2,{f:F('800',36),c:'#fff',dir:'ltr',al:'left',bl:'middle'});
   if(url){
-   T(ctx,'تابع حالة طلبك من اللينك ده:',R,y+4,{f:F('bold',25)});
-   urlLines.forEach((ln,k)=>T(ctx,ln,R,y+44+k*28,{f:F('bold',21),c:'#1565c0',dir:'ltr',al:'right'}));
+   const ly=y+boxH+(compact?16:24);
+   rr(ctx,P,ly,CW,linkH,22,'#eaf2fd');ctx.strokeStyle='#1565c0';ctx.lineWidth=3;ctx.stroke();
+   T(ctx,'تابع حالة طلبك من اللينك ده:',R-26,ly+(compact?14:22),{f:F('800',compact?26:28),c:'#12427a'});
+   urlLines.forEach((ln,k)=>T(ctx,ln,P+CW/2,ly+(compact?14+40:26+44)+k*(compact?40:44),{f:F('800',compact?30:32),c:'#1565c0',dir:'ltr',al:'center'}));
+   (ctx._lk=ctx._lk||[]).push({x:P,y:ly,w:CW,h:linkH,url});
   }
   T(ctx,'الأسعار: سعر الجمهور — قائمة أسعار جيفز الرسمية',R,y+sumH+22,{f:F('bold',21),c:'#8a8a8e'});
  }});
@@ -947,6 +959,7 @@ async function orderSheetPages(rec,paged){
   const ctx=cv.getContext('2d');
   ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
   items.forEach(it=>it.b.draw(ctx,it.y));
+  cv._lk=ctx._lk||[];
   const fy=H-62;
   ctx.strokeStyle='#e0e0e4';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(P,fy-12);ctx.lineTo(R,fy-12);ctx.stroke();
   T(ctx,'جيفز مصر — طلب رقم '+orderNo(rec),R,fy,{f:F('bold',21),c:'#8a8a8e'});
@@ -975,15 +988,29 @@ function pdfFromJpegs(pgs,PW,PHp){
  const n=pgs.length;const offs=[];const so=k=>{offs[k]=len;push(k+' 0 obj\n');};
  push('%PDF-1.4\n');
  so(1);push('<</Type /Catalog /Pages 2 0 R>>\nendobj\n');
- so(2);push('<</Type /Pages /Kids ['+pgs.map((_,i)=>(3+3*i)+' 0 R').join(' ')+'] /Count '+n+'>>\nendobj\n');
+ so(2);push('<</Type /Pages /Kids ['+pgs.map((_,i)=>(3+4*i)+' 0 R').join(' ')+'] /Count '+n+'>>\nendobj\n');
+ const esc=u=>String(u).replace(/[^\x21-\x7e]/g,'').replace(/([()\\])/g,'\\$1');
  pgs.forEach((p,i)=>{
-  const po=3+3*i,io=4+3*i,co=5+3*i;
-  so(po);push('<</Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PHp+'] /Resources <</XObject <</Im0 '+io+' 0 R>>>> /Contents '+co+' 0 R>>\nendobj\n');
+  const po=3+4*i,io=4+4*i,co=5+4*i,ao=6+4*i;
+  const lk=p.links||[];
+  so(po);push('<</Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PHp+'] /Resources <</XObject <</Im0 '+io+' 0 R>>>> /Contents '+co+' 0 R'+(lk.length?' /Annots ['+lk.map((_,k)=>(3+4*n+i*8+k)+' 0 R').join(' ')+']':'')+'>>\nendobj\n');
   so(io);push('<</Type /XObject /Subtype /Image /Width '+p.w+' /Height '+p.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+p.jpg.length+'>>\nstream\n');push(p.jpg);push('\nendstream\nendobj\n');
   const ct='q '+PW+' 0 0 '+PHp+' 0 0 cm /Im0 Do Q';
   so(co);push('<</Length '+ct.length+'>>\nstream\n'+ct+'\nendstream\nendobj\n');
+  so(ao);push('null\nendobj\n');
  });
- const size=3+3*n;const xref=len;
+ let extra=3+4*n;
+ pgs.forEach((p,i)=>{
+  const lk=(p.links||[]);
+  for(let k=0;k<8;k++){
+   const id=extra+i*8+k;so(id);
+   if(k<lk.length){const L=lk[k];const sx=PW/p.w,sy=PHp/p.h;
+    const x1=(L.x*sx).toFixed(2),x2=((L.x+L.w)*sx).toFixed(2),y1=(PHp-(L.y+L.h)*sy).toFixed(2),y2=(PHp-L.y*sy).toFixed(2);
+    push('<</Type /Annot /Subtype /Link /Rect ['+x1+' '+y1+' '+x2+' '+y2+'] /Border [0 0 0] /A <</S /URI /URI ('+esc(L.url)+')>>>>\nendobj\n');}
+   else push('null\nendobj\n');
+  }
+ });
+ const size=3+4*n+8*n;const xref=len;
  push('xref\n0 '+size+'\n0000000000 65535 f \n');
  for(let k=1;k<size;k++)push(String(offs[k]).padStart(10,'0')+' 00000 n \n');
  push('trailer\n<</Size '+size+' /Root 1 0 R>>\nstartxref\n'+xref+'\n%%EOF\n');
@@ -991,11 +1018,12 @@ function pdfFromJpegs(pgs,PW,PHp){
 }
 async function orderSheetPdf(rec){
  try{
-  const cvs=await orderSheetPages(rec,true);
+  let cvs=await orderSheetPages(rec,true,true);
+  if(cvs.length>1)cvs=await orderSheetPages(rec,true,false);
   const pgs=cvs.map(cv=>{
    const b64=cv.toDataURL('image/jpeg',0.92).split(',')[1];const bin=atob(b64);const jpg=new Uint8Array(bin.length);
    for(let i=0;i<bin.length;i++)jpg[i]=bin.charCodeAt(i);
-   return {jpg,w:cv.width,h:cv.height};
+   return {jpg,w:cv.width,h:cv.height,links:cv._lk||[]};
   });
   return pdfFromJpegs(pgs,595.28,841.89);
  }catch(e){return null;}
@@ -1025,12 +1053,12 @@ async function shareFileBlob(blob,fname,rec,text){
 async function shareOrderImage(rec){
  const blob=await orderSheetPng(rec);
  if(!blob){toast('مش قادر أعمل الصورة — هبعت النص');return shareOrderText(rec);}
- return shareFileBlob(blob,'طلب-'+orderNo(rec)+'.png',rec,'طلب جيفز مصر — رقم '+orderNo(rec));
+ return shareFileBlob(blob,'طلب-'+orderNo(rec)+'.png',rec,'طلب جيفز مصر — رقم '+orderNo(rec)+(rec.uid?'\nتابع حالة طلبك:\n'+trackURL(rec.uid):''));
 }
 async function shareOrderPdf(rec){
  const blob=await orderSheetPdf(rec);
  if(!blob){toast('مش قادر أعمل الـ PDF — هبعت النص');return shareOrderText(rec);}
- return shareFileBlob(blob,'طلب-'+orderNo(rec)+'.pdf',rec,'طلب جيفز مصر — رقم '+orderNo(rec));
+ return shareFileBlob(blob,'طلب-'+orderNo(rec)+'.pdf',rec,'طلب جيفز مصر — رقم '+orderNo(rec)+(rec.uid?'\nتابع حالة طلبك:\n'+trackURL(rec.uid):''));
 }
 
 function orderShareText(rec){
