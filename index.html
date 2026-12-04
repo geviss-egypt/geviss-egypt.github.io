@@ -126,7 +126,7 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 #lbTools{position:absolute;top:10px;left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:41}
 #lbTools button{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer;font-family:inherit}
 #lbTools button:active{background:rgba(255,255,255,.35)}
-#amodal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:75}
+#amodal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:88}
 #amodal.open{display:flex;align-items:stretch;background:#f2f2f3}
 #amodal .sheet{height:100vh;height:100dvh;max-height:none;border-radius:0;background:#f2f2f3}
 #amodal .sheet>h2{background:#231f20;color:#fff;border:0;display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 12px}
@@ -650,6 +650,37 @@ body.dark #grid .iincart{background:#12301f;color:#5ee08f}
  #nav #admLink svg{width:13px;height:13px}
 }
 </style>
+<style id="v45reg">
+#gate{background:#0a0a0f!important;color:#f4f4f6}
+#gate:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(58% 42% at 12% 4%,rgba(177,39,4,.6),transparent 68%),radial-gradient(50% 36% at 92% 14%,rgba(240,71,28,.34),transparent 70%),radial-gradient(80% 46% at 50% 108%,rgba(120,22,0,.55),transparent 72%)}
+#gate .ghead{background:transparent!important;border-bottom:1px solid rgba(255,255,255,.09);position:relative;z-index:2;padding:13px 16px}
+#gate .ghead img{width:34px;height:34px;border-radius:10px;background:#fff;padding:3px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+#gate .ghead b{color:#fff;font-size:17px;letter-spacing:1.5px}
+#gate .ghead small{color:rgba(255,255,255,.5);font-size:10.5px}
+#gate .gwrap{position:relative;z-index:2;padding:18px 15px 34px;max-width:470px}
+#gate .gcard{background:rgba(255,255,255,.055)!important;border:1px solid rgba(255,255,255,.13)!important;border-radius:22px!important;padding:20px 16px!important;box-shadow:0 20px 46px rgba(0,0,0,.5)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#gate .gstep{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:#ffd9cd;background:rgba(240,71,28,.18);border:1px solid rgba(240,71,28,.4);border-radius:999px;padding:5px 11px;margin-bottom:12px}
+#gate h2{color:#fff!important;font-size:22px;line-height:1.35;margin:0 0 6px!important;font-weight:800}
+#gate .gsub{color:rgba(255,255,255,.6)!important;font-size:12.5px;line-height:1.8;margin-bottom:14px!important}
+#gate .gf{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.16)!important;color:#fff!important;border-radius:13px!important;padding:13px 14px!important;font-size:15px;margin-bottom:9px!important}
+#gate .gf::placeholder{color:rgba(255,255,255,.4)}
+#gate .gf:focus{border-color:#F0471C!important;background:rgba(255,255,255,.1)!important;box-shadow:0 0 0 3px rgba(240,71,28,.16)}
+#gate select.gf{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-opacity='.5' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>")!important;background-repeat:no-repeat!important;background-position:left 12px center!important;background-size:16px!important;padding-left:36px!important;-webkit-appearance:none;appearance:none}
+#gate select.gf option{background:#15161c;color:#fff}
+#gate .gbtn{background:linear-gradient(135deg,#F0471C,#B12704)!important;border:0;border-radius:15px!important;padding:15px!important;font-size:16px!important;font-weight:800;color:#fff;margin-top:6px!important;box-shadow:0 12px 26px rgba(177,39,4,.42)}
+#gate .gvbtn{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.16)!important;color:rgba(255,255,255,.8)!important;border-radius:15px!important;padding:13px!important;font-weight:700;font-size:13.5px}
+#gate .gnote{color:rgba(255,255,255,.42)!important;font-size:11px}
+#gate .gerr{color:#ffb3a3!important}
+#gate .gok{background:rgba(30,140,80,.16)!important;border:1px solid rgba(120,220,160,.32)!important;color:#a9e8c0!important}
+#gate #gatePend{text-align:center}
+#gate .gpnd{width:66px;height:66px;border-radius:50%;margin:4px auto 14px;display:flex;align-items:center;justify-content:center;background:rgba(240,71,28,.16);border:1px solid rgba(240,71,28,.42);box-shadow:0 0 0 8px rgba(240,71,28,.06)}
+#gate .gpnd svg{width:30px;height:30px;stroke:#ff8a63;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#gate .gpulse{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;color:#ffd9cd;margin:2px 0 12px}
+#gate .gpulse i{width:8px;height:8px;border-radius:50%;background:#F0471C;animation:gpulse 1.6s infinite}
+@keyframes gpulse{0%{box-shadow:0 0 0 0 rgba(240,71,28,.6)}70%{box-shadow:0 0 0 10px rgba(240,71,28,0)}100%{box-shadow:0 0 0 0 rgba(240,71,28,0)}}
+@media (max-width:369px){#gate h2{font-size:20px!important}#gate .gf{font-size:13px!important;padding:12px!important}#gate .gbtn{font-size:15px!important;padding:14px!important}}
+
+</style>
 </head>
 <body>
 <div id="gate">
@@ -682,7 +713,7 @@ body.dark #grid .iincart{background:#12301f;color:#5ee08f}
 <header>
 <div class="hrow2">
 <div class="avatar"><img class="logo" src="img/geviss-web-logo.png" alt="GEVISS"></div>
-<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 43</div></div></div>
+<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 44</div></div></div>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
 <div class="srow"><input id="q" type="search" placeholder="ابحث بالاسم أو الكود…"></div>
@@ -690,7 +721,7 @@ body.dark #grid .iincart{background:#12301f;color:#5ee08f}
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 43</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 44</div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -706,7 +737,7 @@ body.dark #grid .iincart{background:#12301f;color:#5ee08f}
 <div class="mt">تتبّع طلب</div>
 <div class="mrow"><input id="trIn" placeholder="الصق لينك تتبع الطلب هنا"><button id="trGo">تتبّع</button></div>
 <button class="mb" id="moreOrders">سجل الطلبات</button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 43</div>
+<div class="mver" id="mver">جيفز مصر — الإصدار 44</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -777,7 +808,7 @@ body.dark #grid .iincart{background:#12301f;color:#5ee08f}
 const ITEMS=[{"name":"دراع فتح للخارج جيفز","code":"","img":"img/mks.png","imgUnc":true,"carton":5,"p":500},{"name":"كالون سلندر عريض جيفز","code":"","img":"img/cyl.png","imgUnc":true,"carton":"40","p":172.6},{"name":"كالون سلندر رفيع جيفز G.16.25","code":"","img":"img/cyl.png","imgUnc":true,"carton":"40","p":172.6},{"name":"زاما 2 ضلفه جيفز","code":"CKK 01","img":"img/ckk.png","imgUnc":false,"carton":"500","p":16.35},{"name":"سبلونة جرار 160 سم جيفز","code":"ISP M1600 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":20,"p":129.57},{"name":"سبلونة مفصلى 160 سم جيفز","code":"ISP - M1600","img":"img/ispm.png","imgUnc":false,"carton":20,"p":127.68},{"name":"سبلونة جرار 120 سم جيفز","code":"ISP M1200 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":20,"p":98},{"name":"سبلونة مفصلى 120 سم جيفز","code":"ISP - M1200","img":"img/ispm.png","imgUnc":false,"carton":20,"p":96.96},{"name":"سبلونة جرار 140 سم جيفز","code":"ISP M1400 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":20,"p":110.55},{"name":"سبلونة مفصلى 140 سم جيفز","code":"ISP - M1400","img":"img/ispm.png","imgUnc":false,"carton":20,"p":108.45},{"name":"سبلونة مفصلى 100 سم جيفز","code":"ISP - M1000","img":"img/ispm.png","imgUnc":false,"carton":20,"p":86.32},{"name":"سبلونة جرار 100 سم جيفز","code":"ISP M1000 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":20,"p":87.77},{"name":"سبلونة جرار 80 سم جيفز","code":"ISP M800 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":"20","p":73.35},{"name":"سبلونة مفصلى 60 سم جيفز","code":"ISP - M600","img":"img/ispm.png","imgUnc":false,"carton":"20","p":62.7},{"name":"سبلونة جرار 60 سم جيفز","code":"ISP M600 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":"20","p":63.31},{"name":"سبلونة مفصلى 30 سم جيفز","code":"ISP - M300","img":"img/ispm.png","imgUnc":false,"carton":20,"p":47.45},{"name":"سبلونة مفصلى 180 سم جيفز","code":"ISP - M1800","img":"img/ispm.png","imgUnc":false,"carton":20,"p":138.55},{"name":"سبلونة جرار 180 سم جيفز","code":"ISP M1800 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":20,"p":139.4},{"name":"سبلونة مفصلى 40 سم جيفز","code":"ISP - M400","img":"img/ispm.png","imgUnc":false,"carton":"20","p":54.35},{"name":"سبلونة جرار 40 سم جيفز","code":"ISP M400 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":20,"p":55.16},{"name":"مفصله بلاستيك بيج","code":"PME 90.08","img":"img/pmebeige.png","imgUnc":true,"carton":"150","p":23.6},{"name":"مفصله بلاستيك ابيض","code":"PME 90.01","img":"img/pme.png","imgUnc":false,"carton":"150","p":23.6},{"name":"سكاك جرار صاج جيفز","code":"ISK 01","img":"img/isk.png","imgUnc":true,"carton":"1500","p":4.45},{"name":"مقص 35- 60 جيفز","code":"MKS 404 - 00","img":"img/mks.png","imgUnc":false,"carton":"10","p":132.7},{"name":"مقص 40- 65 جيفز","code":"MKS 404 - 01","img":"img/mks.png","imgUnc":false,"carton":"10","p":135},{"name":"مقص 60- 85 جيفز","code":"MKS 404 - 02","img":"img/mks.png","imgUnc":false,"carton":"10","p":169.65},{"name":"مفصلي قلاب 45-70 جيفز","code":"ISP 202 - 1","img":"img/isp202.png","imgUnc":false,"carton":10,"p":100.16},{"name":"مفصلي قلاب 57-80 جيفز","code":"ISP 202 - 1.5","img":"img/isp202.png","imgUnc":false,"carton":10,"p":105},{"name":"مفصلي قلاب 70-120 جيفز","code":"ISP 202 - 2","img":"img/isp202.png","imgUnc":false,"carton":10,"p":130.28},{"name":"مفصلي قلاب 80-130 جيفز","code":"ISP 202 - 2.5","img":"img/isp202.png","imgUnc":false,"carton":10,"p":132},{"name":"مفصلي قلاب 90-140 جيفز","code":"ISP 202 - 3","img":"img/isp202.png","imgUnc":false,"carton":10,"p":140},{"name":"مفصلي قلاب 120-170 جيفز","code":"ISP 202 - 4","img":"img/isp202.png","imgUnc":false,"carton":10,"p":180},{"name":"مفصلي قلاب 170-220 جيفز","code":"ISP 202 - 5","img":"img/isp202.png","imgUnc":false,"carton":10,"p":226.98},{"name":"مفصلي قلاب 195-245 جيفز","code":"ISP 202 - 6","img":"img/isp202.png","imgUnc":false,"carton":10,"p":240},{"name":"زاويه مفصلي قلاب جيفز","code":"KDH 303","img":"img/kdh.png","imgUnc":false,"carton":"50","p":91.41},{"name":"كالون اشاره رفيع جيفز","code":"G.16.25WC.15","img":"img/wc25.png","imgUnc":true,"carton":"40","p":162.8},{"name":"كالون اشاره عريض جيفز","code":"G.16.35WC.15","img":"img/wc35.png","imgUnc":true,"carton":"40","p":162.8},{"name":"كالون بلاستيك 35/90","code":"P.16.35WC.PD","img":"img/pdp.png","imgUnc":false,"carton":40,"p":90},{"name":"سكاك ترباس جيفز","code":"SK-S01","img":"img/sks.png","imgUnc":true,"carton":100,"p":16.35},{"name":"وش تسكيك كالون كبير جيفز","code":"KIK 02-S","img":"img/kik.png","imgUnc":false,"carton":250,"p":25},{"name":"عجل سنجل جيفز","code":"G.STS.IPLY","img":"img/single.png","imgUnc":false,"carton":"50","p":150},{"name":"عجل دبل جيفز","code":"G.BCS.PRN","img":"img/double.png","imgUnc":false,"carton":25,"p":200},{"name":"زاما سبلونة جرار جيفز","code":"ISK 01","img":"img/isk.png","imgUnc":true,"carton":"500","p":null,"off":1},{"name":"سبلونة مفصلى 80 سم جيفز","code":"ISP - M800","img":"img/ispm.png","imgUnc":false,"carton":"20","p":72.3},{"name":"سبلونه فتح للخارج 160 سم جيفز","code":"ISP   Z1600 / 22","img":"img/ispz.png","imgUnc":false,"carton":20,"p":198},{"name":"سبلونه فتح للخارج 40 سم جيفز","code":"ISP   Z400 / 22","img":"img/ispz.png","imgUnc":false,"carton":20,"p":104.5},{"name":"سبلونه فتح للخارج 60 سم جيفز","code":"ISP   Z600 / 22","img":"img/ispz.png","imgUnc":false,"carton":20,"p":114.75},{"name":"زاما 1 ضلفه","code":"KK 360 - 13/ P.6000","img":"img/kk360.png","imgUnc":false,"carton":1000,"p":6.25},{"name":"شبلونه مفصله بلاستيك جيفز الكبيره","code":"PME TMP","img":"img/tmp.png","imgUnc":true,"carton":20,"p":635},{"name":"مقص 85- 110","code":"MKS 404 - 03","img":"img/mks.png","imgUnc":false,"carton":10,"p":235},{"name":"مقص 110- 135","code":"MKS 404 - 04","img":"img/mks.png","imgUnc":false,"carton":10,"p":255},{"name":"ترباس دبل تلت 1 ضلفه","code":"AKH 101","img":"img/akh.png","imgUnc":false,"carton":"50","p":42},{"name":"سكاك ترباس دبل تلت 1 ضلفه","code":"AKK 200 - 13","img":"img/akk.png","imgUnc":false,"carton":"100","p":26},{"name":"مفصله حلق علويه بجناح","code":"KSM 730","img":"img/ksm.png","imgUnc":false,"carton":"100","p":39},{"name":"مفصله ضلفه علويه","code":"KNM 737 - 13","img":"img/knm.png","imgUnc":true,"carton":"100","p":39},{"name":"مفصله حلق سفليه بدليل","code":"SM 606 - 1","img":"img/sm606.png","imgUnc":true,"carton":"100","p":45},{"name":"مفصله ضلفه سفليه بدليل","code":"HM 90-6","img":"img/hm90.png","imgUnc":true,"carton":"100","p":45},{"name":"غطاء مفصلي قلاب ابيض","code":"KPT 800 - 1","img":"img/kpt.png","imgUnc":false,"carton":"100","p":34},{"name":"غطاء مفصلي قلاب بيج","code":"KPT 800 - 9","img":"img/kpt.png","imgUnc":false,"carton":"100","p":34},{"name":"ترباس بوكلير بيد طويله","code":"SRG-PU2","img":"img/srg_long.png","imgUnc":false,"carton":100,"p":47.75},{"name":"ترباس بوكلير بيد قصيره","code":"SRG-PK1","img":"img/srg_short.png","imgUnc":false,"carton":100,"p":38},{"name":"دراع قلاب صغير","code":"VMK 404","img":"img/vmk.png","imgUnc":false,"carton":"100","p":48.3},{"name":"دراع قلاب وسط","code":"VMK 504","img":"img/vmk.png","imgUnc":false,"carton":100,"p":53}];
 // ================= v35: الإعدادات (كل الأرقام في مكان واحد) =================
 const CONFIG={
- rewardsOn:false,          // مفتاح واحد: false = الخصومات والجوائز مقفولة ومفيش أي أرقام في الشاشة | true = بترجع تظهر بالأرقام اللي تحت
+ rewardsOn:true,          // مفتاح واحد: false = الخصومات والجوائز مقفولة ومفيش أي أرقام في الشاشة | true = بترجع تظهر بالأرقام اللي تحت
  pointsDiscount:5000,      // (مستخدم بس لما rewardsOn = true) النقاط اللي بتفتح الخصم
  rewardPct:10,             // (مستخدم بس لما rewardsOn = true) نسبة الخصم
  // الجايزة المخفية: مفيش لها رقم ولا نسبة ولا نص في التطبيق — صندوق على المسار وبس
@@ -811,6 +842,12 @@ async function checkCustomerStatus(ph){
 }
 let PTS=null;try{PTS=JSON.parse(localStorage.getItem('gv_pts')||'null');}catch(e){PTS=null;}
 function ptsTotal(){return (PTS&&CUST&&PTS.phone===CUST.phone)?(Number(PTS.total)||0):0;}
+// v44: مكافأة واحدة بس — خصم 10% كل ما مجموع المشتريات الصافي يوصل 5,000 ج، مرة واحدة وبعدها العداد يبدأ من جديد
+let RW_APPLIED=false;
+function rwBase(){try{var o=JSON.parse(localStorage.getItem('gv_rw')||'{}');return Number(o&&o.base)||0;}catch(e){return 0;}}
+function rwPts(){return Math.max(0,ptsTotal()-rwBase());}
+function rwReady(){try{return !!(CONFIG.rewardsOn&&custVerified()&&rwPts()>=Number(CONFIG.pointsDiscount||5000));}catch(e){return false;}}
+function rwUse(net){try{var b=ptsTotal()+(Number(net)||0);localStorage.setItem('gv_rw',JSON.stringify({base:b,ts:Date.now()}));}catch(e){}}
 function savePts(t,n){PTS={phone:CUST.phone,total:t,n:n,ts:Date.now()};try{localStorage.setItem('gv_pts',JSON.stringify(PTS));}catch(e){}}
 async function fetchPoints(){
  if(!CUST||!custVerified())return;
@@ -960,7 +997,7 @@ async function refreshMyOrders(){
 }
 const SHOW_ADMIN_CARD=true; // قفل صغير في آخر الصفحة الرئيسية — false يخفيه
 function rwHTML(){
- const pts=ptsTotal();
+ const pts=rwPts();
  const disc=Number(CONFIG.pointsDiscount)||5000;
  const head=`<div class="rwtop"><div><div class="rwt">مكافآت المشتريات</div><div class="rws">كل مشترياتك بتتجمع في نقاط — مش لازم نفس الفاتورة</div></div>
   <div class="rwpts"><b>${fmt(pts)}</b><span>${CONFIG.rewardsOn?'من '+fmt(disc):'نقطة'}</span></div></div>`;
@@ -976,7 +1013,7 @@ function rwHTML(){
   <div class="rwchest">${CHEST_SVG}</div>
   <div class="rwcarton" style="right:calc(6px + (100% - 12px) * ${frac})">${CARTON_SVG}</div>
  </div>
- <div class="rwdist"><span>${done?'وصلت للخصم ✓':'باقي '+fmt(dist)+' ج وتوصل للخصم'}</span></div>`;
+ <div class="rwdist"><span>${done?'الخصم جاهز ✓ بيتطبق على أول طلب':'باقي '+fmt(dist)+' ج وتوصل للخصم'}</span></div>`;
 }
 function rewardsCard(){
  const el=document.createElement('div');el.className='rwcard';el.id='rwcard';el.style.gridColumn='1/-1';
@@ -1281,9 +1318,12 @@ function totals(){
  let cnt=0,pcs=0,sum=0,ctn=0;
  for(const k in cart){const e=cart[k];if(!e||!e.q)continue;const it=ITEMS[k];if(!it||it.off)continue;const n=cartonUnits(it);const m=e.u==='c'?n:1;cnt++;pcs+=e.q*m*packOf(it);if(n>0)ctn+=e.u==='c'?e.q:e.q/n;const up=uprice(it,e.u);if(up!=null)sum+=up*e.q;}
  ctn=Math.round(ctn*100)/100;
- discPct=cnt?discFor(ctn):0;
+ const tierPct=cnt?discFor(ctn):0;
+ const rpc=Number(CONFIG.rewardPct)||0;
+ RW_APPLIED=false;discPct=tierPct;
+ if(cnt&&rwReady()&&rpc>tierPct){discPct=rpc;RW_APPLIED=true;}
  const d=sum*discPct/100;
- return{cnt,pcs,sum,ctn,disc:d,net:sum-d};
+ return{cnt,pcs,sum,ctn,disc:d,net:sum-d,rw:RW_APPLIED};
 }
 function renderBar(){
  const t=totals();
@@ -1322,9 +1362,9 @@ function renderCartPage(g){
  tot.innerHTML=`<div class="ct-h">ملخص الطلب</div><div class="tr"><span>عدد الأصناف</span><span>${t.cnt}</span></div>
   <div class="tr"><span>إجمالي القطع</span><span>${t.pcs}</span></div>
   <div class="tr"><span>الإجمالي قبل الخصم</span><span>${fmt(t.sum)} ج</span></div>
-  ${discPct>0?`<div class="tr"><span>الخصم ${discPct}%</span><span>− ${fmt(t.disc)} ج</span></div>`:''}
+  ${discPct>0?`<div class="tr"><span>${RW_APPLIED?'خصم المكافأة':'الخصم'} ${discPct}%</span><span>− ${fmt(t.disc)} ج</span></div>`:''}
   <div class="tr f"><span>الصافي</span><span>${fmt(t.net)} ج</span></div>
-  <div class="setnote" style="margin:8px 0 0">إجمالي الطلب ${fmt(t.ctn)} كرتونة — الخصم تلقائي.${(()=>{const n=nextTier(t.ctn);return n?(n.st?(n.over>0?` زوّد أكتر من ${fmt(n.over)} كرتونة كمان ويبقى الخصم ${n.pc}%`:` زوّد أي كمية كمان ويبقى الخصم ${n.pc}%`):` زوّد ${fmt(n.over)} كرتونة كمان ويبقى الخصم ${n.pc}%`):' وصلت لأعلى خصم';})()}</div>`;
+  <div class="setnote" style="margin:8px 0 0">${RW_APPLIED?'خصم المكافأة '+discPct+'% اتطبق على الطلب ده — بعد إتمامه العداد يبدأ من جديد.':'إجمالي الطلب '+fmt(t.ctn)+' كرتونة — الخصم تلقائي.'}${RW_APPLIED?'':(()=>{const n=nextTier(t.ctn);return n?(n.st?(n.over>0?` زوّد أكتر من ${fmt(n.over)} كرتونة كمان ويبقى الخصم ${n.pc}%`:` زوّد أي كمية كمان ويبقى الخصم ${n.pc}%`):` زوّد ${fmt(n.over)} كرتونة كمان ويبقى الخصم ${n.pc}%`):' وصلت لأعلى خصم';})()}</div>`;
  g.appendChild(tot);
  const acts=document.createElement('div');acts.className='cartacts';
  acts.innerHTML='<button id="goCheck">إتمام الطلب ‹</button>';
@@ -1358,7 +1398,7 @@ function orderText(){
  lines.push('------------------------------');
  lines.push(`إجمالي القطع: ${t.pcs}`);
  lines.push(`الإجمالي قبل الخصم: ${fmt(t.sum)} ج`);
- if(discPct>0){lines.push(`الخصم ${discPct}%: ${fmt(t.disc)} ج`);}
+ if(discPct>0){lines.push((RW_APPLIED?'خصم المكافأة ':'الخصم ')+discPct+'%: '+fmt(t.disc)+' ج');}
  lines.push(`الصافي: ${fmt(t.net)} ج (سعر الجمهور)`);
  return lines.join('\n');
 }
@@ -1441,7 +1481,7 @@ function buildOrderRecord(){
  const lines=[];
  for(const k in cart){const e=cart[k];if(!e||!e.q)continue;const it=ITEMS[k];const up=uprice(it,e.u);
   lines.push({name:it.name,code:it.code||'',q:e.q,u:e.u,up:up,label:unitQtyLabel(it,e.q,e.u),total:up!=null?up*e.q:null});}
- return {v:34,id:'o'+Date.now(),uid:newUid(),ts:Date.now(),cust:custInfo(),lines,pcs:t.pcs,sum:t.sum,discPct,disc:t.disc,net:t.net,status:ST_RECV,ship:SHIP,shared:false,synced:false};
+ return {v:34,id:'o'+Date.now(),uid:newUid(),ts:Date.now(),cust:custInfo(),lines,pcs:t.pcs,sum:t.sum,discPct,disc:t.disc,net:t.net,status:ST_RECV,ship:SHIP,shared:false,synced:false,rw:RW_APPLIED};
 }
 async function pushOrder(o){
  if(!o||!o.uid)return false;
@@ -1780,12 +1820,13 @@ async function sendOrder(){
  const btn=document.getElementById('share');const oldTxt=btn.textContent;
  btn.textContent='جارٍ إرسال الطلب…';btn.disabled=true;
  saveOrderRecord(rec);
+ if(rec.rw){rwUse(rec.net||0);}
  const ok=await pushOrder(rec);
  window._sending=false;btn.textContent=oldTxt;btn.disabled=false;
  for(const k in cart)delete cart[k];discPct=0;save();
  document.getElementById('modal').classList.remove('open');
  document.getElementById('step2').style.display='none';document.getElementById('step1').style.display='flex';
- odFetchAt=Date.now();
+ odFetchAt=Date.now();setTimeout(function(){try{fetchPoints();}catch(e){}},1200);
  view={page:'orders'};renderGrid();window.scrollTo(0,0);
  showSent(rec,ok);
 }
@@ -1870,7 +1911,7 @@ lb.addEventListener('dblclick',()=>{lbScale=lbScale>1.2?1:2.5;lbX=0;lbY=0;lbAppl
 
 // ===== admin =====
 const amodal=document.getElementById('amodal');
-function openAdmin(){const _g=document.getElementById('gate');amodal.style.bottom=(_g&&_g.classList.contains('open'))?'0':'';amodal.classList.add('open');setTimeout(()=>{try{amodal.style.bottom=(_g&&_g.classList.contains('open'))?'0':'';}catch(e){}},60);document.getElementById('aLock').style.display='flex';document.getElementById('aPanel').style.display='none';document.getElementById('aErr').textContent='';document.getElementById('aPass').value='';}
+function openAdmin(){const _g=document.getElementById('gate'),_e=document.getElementById('entry');const _o=!!((_g&&_g.classList.contains('open'))||(_e&&_e.classList.contains('on')));amodal.style.bottom=_o?'0':'';amodal.classList.add('open');setTimeout(()=>{try{const g2=document.getElementById('gate'),e2=document.getElementById('entry');amodal.style.bottom=((g2&&g2.classList.contains('open'))||(e2&&e2.classList.contains('on')))?'0':'';}catch(e){}},60);document.getElementById('aLock').style.display='flex';document.getElementById('aPanel').style.display='none';document.getElementById('aErr').textContent='';document.getElementById('aPass').value='';}
 (function(){
  // v39: مدخل الإدارة — 5 دوسات سريعة أو ضغطة مطوّلة على أي لوجو أو رقم الإصدار
  let n=0,tm=null,ht=null,sx=0,sy=0;
@@ -1886,6 +1927,7 @@ function openAdmin(){const _g=document.getElementById('gate');amodal.style.botto
   el.addEventListener('touchend',endP);el.addEventListener('touchcancel',endP);
   el.addEventListener('mousedown',startP);el.addEventListener('mouseup',endP);el.addEventListener('mouseleave',endP);
  };
+ try{window.__wireAdmin=wire;}catch(e){}
  wire(document.querySelector('.logo'));
  wire(document.querySelector('#gate .ghead'));
  ['ver','verTop','mver'].forEach(id=>wire(document.getElementById(id)));
@@ -2726,7 +2768,7 @@ function startPendPoll(){
  pendTimer=setInterval(async()=>{
   if(!CUST||CUST.status!=='pending'){clearInterval(pendTimer);pendTimer=null;return;}
   const st=await checkCustomerStatus(CUST.phone);
-  if(st==='accepted'){clearInterval(pendTimer);pendTimer=null;setCust(Object.assign({},CUST,{status:'verified'}));closeGate();syncChip();renderGrid();fetchPoints();toast('تم التأكيد — الأسعار اتفتحت ✓');}
+  if(st==='accepted'){clearInterval(pendTimer);pendTimer=null;setCust(Object.assign({},CUST,{status:'verified'}));closeGate();syncChip();renderGrid();fetchPoints();try{window.showBioBar&&window.showBioBar();}catch(e){}toast('تم التأكيد — الأسعار اتفتحت ✓');}
  },45000);
 }
 document.getElementById('gPhone').addEventListener('keydown',e=>{if(e.key==='Enter')doRegister();});
@@ -2737,7 +2779,7 @@ function gv34Init(){
  else{
   if(CUST.name){const gn=document.getElementById('greetName');if(gn)gn.textContent='أهلاً '+CUST.name;}
   if(CUST.status==='pending'&&!isVisitorMode())openGate();
-  if(CUST.status==='pending'){startPendPoll();checkCustomerStatus(CUST.phone).then(st=>{if(st==='accepted'){setCust(Object.assign({},CUST,{status:'verified'}));closeGate();syncChip();renderGrid();fetchPoints();}});}
+  if(CUST.status==='pending'){startPendPoll();checkCustomerStatus(CUST.phone).then(st=>{if(st==='accepted'){setCust(Object.assign({},CUST,{status:'verified'}));closeGate();syncChip();renderGrid();fetchPoints();try{window.showBioBar&&window.showBioBar();}catch(e){}}});}
   if(custVerified())fetchPoints();
  }
  // زر تسجيل صغير في الهيدر
@@ -2753,7 +2795,272 @@ function gv34Init(){
 }
 try{gv34Init();}catch(e){console.warn(e);}
 
+
+// ================= v41: شاشة تعريفية (ماركتنج) + دخول بالبصمة =================
+(function(){
+var PK_LS='gv_pk',PK_OFF='gv_pk_no';
+function pkId(){try{return localStorage.getItem(PK_LS)||'';}catch(e){return '';}}
+function setPkId(v){try{v?localStorage.setItem(PK_LS,v):localStorage.removeItem(PK_LS);}catch(e){}}
+function b64(buf){var b=new Uint8Array(buf),s='';for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s);}
+function unb64(s){var t=atob(s),b=new Uint8Array(t.length);for(var i=0;i<t.length;i++)b[i]=t.charCodeAt(i);return b;}
+function rnd(){var a=new Uint8Array(32);window.crypto.getRandomValues(a);return a;}
+function bioAvail(){return new Promise(function(res){
+ try{
+  if(!window.PublicKeyCredential||!navigator.credentials||!window.isSecureContext)return res(false);
+  if(!PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable)return res(false);
+  PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(function(v){res(!!v);},function(){res(false);});
+ }catch(e){res(false);}
+});}
+function bioEnroll(){
+ var ph=(CUST&&CUST.phone)||'geviss';
+ return navigator.credentials.create({publicKey:{
+  challenge:rnd(),
+  rp:{id:location.hostname,name:'Geviss Egypt'},
+  user:{id:new TextEncoder().encode('gv:'+ph),name:ph,displayName:(CUST&&CUST.name)||'Geviss'},
+  pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
+  authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'preferred'},
+  timeout:60000,attestation:'none'
+ }}).then(function(c){if(!c||!c.rawId)throw new Error('no cred');setPkId(b64(c.rawId));return true;});
+}
+function bioUnlock(){
+ var id=pkId();if(!id)return Promise.resolve(false);
+ return navigator.credentials.get({publicKey:{challenge:rnd(),allowCredentials:[{type:'public-key',id:unb64(id)}],userVerification:'required',timeout:60000}}).then(function(a){return !!(a&&a.rawId);});
+}
+function unsent(){try{return loadOrders().filter(function(o){return !o.synced&&!o.legacy&&!o.gone;}).length;}catch(e){return 0;}}
+var FP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3.2a8.8 8.8 0 0 0-8.8 8.8"/><path d="M12 20.8a8.8 8.8 0 0 0 8.8-8.8"/><path d="M12 6.6A5.4 5.4 0 0 1 17.4 12c0 2.1-.4 4.1-1.1 6"/><path d="M12 9.7a2.3 2.3 0 0 1 2.3 2.3c0 2.9-.6 5.1-1.5 6.8"/><path d="M6.6 12A5.4 5.4 0 0 1 9 7.4"/><path d="M6.9 15.4c.2-1.1.3-2.3.3-3.4"/><path d="M9.3 19.6c.8-1.7 1.2-3.9 1.2-7.6"/></svg>';
+var CSS=''
++'#entry{position:fixed;inset:0;z-index:86;display:none;direction:rtl;font-family:Cairo,Arial,sans-serif;color:#fff;overflow:auto;'
+ +'background:radial-gradient(120% 80% at 80% -10%,#4a1109 0%,#250c08 45%,#12090a 100%)}'
++'#entry.on{display:flex}'
++'#entry .wrap{position:relative;width:100%;max-width:460px;margin:0 auto;height:100%;display:flex;flex-direction:column;padding:16px 18px 0;overflow:hidden}'
++'#entry .orb{position:absolute;border-radius:50%;filter:blur(42px);opacity:.55;pointer-events:none}'
++'#entry .o1{width:260px;height:260px;top:-90px;left:-70px;background:radial-gradient(circle,#E23A16,transparent 70%);animation:drift1 14s ease-in-out infinite alternate}'
++'#entry .o2{width:220px;height:220px;top:180px;right:-90px;background:radial-gradient(circle,#8f1f04,transparent 70%);animation:drift2 17s ease-in-out infinite alternate}'
++'#entry .grid{position:absolute;inset:0;pointer-events:none;opacity:.07;'
+ +'background-image:linear-gradient(rgba(255,255,255,.9) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.9) 1px,transparent 1px);'
+ +'background-size:38px 38px;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.9),transparent 62%)}'
++'#entry .head{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px}'
++'#entry .chip{background:#fff;border-radius:14px;padding:8px 12px;display:flex;align-items:center;box-shadow:0 8px 22px rgba(0,0,0,.35)}'
++'#entry .chip img{height:20px;width:auto;display:block}'
++'#entry .tag{font-size:10.5px;font-weight:800;color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 10px;background:rgba(255,255,255,.06)}'
++'#entry .mid{position:relative;flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}'
++'#entry .hero{position:relative;margin-top:24px}'
++'#entry .eyebrow{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.2px;color:#ffd9c9;background:rgba(226,58,22,.18);border:1px solid rgba(226,58,22,.45);border-radius:999px;padding:6px 11px}'
++'#entry h1{font-size:35px;line-height:1.26;font-weight:800;margin:12px 0 0;letter-spacing:-.5px;color:#fff}'
++'#entry h1 em{font-style:normal;color:#FF6B3D}'
++'#entry .sub{font-size:13.5px;line-height:1.95;color:rgba(255,255,255,.74);margin:10px 0 0;max-width:330px}'
++'#entry .fan{position:relative;height:232px;margin:8px 0 0}'
++'#entry .tile{position:absolute;background:#fff;border-radius:20px;box-shadow:0 22px 40px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;overflow:hidden}'
++'#entry .tile img{width:88%;height:88%;object-fit:contain;display:block}'
++'#entry .t1{width:172px;height:172px;left:50%;margin-left:-86px;top:16px;transform:rotate(-7deg);animation:bob1 5.5s ease-in-out infinite alternate;z-index:3}'
++'#entry .t2{width:132px;height:132px;left:2px;top:64px;transform:rotate(9deg);animation:bob2 6.4s ease-in-out infinite alternate;z-index:2}'
++'#entry .t3{width:118px;height:118px;right:0;top:54px;transform:rotate(-13deg);animation:bob1 7.2s ease-in-out .6s infinite alternate;z-index:2}'
++'#entry .t1:after,#entry .t2:after,#entry .t3:after{content:"";position:absolute;inset:0;border-radius:20px;border:1px solid rgba(0,0,0,.06)}'
++'#entry .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}'
++'#entry .stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:9px 4px;text-align:center}'
++'#entry .stat b{display:block;font-size:14px;font-weight:800;color:#fff}'
++'#entry .stat span{display:block;font-size:10px;color:rgba(255,255,255,.62);margin-top:2px;font-weight:700}'
++'#entry .foot{flex:0 0 auto;position:relative;padding:14px 0 20px}'
++'#entry .fade{position:absolute;left:-18px;right:-18px;top:-60px;height:60px;background:linear-gradient(180deg,rgba(18,9,10,0),rgba(18,9,10,.8));pointer-events:none}'
++'#entry .cta{position:relative;width:100%;padding:17px;border:0;border-radius:16px;font-family:inherit;font-size:16.5px;font-weight:800;color:#fff;'
+ +'background:linear-gradient(135deg,#F0471C,#B12704);box-shadow:0 16px 36px rgba(226,58,22,.34);overflow:hidden;display:flex;align-items:center;justify-content:center;gap:9px}'
++'#entry .cta svg{width:20px;height:20px}'
++'#entry .cta:after{content:"";position:absolute;top:0;bottom:0;width:44px;left:-70px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent);transform:skewX(-18deg);animation:shine 3.4s ease-in-out infinite}'
++'#entry .row{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:11px;font-size:12.5px;font-weight:800;color:rgba(255,255,255,.78)}'
++'#entry .row a{color:#FFB59B;text-decoration:none;border-bottom:1px solid rgba(255,181,155,.45);padding-bottom:1px}'
++'#entry .dot{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.4)}'
++'#entry .mini{text-align:center;font-size:10.5px;color:rgba(255,255,255,.42);margin-top:9px;font-weight:700;line-height:1.7}'
++'#entry .ph{width:100%;padding:14px;border:1px solid rgba(255,255,255,.18);border-radius:14px;font-family:inherit;font-size:15px;text-align:center;margin-top:10px;background:rgba(255,255,255,.08);color:#fff;outline:none}'
++'#entry .ph::placeholder{color:rgba(255,255,255,.45)}'
++'#entry .altbox{display:none}'
++'#entry .anim{opacity:0;transform:translateY(16px);animation:up .75s cubic-bezier(.2,.75,.2,1) forwards}'
++'#bioBar{position:fixed;left:12px;right:12px;bottom:calc(var(--navh,72px) + 10px);z-index:22;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.18);border:1px solid #eee;direction:rtl;font-family:Cairo,Arial,sans-serif}'
++'#bioBar .bt{font-size:13.5px;font-weight:800;color:#231f20}'
++'#bioBar .bs{font-size:11.5px;color:#7a7a80;margin-top:2px}'
++'#bioBar .bb{display:flex;gap:8px;margin-top:10px}'
++'#bioBar .bb button{flex:1;padding:11px;border:0;border-radius:12px;font-family:inherit;font-size:13px;font-weight:800}'
++'#bioBar #bioYes{background:#B12704;color:#fff}'
++'#bioBar #bioNo{background:#f1f1f2;color:#231f20}'
++'@keyframes up{to{opacity:1;transform:none}}'
++'@keyframes drift1{from{transform:translate3d(0,0,0)}to{transform:translate3d(26px,34px,0)}}'
++'@keyframes drift2{from{transform:translate3d(0,0,0)}to{transform:translate3d(-30px,-24px,0)}}'
++'@keyframes bob1{from{transform:translateY(0) rotate(-7deg)}to{transform:translateY(-11px) rotate(-4deg)}}'
++'@keyframes bob2{from{transform:translateY(0) rotate(9deg)}to{transform:translateY(9px) rotate(12deg)}}'
++'@keyframes shine{0%{left:-70px}55%{left:110%}100%{left:110%}}'
++'body.locked #grid,body.locked #nav,body.locked #bar,body.locked #crumbs,body.locked #pfoot,body.locked header{visibility:hidden!important}';
+function css(){if(document.getElementById('entrycss'))return;var s=document.createElement('style');s.id='entrycss';s.textContent=CSS;document.head.appendChild(s);}
+function cssBio(){if(document.getElementById('entrycssbio'))return;var s=document.createElement('style');s.id='entrycssbio';s.textContent=`#entry .cta2{width:100%;margin-top:10px;height:54px;border-radius:15px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.32);color:#fff;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer}
+#entry .cta2 svg{width:21px;height:21px;flex:0 0 auto}
+#entry .cta2:active{transform:scale(.985)}
+#entry .bsheet{position:absolute;left:0;right:0;bottom:0;z-index:6;background:#15151b;border-radius:24px 24px 0 0;padding:22px 18px 26px;box-shadow:0 -14px 44px rgba(0,0,0,.6);animation:bsup .28s ease-out}
+#entry .bsheet .bic{width:56px;height:56px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;background:rgba(240,71,28,.16);border:1px solid rgba(240,71,28,.42)}
+#entry .bsheet .bic svg{width:27px;height:27px;stroke:#ff8a63;fill:none;stroke-width:1.9}
+#entry .bsheet h3{margin:0 0 8px;font-size:17px;font-weight:800;color:#fff;text-align:center}
+#entry .bsheet p{margin:0 0 16px;font-size:12.5px;line-height:1.9;color:rgba(255,255,255,.66);text-align:center}
+#entry .bsheet .bprim{width:100%;height:52px;border:0;border-radius:15px;background:linear-gradient(135deg,#F0471C,#B12704);color:#fff;font-family:inherit;font-size:15px;font-weight:800}
+#entry .bsheet .bsec{width:100%;height:46px;margin-top:9px;border:0;border-radius:15px;background:transparent;color:rgba(255,255,255,.62);font-family:inherit;font-size:13.5px;font-weight:700}
+@keyframes bsup{from{transform:translateY(100%)}to{transform:translateY(0)}}
+#entry .bbd{position:absolute;inset:0;z-index:5;background:rgba(0,0,0,.45);animation:bfade .2s ease-out}
+#entry .bsheet .bx{position:absolute;top:12px;left:12px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
+@keyframes bfade{from{opacity:0}to{opacity:1}}`;document.head.appendChild(s);}
+function el(){var d=document.getElementById('entry');if(!d){d=document.createElement('div');d.id='entry';document.body.appendChild(d);}return d;}
+function head(){
+ return '<div class="head anim" style="animation-delay:.05s"><div class="chip"><img src="img/geviss-web-logo.png" alt="GEVISS"></div>'
+  +'<div class="tag">جملة فقط</div></div>';
+}
+function stats(){
+ return '<div class="stats anim" style="animation-delay:.5s">'
+  +'<div class="stat"><b>63</b><span>صنف متاح</span></div>'
+  +'<div class="stat"><b>أسعار جملة</b><span>للموزعين والمحلات</span></div>'
+  +'<div class="stat"><b>طلب أونلاين</b><span>من الموبايل</span></div></div>';
+}
+function entryHTML(st){
+ var h='<div class="wrap"><div class="orb o1"></div><div class="orb o2"></div><div class="grid"></div>'+head()+'<div class="mid">';
+ if(st==='known'){
+  var un=unsent();
+  h+='<div class="hero"><div class="eyebrow anim" style="animation-delay:.12s">أهلاً بيك تاني</div>'
+   +'<h1 class="anim" style="animation-delay:.18s">افتح <em>أسعارك</em><br>ببصمة صباعك</h1>'
+   +'<p class="sub anim" style="animation-delay:.24s">الجهاز ده متعرّف عليه، دوسة واحدة وتدخل على حسابك و'
+   +(un>0?'فيه طلب لسه ما اتبعتش، هتلاقيه مستنيك.':'الأسعار وطلباتك زي ما سيبتها.')+'</p></div>';
+ }else{
+  h+='<div class="hero"><div class="eyebrow anim" style="animation-delay:.12s">للموزعين والمحلات</div>'
+   +'<h1 class="anim" style="animation-delay:.18s">مستلزمات الأبواب<br>والشبابيك <em>بأسعار جملة</em></h1>'
+   +'<p class="sub anim" style="animation-delay:.24s">كل اللي شغلك محتاجه في مكان واحد: كوالين، مقابض، مفصلات، غلق أبواب وأكتر. أسعار جملة وطلب من الموبايل.</p></div>';
+ }
+ h+='<div class="fan anim" style="animation-delay:.3s">'
+  +'<div class="tile t2"><img src="img/kk360.png" alt=""></div>'
+  +'<div class="tile t3"><img src="img/ksm.png" alt=""></div>'
+  +'<div class="tile t1"><img src="img/srg_short.png" alt=""></div></div>';
+ h+=stats()+'</div>';
+ h+='<div class="foot"><div class="fade"></div>';
+ if(st==='known'){
+  h+='<button class="cta" id="entBio">'+FP+'<span>افتح بالبصمة</span></button>'
+   +'<div class="row" id="entAltRow"><span>أو</span><a href="#" id="entAlt">ادخل برقم الموبايل</a></div>'
+   +'<div class="altbox" id="entAltBox"><input class="ph" id="entPhone" inputmode="tel" placeholder="رقم الموبايل المسجل"><button class="cta" id="entGo" style="margin-top:10px"><span>دخول</span></button></div>';
+ }else{
+  h+='<button class="cta" id="entReg"><span>اطلب حسابك دلوقتي</span></button>'
+   +'<button class="cta2" id="entBio2">'+FP+'<span>افتح بالبصمة</span></button>'
+   +'<div class="row"><span>عندك حساب؟</span><a href="#" id="entLogin">دخول</a><i class="dot"></i><a href="#" id="entVis">تصفح كزائر</a></div>'
+   +'<div class="mini">التسجيل مجاني — الأسعار بتظهر بعد موافقة الإدارة</div>';
+ }
+ h+='</div></div>';
+ return h;
+}
+function hideEntry(){var d=document.getElementById('entry');if(d){d.classList.remove('on');d.innerHTML='';}document.body.classList.remove('locked');try{syncChip();renderGrid();}catch(e){}}
+function navTo(p){try{if(p==='orders'){view={page:'orders'};}else{view={page:'cat',g:null,s:null};}renderGrid();window.scrollTo(0,0);}catch(e){}}
+function altOpen(d){
+ var box=d.querySelector('#entAltBox');if(!box)return;
+ box.style.display='block';
+ var b=d.querySelector('#entBio');if(b)b.style.display='none';
+ var r=d.querySelector('#entAltRow');if(r)r.style.display='none';
+ var inp=d.querySelector('#entPhone');if(inp){inp.value='';try{inp.focus();}catch(e){}}
+ d.querySelector('#entGo').onclick=function(){
+  var a=normPhone((d.querySelector('#entPhone')||{}).value||''),b2=normPhone((CUST&&CUST.phone)||'');
+  if(a&&b2&&a===b2){hideEntry();toast('أهلاً بيك ✓');}
+  else{toast('الرقم مش مطابق للجهاز ده');}
+ };
+}
+function bioHelp(d){
+ var hasPk=!!pkId(), ver=false;
+ try{ver=!!custVerified();}catch(e){}
+ var title,body,prim,sec='تمام',secMode='close';
+ if(hasPk&&ver){
+  title='البصمة محتاجة تتأكد';body='دوس «افتح بالبصمة» تاني، أو ادخل برقم الموبايل.';prim='ادخل برقم الموبايل';
+ }else if(ver){
+  title='البصمة بتتفعّل من جوه التطبيق';body='حسابك متأكد على الجهاز ده. ادخل الأول، وأول ما تفتح هتلاقي زرار «فعّل البصمة» — بعدها تفتح ببصمة صباعك على طول.';prim='ادخل برقم الموبايل';
+ }else{
+  title='البصمة بتتفعّل بعد أول تسجيل';body='سجّل بياناتك الأول. أول ما الإدارة توافق على حسابك، هيظهرلك زرار «فعّل البصمة» مرة واحدة — وبعد كده تفتح أسعارك ببصمة صباعك من غير ما تكتب حاجة.';prim='سجّل دلوقتي';sec='عندي حساب — دخول';secMode='gate';
+ }
+ var old=d.querySelector('.bsheet'),oldb=d.querySelector('.bbd');
+ if(old)old.remove();if(oldb)oldb.remove();
+ var bd=document.createElement('div');bd.className='bbd';d.appendChild(bd);
+ var sh=document.createElement('div');sh.className='bsheet';
+ sh.innerHTML='<button class="bx" id="bshX" aria-label="إغلاق">×</button><div class="bic">'+FP+'</div><h3>'+title+'</h3><p>'+body+'</p><button class="bprim" id="bshPrim">'+prim+'</button><button class="bsec" id="bshSec">'+sec+'</button>';
+ d.appendChild(sh);
+ function shut(){sh.remove();bd.remove();}
+ sh.querySelector('#bshPrim').onclick=function(){shut();hideEntry();openGate();};
+ sh.querySelector('#bshSec').onclick=function(){if(secMode==='gate'){shut();hideEntry();openGate();}else{shut();}};
+ sh.querySelector('#bshX').onclick=shut;bd.onclick=shut;
+}
+function showEntry(st){
+ css();cssBio();var d=el();d.innerHTML=entryHTML(st);d.classList.add('on');document.body.classList.add('locked');
+ try{if(window.__wireAdmin)window.__wireAdmin(d.querySelector('.chip'));}catch(e){}
+ if(st==='known'){
+  var bio=d.querySelector('#entBio');
+  bioAvail().then(function(ok){
+   if(!ok){
+    var s=bio.querySelector('span');if(s)s.textContent='دخول برقم الموبايل';
+    bio.onclick=function(){altOpen(d);};
+   }
+  });
+  bio.onclick=function(){
+   var s=bio.querySelector('span');if(s)s.textContent='جاري التحقق…';
+   bioUnlock().then(function(ok){
+    if(ok){hideEntry();toast('أهلاً بيك ✓');}
+    else{if(s)s.textContent='افتح بالبصمة';toast('البصمة ما اشتغلتش — جرّب تاني');}
+   }).catch(function(){if(s)s.textContent='افتح بالبصمة';toast('البصمة اتلغت — تقدر تدخل برقم الموبايل');});
+  };
+  d.querySelector('#entAlt').onclick=function(e){if(e)e.preventDefault();altOpen(d);};
+ }else{
+  d.querySelector('#entReg').onclick=function(){hideEntry();openGate();};
+  var b2=d.querySelector('#entBio2');
+  if(b2)b2.onclick=function(){
+   var sp=b2.querySelector('span'),old=sp?sp.textContent:'';
+   if(pkId()&&custVerified()){
+    if(sp)sp.textContent='جاري التحقق…';
+    bioUnlock().then(function(ok){if(ok){hideEntry();toast('أهلاً بيك ✓');}else{if(sp)sp.textContent=old;bioHelp(d);}})
+     .catch(function(){if(sp)sp.textContent=old;bioHelp(d);});
+   }else{bioHelp(d);}
+  };
+  d.querySelector('#entLogin').onclick=function(e){if(e)e.preventDefault();hideEntry();openGate();};
+  d.querySelector('#entVis').onclick=function(e){if(e)e.preventDefault();setVisitorMode(true);hideEntry();closeGate();};
+ }
+}
+function showBioBar(){
+ css();
+ if(pkId()||document.getElementById('bioBar'))return;
+ try{if(!custVerified())return;if(sessionStorage.getItem(PK_OFF)==='1')return;}catch(e){return;}
+ bioAvail().then(function(ok){
+  if(!ok||pkId()||document.getElementById('bioBar'))return;
+  var d=document.createElement('div');d.id='bioBar';
+  d.innerHTML='<div class="bt">فعّل الدخول بالبصمة</div><div class="bs">تدخل ببصمة صباعك من غير ما تكتب حاجة</div><div class="bb"><button id="bioYes">فعّل البصمة</button><button id="bioNo">بعدين</button></div>';
+  document.body.appendChild(d);
+  document.getElementById('bioNo').onclick=function(){try{sessionStorage.setItem(PK_OFF,'1');}catch(e){}d.remove();};
+  document.getElementById('bioYes').onclick=function(){var b=this;b.disabled=true;b.textContent='جارٍ التفعيل…';
+   bioEnroll().then(function(){d.remove();toast('تم تفعيل البصمة ✓');})
+   .catch(function(){b.disabled=false;b.textContent='فعّل البصمة';toast('مش قادر أفعّل البصمة على الجهاز ده');});};
+ });
+}
+function entryInit(){
+ try{
+  if(/[?&]t=/.test(location.search))return;
+  if(/[?&]admin\b/.test(location.search))return;
+  if(isAdminDevice())return;
+  if(CUST&&CUST.status==='pending')return;
+  if(CUST&&pkId()){showEntry('known');return;}
+  if(!CUST&&!isVisitorMode()){showEntry('new');return;}
+  if(custVerified())setTimeout(showBioBar,2500);
+ }catch(e){console.warn(e);}
+}
+window.showBioBar=showBioBar;
+window.gvEntryTest={bioAvail:bioAvail,bioEnroll:bioEnroll,bioUnlock:bioUnlock,showEntry:showEntry,hideEntry:hideEntry,showBioBar:showBioBar,pkId:pkId};
+try{css();}catch(e){}
+setTimeout(entryInit,40);
+})();
 </script>
 
+<script id="v45regjs">
+(function(){try{
+ var f=document.getElementById('gateForm');
+ if(f&&!f.querySelector('.gstep'))f.insertAdjacentHTML('afterbegin','<div class="gstep">تسجيل عميل جديد · خطوة 2 من 2</div>');
+ var p=document.getElementById('gatePend');
+ if(p&&!p.querySelector('.gpnd')){
+   p.insertAdjacentHTML('afterbegin','<div class="gpnd"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>');
+   var sub=p.querySelector('.gsub');
+   if(sub)sub.insertAdjacentHTML('beforebegin','<div class="gpulse"><i></i>بنراجع طلبك دلوقتي</div>');
+ }
+}catch(e){}})();
+
+</script>
 </body>
 </html>
