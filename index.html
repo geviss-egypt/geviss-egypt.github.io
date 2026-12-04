@@ -512,13 +512,122 @@ body.dark .waconf .wc-share,body.dark .waconf .wc-skip{background:#232837!import
 .note,.setnote,.carttot .tr{line-height:1.7}
 #nav button{line-height:1.3}
 .qtylbl{line-height:1.6}
+
+/* ===== v34: تسجيل + مكافآت + تنقل مختصر ===== */
+#gate{position:fixed;inset:0;z-index:70;background:#f4f4f5;display:none;flex-direction:column;overflow:auto}
+#gate.open{display:flex}
+#gate .ghead{background:#231f20;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
+#gate .ghead img{width:30px;height:30px;border-radius:8px;background:#fff;padding:2px;object-fit:contain}
+#gate .ghead b{font-size:16px;font-weight:800;letter-spacing:.5px}
+#gate .ghead small{display:block;font-size:10.5px;color:#cfcfcf;font-weight:400;letter-spacing:0}
+#gate .gwrap{padding:16px 14px 26px;max-width:460px;margin:0 auto;width:100%}
+#gate .gcard{background:#fff;border-radius:16px;padding:16px 14px;box-shadow:0 4px 16px rgba(0,0,0,.07)}
+#gate h2{margin:0 0 4px;font-size:19px;font-weight:800;color:#231f20}
+#gate .gsub{font-size:12px;color:#6f6f76;line-height:1.7;margin-bottom:12px}
+#gate .gf{width:100%;margin-bottom:8px;padding:11px 12px;border:1.5px solid #e0e0e2;border-radius:11px;font-family:inherit;font-size:15px;background:#fafafa;outline:none}
+#gate .gf:focus{border-color:#B12704;background:#fff}
+#gate .gbtn{width:100%;padding:13px;border:0;border-radius:12px;background:#B12704;color:#fff;font-family:inherit;font-size:15px;font-weight:800;margin-top:4px}
+#gate .gbtn[disabled]{opacity:.6}
+#gate .gvbtn{width:100%;padding:12px;border:0;border-radius:12px;background:#f1f1f2;color:#231f20;font-family:inherit;font-size:14px;font-weight:800;margin-top:8px}
+#gate .gnote{font-size:11px;color:#8a8a8e;line-height:1.7;text-align:center;margin-top:10px}
+#gate .gerr{color:#c62828;font-size:12.5px;font-weight:800;margin:6px 0;display:none}
+#gate .gerr.on{display:block}
+#gate .gok{background:#eaf7ee;border:1px solid #bfe3c9;color:#1f7a3f;border-radius:11px;padding:10px 12px;font-size:12.5px;font-weight:700;line-height:1.7;margin-bottom:10px;display:none}
+#gate .gok.on{display:block}
+.gchip{display:inline-flex;align-items:center;gap:4px;border:0;background:#B12704;color:#fff;font-family:inherit;font-size:11px;font-weight:800;border-radius:999px;padding:4px 9px;margin-inline-start:6px}
+/* المكافآت */
+.rwcard{grid-column:1/-1;background:#fff;border-radius:14px;padding:11px 12px 9px;box-shadow:0 1px 4px rgba(0,0,0,.08);margin:2px 0 2px}
+.rwtop{display:flex;align-items:flex-start;gap:8px}
+.rwt{font-size:14px;font-weight:800;color:#231f20}
+.rws{font-size:10.5px;color:#8a8a8e;margin-top:2px;line-height:1.6}
+.rwpts{margin-inline-start:auto;text-align:left;line-height:1.1}
+.rwpts b{font-size:20px;color:#B12704;font-weight:800}
+.rwpts span{display:block;font-size:10px;color:#8a8a8e;margin-top:3px}
+.rwtrack{position:relative;height:62px;margin-top:4px}
+.rwroad{position:absolute;top:34px;right:6px;left:6px;height:11px;border-radius:6px;background:#eceef2;border:1px solid #e0e2e7}
+.rwfill{position:absolute;top:0;right:0;height:11px;border-radius:6px;background:linear-gradient(90deg,#f2b544,#e0762a);max-width:100%}
+.rwflag{position:absolute;top:0;transform:translateX(50%);background:#fff3ef;border:1px solid #f3cfc4;color:#B12704;border-radius:6px;padding:2px 5px;font-size:9.5px;font-weight:800;white-space:nowrap}
+.rwflag.ok{background:#eaf7ee;border-color:#bfe3c9;color:#1f7a3f}
+.rwchest{position:absolute;top:16px;left:2px;width:22px;color:#c8a13a}
+.rwchest.on{color:#d9a520}
+.rwcarton{position:absolute;top:14px;width:26px;margin-right:-13px}
+.rwdist{display:flex;justify-content:space-between;font-size:10.5px;color:#6f6f76;margin-top:2px}
+/* الأقسام في صفحة واحدة */
+.accw{grid-column:1/-1;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.accq{display:flex;align-items:center;gap:6px;padding:11px 12px;font-size:13.5px;font-weight:800;color:#231f20;border-bottom:1px solid #f0f0f2}
+.accq span{margin-inline-start:auto;font-size:10.5px;color:#8a8a8e;font-weight:600}
+.accrow{border-bottom:1px solid #f0f0f2}
+.accrow:last-child{border-bottom:0}
+.acch{display:flex;align-items:center;gap:8px;padding:12px;cursor:pointer}
+.accn{font-size:13.5px;font-weight:800;color:#231f20}
+.accc{font-size:11px;color:#8a8a8e}
+.accch{margin-inline-start:auto;transition:transform .2s}
+.accrow.open .accch{transform:rotate(180deg)}
+.accrow.open .acch{background:#fdf6f3}
+.accb{display:none;padding:0 0 6px}
+.accrow.open .accb{display:block}
+.accsub{font-size:11px;font-weight:800;color:#B12704;background:#fbf1ee;padding:5px 12px;margin:0}
+.irow{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px dashed #f0f0f2}
+.irow:last-child{border-bottom:0}
+.irm{min-width:0;flex:1}
+.irn{font-size:12.5px;font-weight:700;color:#231f20;line-height:1.45}
+.irc{font-size:10px;color:#9a9a9e;margin-top:1px}
+.irr{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.irp{font-size:12.5px;font-weight:800;color:#B12704;white-space:nowrap}
+.irp.na{color:#9a9a9e;font-size:11px}
+.irpl{font-size:10.5px;font-weight:700;color:#8a8a8e;background:#f4f4f5;border:1px solid #e6e6e9;border-radius:8px;padding:4px 7px;white-space:nowrap}
+.visitor .iradd,.visitor .addbtn,.visitor .stepper,.visitor .qtylbl{display:none!important}
+.iradd{width:28px;height:28px;border-radius:9px;border:0;background:#B12704;color:#fff;font-size:16px;font-weight:800;line-height:1;font-family:inherit}
+/* إخفاء السعر */
+.price.lockp .pval{font-size:15px;color:#9a9a9e}
+.price.lockp .unit{color:#8a8a8e;font-weight:700}
+/* الشحن */
+.shipbox{background:#fafafa;border:1.5px solid #ececef;border-radius:12px;padding:10px;margin-bottom:10px}
+.shiplbl{font-size:12px;font-weight:800;color:#231f20;margin-bottom:6px}
+.shipopt{display:block;width:100%;text-align:right;font-family:inherit;font-size:13px;font-weight:800;border:1.5px solid #e0e0e2;background:#fff;color:#231f20;border-radius:10px;padding:10px 11px;margin-bottom:6px}
+.shipopt.on{border-color:#10803c;background:#eaf7ee;color:#10803c}
+.shipnote{font-size:10.5px;color:#8a8a8e;line-height:1.6}
+body.dark #gate{background:#0b0f17}
+body.dark #gate .gcard{background:#131b30;color:#e8ecf5}
+body.dark #gate h2{color:#e8ecf5}
+body.dark #gate .gf{background:#0f1117;border-color:#26314f;color:#e8ecf5}
+body.dark .rwcard,body.dark .accw{background:#131b30;color:#e8ecf5}
+body.dark .rwt,body.dark .accn,body.dark .irn{color:#e8ecf5}
+body.dark .accq{border-color:#202632;color:#e8ecf5}
+body.dark .accrow{border-color:#202632}
+body.dark .accrow.open .acch{background:#1a2338}
+body.dark .accsub{background:#1a2338}
+body.dark .shipbox{background:#0f1117;border-color:#26314f}
+body.dark .shipopt{background:#131b30;border-color:#26314f;color:#e8ecf5}
 </style>
 </head>
 <body>
+<div id="gate">
+ <div class="ghead"><img src="img/geviss-web-logo.png" alt="GEVISS"><div><b>GEVISS</b><small>قائمة أسعار ومشتريات</small></div></div>
+ <div class="gwrap">
+  <div class="gcard" id="gateForm">
+   <h2>سجّل بياناتك الأول</h2>
+   <div class="gsub">عشان نعرف إنك عميل — الأسعار مش بتظهر قبل التسجيل.</div>
+   <div class="gok" id="gateOk"></div>
+   <div class="gerr" id="gateErr"></div>
+   <input class="gf" id="gName" placeholder="اسم المحل / الاسم" autocomplete="organization">
+   <input class="gf" id="gPhone" placeholder="رقم الموبايل" inputmode="tel" autocomplete="tel">
+   <input class="gf" id="gCity" placeholder="المدينة" autocomplete="address-level2">
+   <button class="gbtn" id="gGo">تسجيل</button>
+   <button class="gvbtn" id="gVisitor">تصفح كزائر (من غير أسعار)</button>
+   <div class="gnote" id="gateNote"></div>
+  </div>
+  <div class="gcard" id="gatePend" style="display:none">
+   <h2>طلبك قيد المراجعة</h2>
+   <div class="gsub">وصلنا بياناتك. بنراجع رقمك إنه عميل عندنا، وأول ما يتم التأكيد الأسعار هتفتح لوحدها.</div>
+   <button class="gvbtn" id="gVisitor2">تصفح كزائر لحد ما يتم التأكيد</button>
+  </div>
+ </div>
+</div>
 <header>
 <div class="hrow2">
 <div class="avatar"><img class="logo" src="img/geviss-web-logo.png" alt="GEVISS"></div>
-<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 33</div></div></div>
+<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 36</div></div></div>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
 <div class="srow"><input id="q" type="search" placeholder="ابحث بالاسم أو الكود…"></div>
@@ -526,7 +635,7 @@ body.dark .waconf .wc-share,body.dark .waconf .wc-skip{background:#232837!import
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 33</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 36</div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -542,7 +651,7 @@ body.dark .waconf .wc-share,body.dark .waconf .wc-skip{background:#232837!import
 <div class="mt">تتبّع طلب</div>
 <div class="mrow"><input id="trIn" placeholder="الصق لينك تتبع الطلب هنا"><button id="trGo">تتبّع</button></div>
 <button class="mb" id="moreOrders">سجل الطلبات</button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 33</div>
+<div class="mver" id="mver">جيفز مصر — الإصدار 36</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -553,6 +662,12 @@ body.dark .waconf .wc-share,body.dark .waconf .wc-skip{background:#232837!import
 <input id="cPhone" type="tel" placeholder="رقم التليفون *" inputmode="tel" autocomplete="tel">
 <input id="cAddr" type="text" placeholder="العنوان *" class="full" autocomplete="street-address">
 <input id="cPhone2" type="tel" placeholder="رقم تليفون احتياطي (اختياري)" class="full" inputmode="tel">
+</div>
+<div class="shipbox" id="shipBox">
+ <div class="shiplbl">الشحن والاستلام</div>
+ <button class="shipopt on" data-ship="delivery">شحن مجاني</button>
+ <button class="shipopt" data-ship="pickup">استلام من وكيل أو موزع</button>
+ <div class="shipnote" id="shipNote">الاستلام من أقرب وكيل أو موزع ليك — بدون ذكر أسماء</div>
 </div>
 <div class="actions">
 <button id="next2" style="background:#231f20;color:#fff;flex:2">التالي ‹</button>
@@ -605,6 +720,47 @@ body.dark .waconf .wc-share,body.dark .waconf .wc-skip{background:#232837!import
 </div></div>
 <script>
 const ITEMS=[{"name":"دراع فتح للخارج جيفز","code":"","img":"img/mks.png","imgUnc":true,"carton":5,"p":500},{"name":"كالون سلندر عريض جيفز","code":"","img":"img/cyl.png","imgUnc":true,"carton":"40","p":172.6},{"name":"كالون سلندر رفيع جيفز G.16.25","code":"","img":"img/cyl.png","imgUnc":true,"carton":"40","p":172.6},{"name":"زاما 2 ضلفه جيفز","code":"CKK 01","img":"img/ckk.png","imgUnc":false,"carton":"500","p":16.35},{"name":"سبلونة جرار 160 سم جيفز","code":"ISP M1600 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":20,"p":129.57},{"name":"سبلونة مفصلى 160 سم جيفز","code":"ISP - M1600","img":"img/ispm.png","imgUnc":false,"carton":20,"p":127.68},{"name":"سبلونة جرار 120 سم جيفز","code":"ISP M1200 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":20,"p":98},{"name":"سبلونة مفصلى 120 سم جيفز","code":"ISP - M1200","img":"img/ispm.png","imgUnc":false,"carton":20,"p":96.96},{"name":"سبلونة جرار 140 سم جيفز","code":"ISP M1400 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":20,"p":110.55},{"name":"سبلونة مفصلى 140 سم جيفز","code":"ISP - M1400","img":"img/ispm.png","imgUnc":false,"carton":20,"p":108.45},{"name":"سبلونة مفصلى 100 سم جيفز","code":"ISP - M1000","img":"img/ispm.png","imgUnc":false,"carton":20,"p":86.32},{"name":"سبلونة جرار 100 سم جيفز","code":"ISP M1000 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":20,"p":87.77},{"name":"سبلونة جرار 80 سم جيفز","code":"ISP M800 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":"20","p":73.35},{"name":"سبلونة مفصلى 60 سم جيفز","code":"ISP - M600","img":"img/ispm.png","imgUnc":false,"carton":"20","p":62.7},{"name":"سبلونة جرار 60 سم جيفز","code":"ISP M600 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":"20","p":63.31},{"name":"سبلونة مفصلى 30 سم جيفز","code":"ISP - M300","img":"img/ispm.png","imgUnc":false,"carton":20,"p":47.45},{"name":"سبلونة مفصلى 180 سم جيفز","code":"ISP - M1800","img":"img/ispm.png","imgUnc":false,"carton":20,"p":138.55},{"name":"سبلونة جرار 180 سم جيفز","code":"ISP M1800 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":20,"p":139.4},{"name":"سبلونة مفصلى 40 سم جيفز","code":"ISP - M400","img":"img/ispm.png","imgUnc":false,"carton":"20","p":54.35},{"name":"سبلونة جرار 40 سم جيفز","code":"ISP M400 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":20,"p":55.16},{"name":"مفصله بلاستيك بيج","code":"PME 90.08","img":"img/pmebeige.png","imgUnc":true,"carton":"150","p":23.6},{"name":"مفصله بلاستيك ابيض","code":"PME 90.01","img":"img/pme.png","imgUnc":false,"carton":"150","p":23.6},{"name":"سكاك جرار صاج جيفز","code":"ISK 01","img":"img/isk.png","imgUnc":true,"carton":"1500","p":4.45},{"name":"مقص 35- 60 جيفز","code":"MKS 404 - 00","img":"img/mks.png","imgUnc":false,"carton":"10","p":132.7},{"name":"مقص 40- 65 جيفز","code":"MKS 404 - 01","img":"img/mks.png","imgUnc":false,"carton":"10","p":135},{"name":"مقص 60- 85 جيفز","code":"MKS 404 - 02","img":"img/mks.png","imgUnc":false,"carton":"10","p":169.65},{"name":"مفصلي قلاب 45-70 جيفز","code":"ISP 202 - 1","img":"img/isp202.png","imgUnc":false,"carton":10,"p":100.16},{"name":"مفصلي قلاب 57-80 جيفز","code":"ISP 202 - 1.5","img":"img/isp202.png","imgUnc":false,"carton":10,"p":105},{"name":"مفصلي قلاب 70-120 جيفز","code":"ISP 202 - 2","img":"img/isp202.png","imgUnc":false,"carton":10,"p":130.28},{"name":"مفصلي قلاب 80-130 جيفز","code":"ISP 202 - 2.5","img":"img/isp202.png","imgUnc":false,"carton":10,"p":132},{"name":"مفصلي قلاب 90-140 جيفز","code":"ISP 202 - 3","img":"img/isp202.png","imgUnc":false,"carton":10,"p":140},{"name":"مفصلي قلاب 120-170 جيفز","code":"ISP 202 - 4","img":"img/isp202.png","imgUnc":false,"carton":10,"p":180},{"name":"مفصلي قلاب 170-220 جيفز","code":"ISP 202 - 5","img":"img/isp202.png","imgUnc":false,"carton":10,"p":226.98},{"name":"مفصلي قلاب 195-245 جيفز","code":"ISP 202 - 6","img":"img/isp202.png","imgUnc":false,"carton":10,"p":240},{"name":"زاويه مفصلي قلاب جيفز","code":"KDH 303","img":"img/kdh.png","imgUnc":false,"carton":"50","p":91.41},{"name":"كالون اشاره رفيع جيفز","code":"G.16.25WC.15","img":"img/wc25.png","imgUnc":true,"carton":"40","p":162.8},{"name":"كالون اشاره عريض جيفز","code":"G.16.35WC.15","img":"img/wc35.png","imgUnc":true,"carton":"40","p":162.8},{"name":"كالون بلاستيك 35/90","code":"P.16.35WC.PD","img":"img/pdp.png","imgUnc":false,"carton":40,"p":90},{"name":"سكاك ترباس جيفز","code":"SK-S01","img":"img/sks.png","imgUnc":true,"carton":100,"p":16.35},{"name":"وش تسكيك كالون كبير جيفز","code":"KIK 02-S","img":"img/kik.png","imgUnc":false,"carton":250,"p":25},{"name":"عجل سنجل جيفز","code":"G.STS.IPLY","img":"img/single.png","imgUnc":false,"carton":"50","p":150},{"name":"عجل دبل جيفز","code":"G.BCS.PRN","img":"img/double.png","imgUnc":false,"carton":100,"p":200},{"name":"زاما سبلونة جرار جيفز","code":"ISK 01","img":"img/isk.png","imgUnc":true,"carton":"500","p":null},{"name":"سبلونة مفصلى 80 سم جيفز","code":"ISP - M800","img":"img/ispm.png","imgUnc":false,"carton":"20","p":72.3},{"name":"سبلونه فتح للخارج 160 سم جيفز","code":"ISP   Z1600 / 22","img":"img/ispz.png","imgUnc":false,"carton":20,"p":198},{"name":"سبلونه فتح للخارج 40 سم جيفز","code":"ISP   Z400 / 22","img":"img/ispz.png","imgUnc":false,"carton":20,"p":104.5},{"name":"سبلونه فتح للخارج 60 سم جيفز","code":"ISP   Z600 / 22","img":"img/ispz.png","imgUnc":false,"carton":20,"p":114.75},{"name":"زاما 1 ضلفه","code":"KK 360 - 13/ P.6000","img":"img/kk360.png","imgUnc":false,"carton":1000,"p":6.25},{"name":"شبلونه مفصله بلاستيك جيفز الكبيره","code":"PME TMP","img":"img/tmp.png","imgUnc":true,"carton":20,"p":635},{"name":"مقص 85- 110","code":"MKS 404 - 03","img":"img/mks.png","imgUnc":false,"carton":10,"p":235},{"name":"مقص 110- 135","code":"MKS 404 - 04","img":"img/mks.png","imgUnc":false,"carton":10,"p":255},{"name":"ترباس دبل تلت 1 ضلفه","code":"AKH 101","img":"img/akh.png","imgUnc":false,"carton":"50","p":42},{"name":"سكاك ترباس دبل تلت 1 ضلفه","code":"AKK 200 - 13","img":"img/akk.png","imgUnc":false,"carton":"100","p":26},{"name":"مفصله حلق علويه بجناح","code":"KSM 730","img":"img/ksm.png","imgUnc":false,"carton":"100","p":39},{"name":"مفصله ضلفه علويه","code":"KNM 737 - 13","img":"img/knm.png","imgUnc":true,"carton":"100","p":39},{"name":"مفصله حلق سفليه بدليل","code":"SM 606 - 1","img":"img/sm606.png","imgUnc":true,"carton":"100","p":45},{"name":"مفصله ضلفه سفليه بدليل","code":"HM 90-6","img":"img/hm90.png","imgUnc":true,"carton":"100","p":45},{"name":"غطاء مفصلي قلاب ابيض","code":"KPT 800 - 1","img":"img/kpt.png","imgUnc":false,"carton":"100","p":34},{"name":"غطاء مفصلي قلاب بيج","code":"KPT 800 - 9","img":"img/kpt.png","imgUnc":false,"carton":"100","p":34},{"name":"ترباس بوكلير بيد طويله","code":"SRG-PU2","img":"img/srg_long.png","imgUnc":false,"carton":100,"p":47.75},{"name":"ترباس بوكلير بيد قصيره","code":"SRG-PK1","img":"img/srg_short.png","imgUnc":false,"carton":100,"p":38},{"name":"دراع قلاب صغير","code":"VMK 404","img":"img/vmk.png","imgUnc":false,"carton":"100","p":48.3},{"name":"دراع قلاب وسط","code":"VMK 504","img":"img/vmk.png","imgUnc":false,"carton":100,"p":53}];
+// ================= v35: الإعدادات (كل الأرقام في مكان واحد) =================
+const CONFIG={
+ rewardsOn:false,          // مفتاح واحد: false = الخصومات والجوائز مقفولة ومفيش أي أرقام في الشاشة | true = بترجع تظهر بالأرقام اللي تحت
+ pointsDiscount:5000,      // (مستخدم بس لما rewardsOn = true) النقاط اللي بتفتح الخصم
+ rewardPct:10,             // (مستخدم بس لما rewardsOn = true) نسبة الخصم
+ // الجايزة المخفية: مفيش لها رقم ولا نسبة ولا نص في التطبيق — صندوق على المسار وبس
+ verifyMode:'blocklist',   // 'blocklist' = يمنع أرقام الموزعين بس | 'existing' = لازم الرقم عنده طلب قديم | 'off' = مفيش تحقق
+ blockedPhones:[],         // أرقام موزعين بالنص (اختياري — الأفضل blockedHashes)
+ blockedHashes:["035f0223b5fd4fc8168af54303553ac3765160a0e6415369774347f80856fefb","037053742dab9d6e6313cef8788d11afd7d26c8201030a6a7486f1bd7a013f92","05dce43720fe280fb60e0d3fb1544d113d4f11429254cb8a63b01ccb1011ed61","09c2b0d660616847f51e0bff741e42d1dc64f9761abd7ee735fafb0c08e6f69c","0b6120a9c6033175948df81a4d54e4e8876f3f031fe0f27cc0c52c2b31f55e3a","0d7d3a9aa62122e24d9a4b083b2c9d87cc6ac6d83f2952bba0b730b2202f04a7","1d261eb8f99d28cdc44f4dbc4c973b306f08435dc6dadb2e19479ab4933cfd92","2091994cd57d28e2cfd5cfb7ce19411552f51a09a16965f2d2a9606a957fc2f3","2552df965ea1ec1745313550a62dfa4c683442f57e4f414ec69abca2868e2859","340ac13d7fc389f1cb47769e9ed3a8ac74d4e6928cd8a1c9f736b748c0dce2e0","3d9925f00dd57f55f07ae6fc518e45c04909e015b70b7783f371426fe87f1e48","3ff3076e174b03f54f277361d56a10f20635e3388304d85198f2ed8ca1f20828","4239cae9ba87373a93ac18efd87b449a7c0b7ea7f804bc1a17a5f59cc5be9142","42ea759a12649677f45464ede9cd495ca7cf0f69b0dfc561f863d2685ff141e0","51f602d5093301c147b3ca3d5349ab3b2b428a491e8ca1bc94ee0f749e257bec","53158922de6847a00b056a8e2dbdcd5a31da5b0f2ca05118404f647ab360d328","53ea5351bc953abd4c47631841bfc3d7bd89ad658fdd9a2d14b42f2c2e12aa7c","668aa2642a039273a23178555aababff73baf74ea38493a3c16756033848a681","67a1a8097772fbf2406091b24893c6651bc7c65b7e14308f90ab1c5279b6242c","6dd195579692470bc74290af42d4eeb4f97468a04bc7f10c077f8d28b07c3e95","7e247b414e17201bbbea744e359fe85f0324bd9160048c66b5429e7913921627","8443c936b923ac3112c50a37c30c268ec621f2863ebf2766e0cbbfcb13da6e4d","87427203818c3103e6c6eb53ac7c32b9841f38e9612a502ab968bcdaa564f010","932c4635edf2904326d83fb2a4d948a15c2c963ef9a33415c11772a009cf9ff0","93c88ea1a84c9cb09bc2214e56a5ba86f2db8be039c663c1fdde46ffed8b14d7","9ead7a65854269cf40133850516479ac676d9e204b249aa6ec214d522175ed7b","a224ae638a168a107587911f68f0498f415e5a8e5e4bc665587d519bd3025167","a3bcafbaac67922c7a8adc2ff004f236aa0a10bf2559a5ebdc671f77d0f52171","afc13c2edeebed7bc5ed5bd3b7126e69aec30f0b7747c3ea2265db47f0e1c17c","b4664fefe70d4be479d8ed76c6e96dcdef0671cb4d4f951d89d45c23d607e4f6","b8af421783baf6358a10e727f5d5ac1120ec5eea3ffeb73e1d3d9336034288c6","bf511059d14839d1eca7ebb46d931ff44e7b62a17cf983d5946408299d966733","c1136f845b0221f64e501e44ec77a064b788621ec7bf7683b1ac11c3a7d504a3","c8e215bbc073de2b32e263dc1e253dd9c09d210a1ad806cb3d675285a118874e","e0b8e53b4958668e7a56ddecd817d30e5e2caceffec6167c74d145fd1d54d5c5","e158cca28bc96faadcf20e9f2eb003caa0a57b765290c869dd8edb6c93f37458","e216089cb8242f3868209b82ddbab4f803152fd2bb3b94de63f48fffbae8c2f8","e402b68321722061a3dc8696b6b341dc935cf4595ce4933e4e195491de95d095","e54d0964ba285f137d421b84047156b179c66cddbac7dc0131b4edc7aebb91eb","e99f1d747800bebcbe62b0ad8e318e35f5106fb05f1d8c021f59290e0ffa5c9e","ebf046fa4a2025c40eb55f55bef6881c89654bbbf3296d59814a47b40e953aed","f8a1ddfb21ab5a85fa4c0952abeed59b3db2cae522034186d1f20ddb1f86a739"],         // بصمات SHA-256 لأرقام الموزعين بعد التطبيع 01xxxxxxxxx — الأرقام نفسها مش موجودة في الملف
+ freeShipping:true,
+ pickup:true,
+ pickupNote:'استلام من وكيل أو موزع — بدون ذكر أسماء'
+};
+let CUST=null;try{CUST=JSON.parse(localStorage.getItem('gv_cust')||'null');}catch(e){CUST=null;}
+function setCust(c){CUST=c;try{localStorage.setItem('gv_cust',JSON.stringify(c));}catch(e){}}
+function custVerified(){if(!CUST)return false;if(CONFIG.verifyMode==='off')return true;return CUST.status==='verified';}
+function isVisitorMode(){try{return localStorage.getItem('gv_visitor')==='1';}catch(e){return false;}}
+function setVisitorMode(v){try{v?localStorage.setItem('gv_visitor','1'):localStorage.removeItem('gv_visitor');}catch(e){}}
+let PTS=null;try{PTS=JSON.parse(localStorage.getItem('gv_pts')||'null');}catch(e){PTS=null;}
+function ptsTotal(){return (PTS&&CUST&&PTS.phone===CUST.phone)?(Number(PTS.total)||0):0;}
+function savePts(t,n){PTS={phone:CUST.phone,total:t,n:n,ts:Date.now()};try{localStorage.setItem('gv_pts',JSON.stringify(PTS));}catch(e){}}
+async function fetchPoints(){
+ if(!CUST||!custVerified())return;
+ try{
+  const r=await fetch(SUPA_URL+'/rest/v1/rpc/order_status_by_phone',{method:'POST',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+SUPA_ANON,'Content-Type':'application/json'},body:JSON.stringify({p_phone:CUST.phone})});
+  const rows=await r.json();
+  if(!Array.isArray(rows))return;
+  let t=0;rows.forEach(x=>{t+=Number(x.net)||0;});
+  savePts(t,rows.length);updateRewards();
+ }catch(e){}
+}
+async function phoneHasOrders(ph){
+ try{
+  const r=await fetch(SUPA_URL+'/rest/v1/rpc/order_status_by_phone',{method:'POST',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+SUPA_ANON,'Content-Type':'application/json'},body:JSON.stringify({p_phone:ph})});
+  const rows=await r.json();
+  return Array.isArray(rows)&&rows.length>0;
+ }catch(e){return false;}
+}
+const LOCK_SVG='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#9a9a9e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11"/></svg>';
+const CHEST_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:auto"><rect x="3.5" y="9.5" width="17" height="10" rx="2"/><path d="M3.5 13.5h17"/><path d="M12 9.5v10"/><path d="M12 9.5c-2.6 0-4-1.1-4-2.6S9.4 4.5 12 4.5s4 1 4 2.4-1.4 2.6-4 2.6z"/></svg>';
+const CARTON_SVG='<svg viewBox="0 0 24 24" fill="none" style="width:100%;height:auto"><path d="M3.2 8.2 12 4l8.8 4.2v8.6L12 21 3.2 16.8z" fill="#e8a33d" stroke="#b97f22" stroke-width="1.2" stroke-linejoin="round"/><path d="M3.2 8.2 12 12.4l8.8-4.2" stroke="#b97f22" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 12.4V21" stroke="#b97f22" stroke-width="1.2"/><path d="M7.6 6.1 16.4 10.3" stroke="#b97f22" stroke-width="1.2"/></svg>';
 function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 const cart=JSON.parse(localStorage.getItem('gv_cart')||'{}');
 for(const k in cart){if(typeof cart[k]==='number')cart[k]={q:cart[k],u:'p'};}
@@ -624,6 +780,7 @@ let discPct=Number(localStorage.getItem('gv_disc')||0);
 const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
 function save(){localStorage.setItem('gv_cart',JSON.stringify(cart));localStorage.setItem('gv_disc',discPct);localStorage.setItem('gv_units',JSON.stringify(unitSel));renderBar();}
 function priceTxt(it,u){
+ if(!custVerified())return '<div class="price lockp"><span class="pval">'+LOCK_SVG+'</span><span class="unit">سجّل لتشوف السعر</span></div>';
  if(it.p==null)return'<div class="price na">السعر غير متاح</div>';
  const up=uprice(it,u);
  const lbl=u==='c'?'سعر الجمهور / كرتونة':'سعر الجمهور / '+unitName(it);
@@ -726,7 +883,53 @@ async function refreshMyOrders(){
  return changed;
 }
 const SHOW_ADMIN_CARD=true; // قفل صغير في آخر الصفحة الرئيسية — false يخفيه
+function rwHTML(){
+ const pts=ptsTotal();
+ const disc=Number(CONFIG.pointsDiscount)||5000;
+ const head=`<div class="rwtop"><div><div class="rwt">مكافآت المشتريات</div><div class="rws">كل مشترياتك بتتجمع في نقاط — مش لازم نفس الفاتورة</div></div>
+  <div class="rwpts"><b>${fmt(pts)}</b><span>${CONFIG.rewardsOn?'من '+fmt(disc):'نقطة'}</span></div></div>`;
+ if(!CONFIG.rewardsOn)return head;                  // الخصومات مقفولة: نقاط وبس — مفيش نسبة ولا هدف ولا مسار ولا صندوق
+ const FLAG_F=0.78;                                  // مكان علم الخصم على المسار — شكل بس
+ const done=pts>=disc;
+ const frac=(done?1:Math.max(0,Math.min(1,pts/disc)))*FLAG_F;
+ const dist=Math.max(0,disc-pts);
+ return head+`
+ <div class="rwtrack">
+  <div class="rwroad"><div class="rwfill" style="width:calc((100% - 12px) * ${frac})"></div></div>
+  <div class="rwflag${done?' ok':''}" style="right:calc(6px + (100% - 12px) * ${FLAG_F});transform:translateX(50%)">خصم ${CONFIG.rewardPct}%</div>
+  <div class="rwchest">${CHEST_SVG}</div>
+  <div class="rwcarton" style="right:calc(6px + (100% - 12px) * ${frac})">${CARTON_SVG}</div>
+ </div>
+ <div class="rwdist"><span>${done?'وصلت للخصم ✓':'باقي '+fmt(dist)+' ج وتوصل للخصم'}</span></div>`;
+}
+function rewardsCard(){
+ const el=document.createElement('div');el.className='rwcard';el.id='rwcard';el.style.gridColumn='1/-1';
+ el.innerHTML=rwHTML();return el;
+}
+function updateRewards(){const el=document.getElementById('rwcard');if(el&&custVerified())el.innerHTML=rwHTML();}
+function rowHTML(it,i){
+ const u=unitOf(i);const p=it.p==null?null:uprice(it,u);
+ const pr=custVerified()?(p==null?'<span class="irp na">السعر غير متاح</span>':'<span class="irp">'+fmt(p)+' ج</span>'):'<span class="irpl">سجّل لتشوف السعر</span>';
+ return `<div class="irow"><div class="irm"><div class="irn">${esc(it.name)}</div><div class="irc">${esc(it.code||'')}</div></div><div class="irr">${pr}<button class="iradd" data-add="${i}" aria-label="إضافة">+</button></div></div>`;
+}
+function accWrap(){
+ const w=document.createElement('div');w.className='accw';w.style.gridColumn='1/-1';
+ let h='<div class="accq">هتطلب إيه النهاردة؟<span>كل الأقسام في صفحة واحدة</span></div>';
+ MAIN_ORDER.forEach((m,si)=>{
+  const items=ITEMS.map((it,i)=>({it,i})).filter(x=>pathOf(x.it)[0]===m);
+  if(!items.length)return;
+  const subs=[...new Set(items.map(x=>pathOf(x.it)[1]).filter(Boolean))];
+  h+=`<div class="accrow${si===0?" open":""}" data-acc="${si}"><div class="acch"><span class="accn">${esc(m)}</span><span class="accc">${items.length} صنف</span><svg class="accch" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9aa0aa" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div><div class="accb">`;
+  const srt=a=>a.sort((x,y)=>(sizeKey(x.it)-sizeKey(y.it))||(x.i-y.i));
+  if(subs.length>1){
+   subs.forEach(sb=>{h+=`<div class="accsub">${esc(sb)}</div>`;srt(items.filter(x=>pathOf(x.it)[1]===sb)).forEach(x=>{h+=rowHTML(x.it,x.i);});});
+  }else{ srt(items).forEach(x=>{h+=rowHTML(x.it,x.i);}); }
+  h+='</div></div>';
+ });
+ w.innerHTML=h;return w;
+}
 function renderGrid(){
+ document.body.classList.toggle('visitor',!custVerified());
  if(typeof setNav==='function')setNav();
  const q=(document.getElementById('q').value||'').trim();
  const cr=document.getElementById('crumbs');
@@ -764,9 +967,12 @@ function renderGrid(){
  }
  if(!view.g){
   cr.style.display='none';g.className='gcards';g.innerHTML='';
-  const bn=document.createElement('div');bn.className='hbanner';bn.innerHTML='<div class="bt">جاهز تطلب؟</div><div class="bs">اختار القسم وضيف الأصناف للسلة</div>';bn.onclick=()=>{const t=document.getElementById('homeSec');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});};g.appendChild(bn);
+  const bn=document.createElement('div');bn.className='hbanner';bn.innerHTML='<div class="bt">جاهز تطلب؟</div><div class="bs">افتح القسم وضيف الأصناف للسلة</div>';bn.onclick=()=>{const t=document.getElementById('homeSec');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});};g.appendChild(bn);
   const st=document.createElement('div');st.id='homeSec';st.className='hsec';st.textContent='هتطلب من أنهي قسم؟';g.appendChild(st);
-  MAIN_ORDER.forEach(m=>{
+  if(custVerified())g.appendChild(rewardsCard());
+  g.appendChild(accWrap());
+  const SKIP_OLD_CARDS=true;
+  if(!SKIP_OLD_CARDS)MAIN_ORDER.forEach(m=>{
    const items=ITEMS.map((it,i)=>({it,i})).filter(x=>pathOf(x.it)[0]===m);
    if(!items.length)return;
    const subs=[...new Set(items.map(x=>pathOf(x.it)[1]).filter(Boolean))];
@@ -777,7 +983,7 @@ function renderGrid(){
    g.appendChild(c);
   });
   const ords=loadOrders();
-  const oc=document.createElement('div');oc.className='gcard';oc.style.background='#ececf1';oc.style.borderColor='#d5d5de';
+  const oc=document.createElement('div');oc.className='gcard';oc.style.gridColumn='1/-1';oc.style.background='#ececf1';oc.style.borderColor='#d5d5de';
   oc.innerHTML=`<div style="font-size:40px;line-height:90px">📋</div><div class="gt">سجل الطلبات</div><div class="gc">${ords.length?ords.length+' طلب محفوظ على الجهاز':'لا توجد طلبات بعد'}</div>`;
   oc.onclick=()=>{view={page:'orders'};renderGrid();window.scrollTo(0,0);};
   g.appendChild(oc);
@@ -904,6 +1110,7 @@ function orderTextFromRecord(o){
  const lines=['طلب جديد — جيفز مصر','------------------------------'];
  lines.push('الاسم: '+(o.cust.name||''));lines.push('التليفون: '+(o.cust.phone||''));
  lines.push('العنوان: '+(o.cust.addr||''));lines.push('تليفون احتياطي: '+(o.cust.phone2||''));
+ if(o.ship)lines.push('الشحن: '+(o.ship==='pickup'?'استلام من وكيل أو موزع':'شحن مجاني'));
  lines.push('------------------------------');
  o.lines.forEach(l=>lines.push(`${l.name} × ${l.label}${l.total!=null?' = '+fmt(l.total)+' ج':''}`));
  lines.push('------------------------------');
@@ -1008,6 +1215,7 @@ function orderText(){
  lines.push('التليفون: '+ci.phone);
  lines.push('العنوان: '+ci.addr);
  lines.push('تليفون احتياطي: '+ci.phone2);
+ lines.push('الشحن: '+(SHIP==='pickup'?'استلام من وكيل أو موزع':'شحن مجاني'));
  lines.push('------------------------------');
  for(const k in cart){const e=cart[k];if(!e||!e.q)continue;const it=ITEMS[k];
   let l=`${it.name} × ${unitQtyLabel(it,e.q,e.u)}`;
@@ -1022,12 +1230,15 @@ function orderText(){
  return lines.join('\n');
 }
 document.getElementById('grid').addEventListener('click',e=>{
+ const ah=e.target.closest('.acch');
+ if(ah){const r=ah.parentElement;r.classList.toggle('open');return;}
  const pim=e.target.closest('img.pimg');
  if(pim){lbOpen(pim.getAttribute('src'));return;}
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.cdel){delete cart[b.dataset.cdel];save();renderGrid();return;}
  if(b.dataset.open){openCart();return;}
  if(b.dataset.add!==undefined&&b.dataset.add!==''){
+  if(!custVerified()){openGate();return;}
   const i=b.dataset.add;const q=Math.max(1,Number(pend[i])||1);
   cart[i]={q,u:unitSel[i]||'p'};pend[i]=1;savePend();save();renderGrid();
   toast('تمت الإضافة للسلة ✓');return;
@@ -1088,12 +1299,15 @@ document.getElementById('back1').onclick=()=>{document.getElementById('step2').s
 document.getElementById('close1').onclick=()=>document.getElementById('modal').classList.remove('open');
 document.getElementById('close').onclick=()=>document.getElementById('modal').classList.remove('open');
 document.getElementById('clear').onclick=()=>{for(const k in cart)delete cart[k];discPct=0;save();renderGrid();document.getElementById('modal').classList.remove('open');};
+let SHIP='delivery';try{SHIP=localStorage.getItem('gv_ship')||'delivery';}catch(e){}
+function setShip(v){SHIP=v;try{localStorage.setItem('gv_ship',v);}catch(e){}document.querySelectorAll('#shipBox .shipopt').forEach(b=>b.classList.toggle('on',b.dataset.ship===v));}
+document.addEventListener('click',e=>{const b=e.target.closest('#shipBox .shipopt');if(!b)return;setShip(b.dataset.ship);});
 function buildOrderRecord(){
  const t=totals();if(!t.cnt)return null;
  const lines=[];
  for(const k in cart){const e=cart[k];if(!e||!e.q)continue;const it=ITEMS[k];const up=uprice(it,e.u);
   lines.push({name:it.name,code:it.code||'',q:e.q,u:e.u,up:up,label:unitQtyLabel(it,e.q,e.u),total:up!=null?up*e.q:null});}
- return {v:31,id:'o'+Date.now(),uid:newUid(),ts:Date.now(),cust:custInfo(),lines,pcs:t.pcs,sum:t.sum,discPct,disc:t.disc,net:t.net,status:ST_RECV,shared:false,synced:false};
+ return {v:34,id:'o'+Date.now(),uid:newUid(),ts:Date.now(),cust:custInfo(),lines,pcs:t.pcs,sum:t.sum,discPct,disc:t.disc,net:t.net,status:ST_RECV,ship:SHIP,shared:false,synced:false};
 }
 async function pushOrder(o){
  if(!o||!o.uid)return false;
@@ -2249,6 +2463,90 @@ function applyTheme(d){
  updateHeader();
 })();
 if(/[?&]t=/.test(location.search)){try{openTrack();}catch(e){}}
+
+// ================= v34: التسجيل والزائر =================
+function openGate(){
+ const g=document.getElementById('gate');if(!g)return;
+ const pend=!!(CUST&&CUST.status==='pending');
+ document.getElementById('gateForm').style.display=pend?'none':'block';
+ document.getElementById('gatePend').style.display=pend?'block':'none';
+ document.getElementById('gateNote').textContent=CONFIG.verifyMode==='existing'?'بنتحقق من الرقم إنه عميل مسجّل عندنا قبل ما الأسعار تفتح':'الأسعار بتفتح بعد التسجيل — وبنمنع أرقام الموزعين';
+ g.classList.add('open');
+}
+function closeGate(){const g=document.getElementById('gate');if(g)g.classList.remove('open');}
+function gateErr(m){const e=document.getElementById('gateErr');if(!e)return;if(!m){e.classList.remove('on');e.textContent='';return;}e.textContent=m;e.classList.add('on');}
+function gateOk(m){const e=document.getElementById('gateOk');if(!e)return;if(!m){e.classList.remove('on');e.textContent='';return;}e.textContent=m;e.classList.add('on');}
+function normPhone(p){
+ let d=String(p||'').replace(/[\u06F0-\u06F9]/g,c=>String(c.charCodeAt(0)-0x06F0)).replace(/[\u0660-\u0669]/g,c=>String(c.charCodeAt(0)-0x0660)).replace(/[^0-9]/g,'');
+ if(d.indexOf('0020')===0)d=d.slice(2);
+ if(d.indexOf('20')===0&&d.length===12)d='0'+d.slice(2);
+ if(d.length===10&&d.charAt(0)==='1')d='0'+d;
+ return d;
+}
+async function sha256Hex(t){
+ const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));
+ return Array.prototype.map.call(new Uint8Array(buf),b=>('0'+b.toString(16)).slice(-2)).join('');
+}
+async function phoneIsBlocked(p){
+ const n=normPhone(p);
+ const raw=(CONFIG.blockedPhones||[]).map(x=>String(x).replace(/[^0-9]/g,''));
+ if(raw.indexOf(n)>=0)return true;
+ const hs=CONFIG.blockedHashes||[];
+ if(!hs.length)return false;
+ if(!(window.crypto&&window.crypto.subtle))return false;
+ try{return hs.indexOf(await sha256Hex(n))>=0;}catch(e){return false;}
+}
+async function doRegister(){
+ const nm=(document.getElementById('gName').value||'').trim();
+ const ph=arDigits(document.getElementById('gPhone').value||'').replace(/[^0-9]/g,'');
+ const ct=(document.getElementById('gCity').value||'').trim();
+ gateErr('');gateOk('');
+ if(nm.length<2){gateErr('اكتب اسم المحل أو الاسم');return;}
+ if(ph.length<9){gateErr('اكتب رقم موبايل صحيح');return;}
+ if(ct.length<2){gateErr('اكتب المدينة');return;}
+ const btn=document.getElementById('gGo');btn.disabled=true;btn.textContent='جارٍ التحقق…';
+ let status='verified';
+ try{
+  if(CONFIG.verifyMode==='blocklist'&&await phoneIsBlocked(ph))status='blocked';
+  else if(CONFIG.verifyMode==='existing')status=(await phoneHasOrders(ph))?'verified':'pending';
+  else if(CONFIG.verifyMode==='off')status='verified';
+ }catch(e){}
+ btn.disabled=false;btn.textContent='تسجيل';
+ if(status==='blocked'){gateErr('الرقم ده مسجّل عندنا كموزع — تطبيق جيفز للعملاء. لو في مشكلة اتواصل مع الإدارة.');return;}
+ setCust({name:nm,phone:ph,city:ct,status:status,ts:Date.now()});
+ const rc=document.getElementById('regChip');if(rc)rc.textContent='حسابي';
+ if(status==='pending'){openGate();return;}
+ setVisitorMode(false);
+ const gn=document.getElementById('greetName');if(gn)gn.textContent='أهلاً '+nm;
+ closeGate();toast('تم التسجيل — الأسعار اتفتحت ✓');
+ renderGrid();fetchPoints();
+}
+document.getElementById('gGo').onclick=doRegister;
+document.getElementById('gVisitor').onclick=()=>{setVisitorMode(true);closeGate();toast('بتتصفح كزائر — الأسعار مخفية');renderGrid();};
+document.getElementById('gVisitor2').onclick=()=>{setVisitorMode(true);closeGate();renderGrid();};
+document.getElementById('gPhone').addEventListener('keydown',e=>{if(e.key==='Enter')doRegister();});
+function gv34Init(){
+ document.body.classList.toggle('visitor',!custVerified());
+ if(/[?&]t=/.test(location.search))return;              // صفحة تتبع طلب — مش محتاجة تسجيل
+ if(!CUST){if(!isVisitorMode())openGate();}
+ else{
+  if(CUST.name){const gn=document.getElementById('greetName');if(gn)gn.textContent='أهلاً '+CUST.name;}
+  if(CUST.status==='pending'&&!isVisitorMode())openGate();
+  if(custVerified())fetchPoints();
+ }
+ // زر تسجيل صغير في الهيدر
+ try{
+  const row=document.querySelector('.gsrow');
+  if(row&&!document.getElementById('regChip')){
+   const b=document.createElement('button');b.id='regChip';b.className='gchip';
+   b.textContent=custVerified()?'حسابي':'سجّل';
+   b.onclick=()=>{ if(custVerified()){ if(confirm('تحب تمسح بيانات التسجيل من الجهاز؟')){ try{localStorage.removeItem('gv_cust');}catch(e){} location.reload(); } } else openGate(); };
+   row.appendChild(b);
+  }
+ }catch(e){}
+}
+try{gv34Init();}catch(e){console.warn(e);}
+
 </script>
 </body>
 </html>
