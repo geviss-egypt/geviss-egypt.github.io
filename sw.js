@@ -1,6 +1,8 @@
-const C='geviss-v14';
+const C='geviss-v15';
 const A=['./','index.html','manifest.json','logo.png','icon-180.png','icon-192.png','icon-512.png',
 'icon-192-maskable.png','icon-512-maskable.png',
+'fonts/cairo-arabic-400-normal.woff2','fonts/cairo-arabic-700-normal.woff2','fonts/cairo-arabic-800-normal.woff2',
+'fonts/cairo-latin-400-normal.woff2','fonts/cairo-latin-700-normal.woff2','fonts/cairo-latin-800-normal.woff2',
 'img/akh.png','img/akk.png','img/ckk.png','img/cyl.png','img/double.png','img/hm90.png','img/isk.png',
 'img/isp202.png','img/ispm.png','img/ispsur.png','img/ispz.png','img/kdh.png','img/kik.png',
 'img/kk360.png','img/knm.png','img/kpt.png','img/ksm.png','img/mks.png','img/pdp.png','img/pme.png',

@@ -11,9 +11,14 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="جيفز مصر">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/cairo-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Cairo';font-weight:400;font-display:swap;src:url(fonts/cairo-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:'Cairo';font-weight:700;font-display:swap;src:url(fonts/cairo-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:'Cairo';font-weight:800;font-display:swap;src:url(fonts/cairo-arabic-800-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:'Cairo';font-weight:400;font-display:swap;src:url(fonts/cairo-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Cairo';font-weight:700;font-display:swap;src:url(fonts/cairo-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Cairo';font-weight:800;font-display:swap;src:url(fonts/cairo-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',Arial,sans-serif}
 body{background:#f2f2f3;color:#231f20;padding-bottom:90px}
 .banner{background:#DC2626;color:#fff;text-align:center;padding:3px 8px;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -122,7 +127,23 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 #lbTools button{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer;font-family:inherit}
 #lbTools button:active{background:rgba(255,255,255,.35)}
 #amodal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:30}
-#amodal.open{display:flex;align-items:flex-end}
+#amodal.open{display:flex;align-items:stretch;background:#f2f2f3}
+#amodal .sheet{height:100vh;height:100dvh;max-height:none;border-radius:0;background:#f2f2f3}
+#amodal .sheet>h2{background:#231f20;color:#fff;border:0;display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 12px}
+#aX{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:50%;width:32px;height:32px;font-size:16px;cursor:pointer}
+#aPanel{overflow:hidden}
+#aTabs{overflow-x:auto;padding-bottom:8px}
+#aTabs button{white-space:nowrap;flex:1 0 auto;padding:9px 12px}
+.dgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:8px 0}
+.dcard{background:#fff;border-radius:12px;padding:12px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.dcard b{display:block;font-size:22px;font-weight:800;color:#231f20}
+.dcard span{font-size:12px;color:#6B7A8C;font-weight:700}
+.dsec{font-size:14px;font-weight:800;padding:10px 0 4px}
+.drow{display:flex;justify-content:space-between;gap:8px;background:#fff;border-radius:10px;padding:9px 12px;margin:4px 0;font-size:13px;font-weight:700}
+.abtn{display:block;width:100%;margin:8px 0;padding:13px;border:0;border-radius:12px;background:#231f20;color:#fff;font-size:14px;font-weight:800;font-family:inherit;cursor:pointer;text-align:center}
+.abtn.red{background:#fdecec;color:#c62828}
+.oacts{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.oacts a,.oacts button{padding:7px 10px;border:0;border-radius:8px;background:#e8f1fb;color:#1565c0;font-size:12px;font-weight:800;font-family:inherit;text-decoration:none;cursor:pointer}
 #aLock{padding:18px 16px;display:flex;flex-direction:column;gap:10px}
 #aLock input{padding:11px;font-size:16px;border:1px solid #d4d4d8;border-radius:10px;font-family:inherit}
 #aLock button{padding:12px;border:0;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;background:#231f20;color:#fff}
@@ -204,7 +225,7 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 <div class="hrow">
 <img class="logo" src="logo.png" alt="GEVISS">
 <h1 style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">جيفز مصر | الطلبات</h1>
-<span id="verTop" style="flex:0 0 auto;font-size:10.5px;font-weight:800;color:#d8d8dc;background:rgba(255,255,255,.14);padding:3px 9px;border-radius:999px;letter-spacing:.2px">الإصدار 14</span>
+<span id="verTop" style="flex:0 0 auto;font-size:10.5px;font-weight:800;color:#d8d8dc;background:rgba(255,255,255,.14);padding:3px 9px;border-radius:999px;letter-spacing:.2px">الإصدار 15</span>
 <button id="installBtn" hidden>⬇ تثبيت</button>
 </div>
 <div class="srow"><input id="q" type="search" placeholder="🔍 ابحث بالاسم أو الكود…"></div>
@@ -212,7 +233,7 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 14<span id="admLink" role="button" tabindex="0" style="color:#c9c9ce;font-weight:700;text-decoration:underline;margin-inline-start:6px">· الإدارة</span></div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 15<span id="admLink" role="button" tabindex="0" style="color:#c9c9ce;font-weight:700;text-decoration:underline;margin-inline-start:6px">· الإدارة</span></div>
 <button id="cartBtn" class="fab" aria-label="عربة التسوق"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3h2.3l2.2 10.8h11.4l1.9-7.6H6.3"/><circle cx="9" cy="19.5" r="1.6"/><circle cx="17.5" cy="19.5" r="1.6"/></svg><span id="cartBadge">0</span></button>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -233,7 +254,7 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 <h2>ملخص الطلب</h2>
 <div id="custSum" class="note" style="font-weight:700;color:#231f20"></div>
 <div id="lines"></div>
-<div class="disc">نسبة الخصم % <input id="disc" type="number" min="0" max="100" step="0.5" value="0" inputmode="decimal"> <span id="discVal"></span></div>
+<div class="disc">الخصم التلقائي % <input id="disc" type="number" value="0" readonly style="background:#f4f4f5"> <span id="discVal"></span></div>
 <div class="totals">
 <div class="trow"><span>إجمالي القطع</span><span id="tPcs">0</span></div>
 <div class="trow"><span>الإجمالي قبل الخصم</span><span id="tSum">0 ج</span></div>
@@ -252,7 +273,7 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 <div id="iosTip"><div class="tipbox">لتثبيت التطبيق على الآيفون:<br>1) افتح اللينك في <b>سفاري</b><br>2) اضغط زرار <b>مشاركة</b> (مربع فوقه سهم لفوق)<br>3) اختر <b>«إضافة إلى الشاشة الرئيسية»</b><br>هيظهر أيقونة «جيفز مصر» زي أي تطبيق.<button id="iosTipClose">تمام</button></div></div>
 <div id="lb"><img id="lbImg" alt=""><div id="lbTools"><button id="lbRotL" title="لف شمال">⟲</button><button id="lbRotR" title="لف يمين">⟳</button><button id="lbPrev" style="display:none">›</button><button id="lbNext" style="display:none">‹</button><button id="lbClose">✕</button></div></div>
 <div id="amodal"><div class="sheet">
-<h2>الإدارة</h2>
+<h2><span>الإدارة</span><button id="aX" aria-label="إغلاق">✕</button></h2>
 <div id="aLock">
 <div style="font-size:14px;font-weight:700">منطقة الإدارة — للمالك فقط</div>
 <input id="aPass" type="password" placeholder="كلمة السر" autocomplete="off">
@@ -261,10 +282,10 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 <button id="aCancel">إلغاء</button>
 </div>
 <div id="aPanel" style="display:none;flex:1;display:none;flex-direction:column;min-height:60vh">
-<div id="aTabs"><button id="aTabP" class="on">الأسعار</button><button id="aTabO">الطلبات الواردة</button><button id="aRef" title="تحديث" style="flex:0 0 44px">↻</button></div>
+<div id="aTabs"><button id="aTabD" class="on">ملخص</button><button id="aTabO">الطلبات</button><button id="aTabP">الأسعار</button><button id="aTabT">أدوات</button><button id="aRef" title="تحديث" style="flex:0 0 44px">↻</button></div>
 <div id="aTools">
 <input id="aQ" type="search" placeholder="بحث…">
-<label class="fbtn" for="aFile">رفع ملف أسعار</label>
+<label class="fbtn" id="aFileLbl" for="aFile">رفع ملف أسعار</label>
 <input id="aFile" type="file" accept=".xlsx,.xls,.csv,.json">
 </div>
 <div id="aList"></div>
@@ -274,6 +295,7 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 </div></div>
 <script>
 const ITEMS=[{"name":"دراع فتح للخارج جيفز","code":"","img":"img/mks.png","imgUnc":true,"carton":5,"p":500},{"name":"كالون سلندر عريض جيفز","code":"","img":"img/cyl.png","imgUnc":true,"carton":"40","p":172.6},{"name":"كالون سلندر رفيع جيفز G.16.25","code":"","img":"img/cyl.png","imgUnc":true,"carton":"40","p":172.6},{"name":"زاما 2 ضلفه جيفز","code":"CKK 01","img":"img/ckk.png","imgUnc":false,"carton":"500","p":16.35},{"name":"سبلونة جرار 160 سم جيفز","code":"ISP M1600 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":20,"p":129.57},{"name":"سبلونة مفصلى 160 سم جيفز","code":"ISP - M1600","img":"img/ispm.png","imgUnc":false,"carton":20,"p":127.68},{"name":"سبلونة جرار 120 سم جيفز","code":"ISP M1200 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":20,"p":98},{"name":"سبلونة مفصلى 120 سم جيفز","code":"ISP - M1200","img":"img/ispm.png","imgUnc":false,"carton":20,"p":96.96},{"name":"سبلونة جرار 140 سم جيفز","code":"ISP M1400 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":20,"p":110.55},{"name":"سبلونة مفصلى 140 سم جيفز","code":"ISP - M1400","img":"img/ispm.png","imgUnc":false,"carton":20,"p":108.45},{"name":"سبلونة مفصلى 100 سم جيفز","code":"ISP - M1000","img":"img/ispm.png","imgUnc":false,"carton":20,"p":86.32},{"name":"سبلونة جرار 100 سم جيفز","code":"ISP M1000 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":20,"p":87.77},{"name":"سبلونة جرار 80 سم جيفز","code":"ISP M800 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":"20","p":73.35},{"name":"سبلونة مفصلى 60 سم جيفز","code":"ISP - M600","img":"img/ispm.png","imgUnc":false,"carton":"20","p":62.7},{"name":"سبلونة جرار 60 سم جيفز","code":"ISP M600 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":"20","p":63.31},{"name":"سبلونة مفصلى 30 سم جيفز","code":"ISP - M300","img":"img/ispm.png","imgUnc":false,"carton":20,"p":47.45},{"name":"سبلونة مفصلى 180 سم جيفز","code":"ISP - M1800","img":"img/ispm.png","imgUnc":false,"carton":20,"p":138.55},{"name":"سبلونة جرار 180 سم جيفز","code":"ISP M1800 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":20,"p":139.4},{"name":"سبلونة مفصلى 40 سم جيفز","code":"ISP - M400","img":"img/ispm.png","imgUnc":false,"carton":"20","p":54.35},{"name":"سبلونة جرار 40 سم جيفز","code":"ISP M400 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":20,"p":55.16},{"name":"مفصله بلاستيك بيج","code":"PME 90.08","img":"img/pmebeige.png","imgUnc":true,"carton":"150","p":23.6},{"name":"مفصله بلاستيك ابيض","code":"PME 90.01","img":"img/pme.png","imgUnc":false,"carton":"150","p":23.6},{"name":"سكاك جرار صاج جيفز","code":"ISK 01","img":"img/isk.png","imgUnc":true,"carton":"1500","p":4.45},{"name":"مقص 35- 60 جيفز","code":"MKS 404 - 00","img":"img/mks.png","imgUnc":false,"carton":"10","p":132.7},{"name":"مقص 40- 65 جيفز","code":"MKS 404 - 01","img":"img/mks.png","imgUnc":false,"carton":"10","p":135},{"name":"مقص 60- 85 جيفز","code":"MKS 404 - 02","img":"img/mks.png","imgUnc":false,"carton":"10","p":169.65},{"name":"مفصلي قلاب 45-70 جيفز","code":"ISP 202 - 1","img":"img/isp202.png","imgUnc":false,"carton":10,"p":100.16},{"name":"مفصلي قلاب 57-80 جيفز","code":"ISP 202 - 1.5","img":"img/isp202.png","imgUnc":false,"carton":10,"p":105},{"name":"مفصلي قلاب 70-120 جيفز","code":"ISP 202 - 2","img":"img/isp202.png","imgUnc":false,"carton":10,"p":130.28},{"name":"مفصلي قلاب 80-130 جيفز","code":"ISP 202 - 2.5","img":"img/isp202.png","imgUnc":false,"carton":10,"p":132},{"name":"مفصلي قلاب 90-140 جيفز","code":"ISP 202 - 3","img":"img/isp202.png","imgUnc":false,"carton":10,"p":140},{"name":"مفصلي قلاب 120-170 جيفز","code":"ISP 202 - 4","img":"img/isp202.png","imgUnc":false,"carton":10,"p":180},{"name":"مفصلي قلاب 170-220 جيفز","code":"ISP 202 - 5","img":"img/isp202.png","imgUnc":false,"carton":10,"p":226.98},{"name":"مفصلي قلاب 195-245 جيفز","code":"ISP 202 - 6","img":"img/isp202.png","imgUnc":false,"carton":10,"p":240},{"name":"زاويه مفصلي قلاب جيفز","code":"KDH 303","img":"img/kdh.png","imgUnc":false,"carton":"50","p":91.41},{"name":"كالون اشاره رفيع جيفز","code":"G.16.25WC.15","img":"img/wc25.png","imgUnc":true,"carton":"40","p":162.8},{"name":"كالون اشاره عريض جيفز","code":"G.16.35WC.15","img":"img/wc35.png","imgUnc":true,"carton":"40","p":162.8},{"name":"كالون بلاستيك 35/90","code":"P.16.35WC.PD","img":"img/pdp.png","imgUnc":false,"carton":40,"p":90},{"name":"سكاك ترباس جيفز","code":"SK-S01","img":"img/sks.png","imgUnc":true,"carton":100,"p":16.35},{"name":"وش تسكيك كالون كبير جيفز","code":"KIK 02-S","img":"img/kik.png","imgUnc":false,"carton":250,"p":25},{"name":"عجل سنجل جيفز","code":"G.STS.IPLY","img":"img/single.png","imgUnc":false,"carton":"50","p":150},{"name":"عجل دبل جيفز","code":"G.BCS.PRN","img":"img/double.png","imgUnc":false,"carton":100,"p":200},{"name":"زاما سبلونة جرار جيفز","code":"ISK 01","img":"img/isk.png","imgUnc":true,"carton":"500","p":null},{"name":"سبلونة مفصلى 80 سم جيفز","code":"ISP - M800","img":"img/ispm.png","imgUnc":false,"carton":"20","p":72.3},{"name":"سبلونه فتح للخارج 160 سم جيفز","code":"ISP   Z1600 / 22","img":"img/ispz.png","imgUnc":false,"carton":20,"p":198},{"name":"سبلونه فتح للخارج 40 سم جيفز","code":"ISP   Z400 / 22","img":"img/ispz.png","imgUnc":false,"carton":20,"p":104.5},{"name":"سبلونه فتح للخارج 60 سم جيفز","code":"ISP   Z600 / 22","img":"img/ispz.png","imgUnc":false,"carton":20,"p":114.75},{"name":"زاما 1 ضلفه","code":"KK 360 - 13/ P.6000","img":"img/kk360.png","imgUnc":false,"carton":1000,"p":6.25},{"name":"شبلونه مفصله بلاستيك جيفز الكبيره","code":"PME TMP","img":"img/tmp.png","imgUnc":true,"carton":20,"p":635},{"name":"مقص 85- 110","code":"MKS 404 - 03","img":"img/mks.png","imgUnc":false,"carton":10,"p":235},{"name":"مقص 110- 135","code":"MKS 404 - 04","img":"img/mks.png","imgUnc":false,"carton":10,"p":255},{"name":"ترباس دبل تلت 1 ضلفه","code":"AKH 101","img":"img/akh.png","imgUnc":false,"carton":"50","p":42},{"name":"سكاك ترباس دبل تلت 1 ضلفه","code":"AKK 200 - 13","img":"img/akk.png","imgUnc":false,"carton":"100","p":26},{"name":"مفصله حلق علويه بجناح","code":"KSM 730","img":"img/ksm.png","imgUnc":false,"carton":"100","p":39},{"name":"مفصله ضلفه علويه","code":"KNM 737 - 13","img":"img/knm.png","imgUnc":true,"carton":"100","p":39},{"name":"مفصله حلق سفليه بدليل","code":"SM 606 - 1","img":"img/sm606.png","imgUnc":true,"carton":"100","p":45},{"name":"مفصله ضلفه سفليه بدليل","code":"HM 90-6","img":"img/hm90.png","imgUnc":true,"carton":"100","p":45},{"name":"غطاء مفصلي قلاب ابيض","code":"KPT 800 - 1","img":"img/kpt.png","imgUnc":false,"carton":"100","p":34},{"name":"غطاء مفصلي قلاب بيج","code":"KPT 800 - 9","img":"img/kpt.png","imgUnc":false,"carton":"100","p":34},{"name":"ترباس بوكلير بيد طويله","code":"SRG-PU2","img":"img/srg_long.png","imgUnc":false,"carton":100,"p":47.75},{"name":"ترباس بوكلير بيد قصيره","code":"SRG-PK1","img":"img/srg_short.png","imgUnc":false,"carton":100,"p":38},{"name":"دراع قلاب صغير","code":"VMK 404","img":"img/vmk.png","imgUnc":false,"carton":"100","p":48.3},{"name":"دراع قلاب وسط","code":"VMK 504","img":"img/vmk.png","imgUnc":false,"carton":100,"p":53}];
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 const cart=JSON.parse(localStorage.getItem('gv_cart')||'{}');
 for(const k in cart){if(typeof cart[k]==='number')cart[k]={q:cart[k],u:'p'};}
 const unitSel=JSON.parse(localStorage.getItem('gv_units')||'{}');
@@ -388,6 +410,7 @@ async function refreshMyOrders(){
  if(changed)saveOrders(ords);
  return changed;
 }
+const SHOW_ADMIN_CARD=true; // خليها false لو عايز تخفي كارت الإدارة من الصفحة الرئيسية
 function renderGrid(){
  const fabEl=document.getElementById('cartBtn');if(fabEl)fabEl.style.display=(view.page==='cart')?'none':'flex';
  const q=(document.getElementById('q').value||'').trim();
@@ -434,6 +457,7 @@ function renderGrid(){
   oc.innerHTML=`<div style="font-size:40px;line-height:90px">📋</div><div class="gt">سجل الطلبات</div><div class="gc">${ords.length?ords.length+' طلب محفوظ على الجهاز':'لا توجد طلبات بعد'}</div>`;
   oc.onclick=()=>{view={page:'orders'};renderGrid();window.scrollTo(0,0);};
   g.appendChild(oc);
+  if(SHOW_ADMIN_CARD){const ac=document.createElement('div');ac.className='gcard';ac.style.background='#231f20';ac.style.borderColor='#231f20';ac.innerHTML='<div style="font-size:40px;line-height:90px">🔒</div><div class="gt" style="color:#fff">الإدارة</div><div class="gc" style="color:#cfcfcf">للمالك فقط</div>';ac.onclick=()=>openAdmin();g.appendChild(ac);}
   return;
  }
  const inG=ITEMS.map((it,i)=>({it,i})).filter(x=>pathOf(x.it)[0]===view.g);
@@ -485,7 +509,7 @@ function renderOrdersList(g){
   const dt=new Date(o.ts);
   d.style.gridColumn='1/-1';
   d.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><div style="font-weight:800;font-size:13px;color:#8a8a8e">طلب #${orderNo(o)}</div><div style="display:flex;align-items:center;gap:6px">${statusChip(o.status,o.legacy)}<button data-del="${o.id}" title="حذف من سجلي" style="border:0;background:#f1f1f2;color:#8a8a8e;border-radius:8px;padding:3px 9px;font-size:13px;font-weight:800;font-family:inherit;cursor:pointer">✕</button></div></div>
-   <div class="name" style="height:auto;font-size:15px">${o.cust&&o.cust.name||'بدون اسم'}</div>
+   <div class="name" style="height:auto;font-size:15px">${esc(o.cust&&o.cust.name||'بدون اسم')}</div>
    <div class="code">${dt.toLocaleDateString('ar-EG')} ${dt.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</div>
    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><div class="carton">${o.lines.length} صنف — ${o.pcs} قطعة${o.shared?'':' — لم تتم المشاركة'}</div><div class="price" style="white-space:nowrap">${fmt(o.net)} ج</div></div>
    ${o.legacy?'<div class="code" style="color:#b45309;font-weight:800">طلب قديم — مش متسجل على السيرفر، مفيش متابعة لحالته</div>':stepperHTML(o.status)}`;
@@ -501,7 +525,7 @@ function renderOrdersList(g){
   <div id="odPhOut" style="margin-top:8px"></div>`;
  g.appendChild(rc);
  rc.querySelector('#odPhGo').onclick=async()=>{
-  const ph=(rc.querySelector('#odPh').value||'').replace(/[^0-9]/g,'');
+  const ph=arDigits(rc.querySelector('#odPh').value||'').replace(/[^0-9]/g,'');
   const out=rc.querySelector('#odPhOut');
   if(ph.length<9){out.innerHTML='<div style="color:#DC2626;font-weight:800;font-size:12px">اكتب رقم صحيح</div>';return;}
   out.innerHTML='<div class="code">جارٍ البحث…</div>';
@@ -509,7 +533,7 @@ function renderOrdersList(g){
    const r=await fetch(SUPA_URL+'/rest/v1/rpc/order_status_by_phone',{method:'POST',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+SUPA_ANON,'Content-Type':'application/json'},body:JSON.stringify({p_phone:ph})});
    const rows=await r.json();
    if(!Array.isArray(rows)||!rows.length){out.innerHTML='<div class="code">مفيش طلبات على الرقم ده</div>';return;}
-   out.innerHTML=rows.map(x=>{const dt=new Date(x.created_at);return `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;border-top:1px dashed #e5e5e5;padding-top:6px;margin-top:6px"><div><div style="font-weight:800;font-size:13px">طلب #${String(x.no).padStart(3,'0')}</div><div class="code">${dt.toLocaleDateString('ar-EG')} ${dt.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})} — ${x.lines} صنف</div></div><div style="text-align:left"><div class="price" style="white-space:nowrap">${x.net!=null?fmt(x.net)+' ج':''}</div>${statusChip(x.status)}</div></div>`;}).join('');
+   out.innerHTML=rows.map(x=>{const dt=new Date(x.created_at);return `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;border-top:1px dashed #e5e5e5;padding-top:6px;margin-top:6px"><div><div style="font-weight:800;font-size:13px">طلب #${x.id?orderNo({uid:x.id}):String(x.no).padStart(3,'0')}</div><div class="code">${dt.toLocaleDateString('ar-EG')} ${dt.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})} — ${x.lines} صنف</div></div><div style="text-align:left"><div class="price" style="white-space:nowrap">${x.net!=null?fmt(x.net)+' ج':''}</div>${statusChip(x.status)}</div></div>`;}).join('');
   }catch(e){out.innerHTML='<div style="color:#DC2626;font-weight:800;font-size:12px">مشكلة في الاتصال</div>';}
  };
 }
@@ -519,11 +543,11 @@ function renderOrderDetail(g,id){
  if(!o){g.innerHTML='<div style="grid-column:1/-1;padding:20px;text-align:center">الطلب غير موجود</div>';return;}
  const head=document.createElement('div');head.className='card';head.style.gridColumn='1/-1';
  const dt=new Date(o.ts);
- head.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><div class="name" style="height:auto">${o.cust&&o.cust.name||''}</div>${statusChip(o.status,o.legacy)}</div>
+ head.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><div class="name" style="height:auto">${esc(o.cust&&o.cust.name||'')}</div>${statusChip(o.status,o.legacy)}</div>
   <div class="code">طلب #${orderNo(o)} — ${dt.toLocaleDateString('ar-EG')} ${dt.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</div>
   ${o.legacy?'<div class="code" style="color:#b45309;font-weight:800">طلب قديم — مش متسجل على السيرفر، مفيش متابعة لحالته</div>':stepperHTML(o.status)}
-  <div class="carton" style="margin-top:6px">تليفون: ${o.cust&&o.cust.phone||'—'}${o.cust&&o.cust.phone2?' — احتياطي: '+o.cust.phone2:''}</div>
-  <div class="carton">العنوان: ${o.cust&&o.cust.addr||'—'}</div>
+  <div class="carton" style="margin-top:6px">تليفون: ${esc(o.cust&&o.cust.phone||'—')}${o.cust&&o.cust.phone2?' — احتياطي: '+esc(o.cust.phone2):''}</div>
+  <div class="carton">العنوان: ${esc(o.cust&&o.cust.addr||'—')}</div>
   <div class="carton">الإجمالي: ${fmt(o.sum)} ج${o.disc?` — خصم: ${fmt(o.disc)} ج`:''}</div>
   <div class="price">${fmt(o.net)} ج <span class="unit">الصافي (سعر الجمهور)</span></div>
   <div style="display:flex;gap:6px;margin-top:4px">
@@ -534,7 +558,7 @@ function renderOrderDetail(g,id){
  g.appendChild(head);
  o.lines.forEach(l=>{
   const d=document.createElement('div');d.className='card';d.style.gridColumn='1/-1';
-  d.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="min-width:0"><div class="name" style="height:auto">${l.name}</div><div class="carton">${l.label}</div></div>${l.total!=null?`<div class="price" style="white-space:nowrap">${fmt(l.total)} ج</div>`:''}</div>`;
+  d.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="min-width:0"><div class="name" style="height:auto">${esc(l.name)}</div><div class="carton">${esc(l.label)}</div></div>${l.total!=null?`<div class="price" style="white-space:nowrap">${fmt(l.total)} ج</div>`:''}</div>`;
   g.appendChild(d);
  });
  head.querySelector('#odShare').onclick=async()=>{
@@ -582,18 +606,22 @@ function renderItems(g,filterFn,order){
   g.appendChild(c);
  });
 }
+// شرائح الخصم التلقائي حسب إجمالي الكراتين في الطلب (القطع بتتحوّل لكراتين بحجم كرتونة كل صنف)
+const DISC_TIERS=[[15,20],[10,10],[5,8],[1,5],[0,3]]; // [الحد الأدنى للكراتين، نسبة الخصم] — من الأعلى للأقل
+function discFor(c){for(const [min,pc] of DISC_TIERS){if(min===15?c>15:c>=min)return pc;}return 3;}
+function nextTier(c){const up=[[1,5],[5,8],[10,10],[15.0001,20]];for(const [min,pc] of up){if(c<min)return {need:Math.max(0,Math.ceil((min-c)*100)/100),pc};}return null;}
 function totals(){
- let cnt=0,pcs=0,sum=0;
- for(const k in cart){const e=cart[k];if(!e||!e.q)continue;const it=ITEMS[k];const m=e.u==='c'?cartonN(it):1;cnt++;pcs+=e.q*m;const up=uprice(it,e.u);if(up!=null)sum+=up*e.q;}
+ let cnt=0,pcs=0,sum=0,ctn=0;
+ for(const k in cart){const e=cart[k];if(!e||!e.q)continue;const it=ITEMS[k];const n=cartonN(it);const m=e.u==='c'?n:1;cnt++;pcs+=e.q*m;if(n>0)ctn+=e.u==='c'?e.q:e.q/n;const up=uprice(it,e.u);if(up!=null)sum+=up*e.q;}
+ ctn=Math.round(ctn*100)/100;
+ discPct=cnt?discFor(ctn):0;
  const d=sum*discPct/100;
- return{cnt,pcs,sum,disc:d,net:sum-d};
+ return{cnt,pcs,sum,ctn,disc:d,net:sum-d};
 }
 function renderBar(){
  const t=totals();
- const bt=document.getElementById('barTxt');if(bt)bt.textContent=t.cnt?`${t.cnt} صنف (${t.pcs} قطعة) — الصافي: ${fmt(t.net)} ج`:'السلة فارغة — اختر الكميات';
  const bd=document.getElementById('cartBadge');
  if(bd){bd.textContent=t.cnt;bd.style.display=t.cnt?'flex':'none';}
- const vw=document.getElementById('view');if(vw)vw.disabled=t.cnt===0;
 }
 function toast(msg){
  const t=document.createElement('div');t.className='gvtoast';t.textContent=msg;
@@ -627,7 +655,8 @@ function renderCartPage(g){
   <div class="tr"><span>إجمالي القطع</span><span>${t.pcs}</span></div>
   <div class="tr"><span>الإجمالي قبل الخصم</span><span>${fmt(t.sum)} ج</span></div>
   ${discPct>0?`<div class="tr"><span>الخصم ${discPct}%</span><span>− ${fmt(t.disc)} ج</span></div>`:''}
-  <div class="tr f"><span>الصافي</span><span>${fmt(t.net)} ج</span></div>`;
+  <div class="tr f"><span>الصافي</span><span>${fmt(t.net)} ج</span></div>
+  <div class="setnote" style="margin:8px 0 0">إجمالي الطلب ${fmt(t.ctn)} كرتونة — الخصم تلقائي.${(()=>{const n=nextTier(t.ctn);return n?` زوّد ${fmt(n.need)} كرتونة كمان ويبقى الخصم ${n.pc}%`:' وصلت لأعلى خصم';})()}</div>`;
  g.appendChild(tot);
  const acts=document.createElement('div');acts.className='cartacts';
  acts.innerHTML='<button id="goCheck">إتمام الطلب ‹</button>';
@@ -697,9 +726,7 @@ document.getElementById('grid').addEventListener('change',e=>{
  inp.value=v;
 });
 document.getElementById('q').addEventListener('input',renderGrid);
-document.getElementById('disc').addEventListener('input',e=>{
- discPct=Math.min(100,Math.max(0,Number(e.target.value)||0));save();renderTotals();
-});
+
 function renderTotals(){
  const t=totals();
  document.getElementById('tPcs').textContent=t.pcs;
@@ -714,8 +741,7 @@ function openCheckout(){
   const d=document.createElement('div');d.className='line';
   d.innerHTML=`<span>${it.name}</span><span class="q">× ${unitQtyLabel(it,e.q,e.u)}${up!=null?` — ${fmt(up*e.q)} ج`:''}</span>`;
   L.appendChild(d);}
- document.getElementById('disc').value=discPct;
- renderTotals();
+ renderTotals();document.getElementById('disc').value=discPct;
  document.getElementById('step1').style.display='flex';
  document.getElementById('step2').style.display='none';
  document.getElementById('modal').classList.add('open');
@@ -738,7 +764,7 @@ function buildOrderRecord(){
  const t=totals();if(!t.cnt)return null;
  const lines=[];
  for(const k in cart){const e=cart[k];if(!e||!e.q)continue;const it=ITEMS[k];const up=uprice(it,e.u);
-  lines.push({name:it.name,label:unitQtyLabel(it,e.q,e.u),total:up!=null?up*e.q:null});}
+  lines.push({name:it.name,code:it.code||'',q:e.q,u:e.u,up:up,label:unitQtyLabel(it,e.q,e.u),total:up!=null?up*e.q:null});}
  return {id:'o'+Date.now(),uid:newUid(),ts:Date.now(),cust:custInfo(),lines,pcs:t.pcs,sum:t.sum,discPct,disc:t.disc,net:t.net,status:ST_RECV,shared:false,synced:false};
 }
 async function pushOrder(o){
@@ -775,113 +801,161 @@ async function ensureArFont(){
  try{
   if(document.fonts&&document.fonts.load){
    await Promise.race([
-    Promise.all([document.fonts.load('bold 30px Cairo','جيفز'),document.fonts.load('bold 30px Cairo')]),
+    Promise.all([document.fonts.load('bold 30px Cairo','جيفز'),document.fonts.load('bold 30px Cairo','ABC 123'),document.fonts.load('800 30px Cairo','جيفز')]),
     new Promise(r=>setTimeout(r,2500))
    ]);
    await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]);
   }
  }catch(e){}
 }
-async function orderSheetCanvas(rec){
- await ensureArFont();
- const W=1080,P=54,CW=W-P*2;
- const cust=[['الاسم',rec.cust&&rec.cust.name],['التليفون',rec.cust&&rec.cust.phone],['العنوان',rec.cust&&rec.cust.addr],['تليفون احتياطي',rec.cust&&rec.cust.phone2]]
-  .filter(r=>r[1]&&String(r[1]).trim()).map(([k,v])=>({k,v:String(v).trim()}));
- const items=(rec.lines||[]).map(l=>({name:l.name||'',label:l.label||'',total:l.total}));
- const cv=document.createElement('canvas');const ctx=cv.getContext('2d');
- const nameW=CW-300;
- ctx.textBaseline='top';
- ctx.font='bold 30px '+AR_FONT;
- const itemLines=items.map(it=>wrapAr(ctx,it.name,nameW).slice(0,3));
- const custLines=cust.map(c=>{ctx.font='bold 28px '+AR_FONT;return {k:c.k,v:c.v,lines:wrapAr(ctx,c.v,CW-210).slice(0,2)};});
- const rowH=(nl)=>22+38*nl+34;
- let H=150+26;
- H+=custLines.reduce((a,c)=>a+c.lines.length*40+16,0)+32;
- H+=26+56;
- H+=items.reduce((a,_,i)=>a+rowH(itemLines[i].length),0);
- H+=26+(rec.discPct>0?5:4)*46+26;
- H+=175;
- cv.width=W;cv.height=H;
- ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
- // ---- header ----
- ctx.fillStyle='#231f20';ctx.fillRect(0,0,W,150);
- const logo=await loadImg('logo.png');
- if(logo){rr(ctx,W-P-100,27,100,100,18,'#ffffff');try{ctx.drawImage(logo,W-P-96,31,92,92);}catch(e){}}
- ctx.direction='rtl';ctx.textAlign='right';ctx.textBaseline='top';
- ctx.fillStyle='#ffffff';ctx.font='bold 40px '+AR_FONT;
- ctx.fillText('جيفز مصر — طلب جديد',W-P-124,32);
- const dt=new Date(rec.ts||Date.now());
- ctx.fillStyle='#cfcfcf';ctx.font='bold 25px '+AR_FONT;
- ctx.fillText('طلب رقم '+orderNo(rec)+'   ·   '+dt.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'})+' — '+dt.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}),W-P-124,92);
- let y=150+26;
- // ---- customer ----
- if(custLines.length){
-  const boxH=custLines.reduce((a,c)=>a+c.lines.length*40+16,0)+28;
-  rr(ctx,P,y,CW,boxH,20,'#f6f6f7');
-  let cy=y+16;
-  custLines.forEach(c=>{
-   ctx.direction='rtl';ctx.textAlign='right';ctx.fillStyle='#6B7A8C';ctx.font='bold 25px '+AR_FONT;
-   ctx.fillText(c.k,W-P-20,cy+4);
-   ctx.fillStyle='#231f20';ctx.font='bold 28px '+AR_FONT;
-   c.lines.forEach((ln,i)=>ctx.fillText(ln,W-P-172,cy+2+i*40));
-   cy+=c.lines.length*40+16;
-  });
-  y+=boxH+26;
- }
- // ---- items ----
- ctx.fillStyle='#eef0f2';ctx.fillRect(P,y,CW,56);
- ctx.direction='rtl';ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillStyle='#231f20';ctx.font='bold 26px '+AR_FONT;
- ctx.fillText('الصنف',W-P-18,y+29);
- ctx.textAlign='center';ctx.fillText('الكمية',W/2,y+29);
- ctx.direction='ltr';ctx.textAlign='left';ctx.fillText('الإجمالي',P+18,y+29);
- y+=56;
- items.forEach((it,i)=>{
-  const nl=itemLines[i].length;const h=rowH(nl);
-  ctx.textBaseline='top';
-  ctx.direction='rtl';ctx.textAlign='right';
-  ctx.fillStyle='#231f20';ctx.font='bold 30px '+AR_FONT;
-  itemLines[i].forEach((ln,k)=>ctx.fillText(ln,W-P-18,y+12+k*38));
-  if(it.label){ctx.fillStyle='#6B7A8C';ctx.font='bold 24px '+AR_FONT;ctx.fillText(it.label,W-P-18,y+12+38*nl+2);}
-  ctx.textBaseline='middle';ctx.textAlign='center';ctx.fillStyle='#231f20';ctx.font='bold 26px '+AR_FONT;
-  ctx.fillText(String(it.label||'').replace(/\s*—.*$/,'').replace(/=.*$/,'').trim(),W/2,y+h/2);
-  if(it.total!=null){ctx.direction='ltr';ctx.textAlign='left';ctx.fillStyle='#B12704';ctx.font='bold 28px '+AR_FONT;ctx.fillText(fmt(it.total)+' ج',P+18,y+h/2);}
-  ctx.strokeStyle='#ececef';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(P,y+h-1);ctx.lineTo(W-P,y+h-1);ctx.stroke();
-  y+=h;
- });
- y+=26;
- // ---- totals ----
- const rows=[['إجمالي القطع',String(rec.pcs)],['الإجمالي قبل الخصم',fmt(rec.sum)+' ج']];
- if(rec.discPct>0)rows.push(['الخصم '+rec.discPct+'%','- '+fmt(rec.disc)+' ج']);
- rows.push(['الصافي (سعر الجمهور)',fmt(rec.net)+' ج']);
- const totH=rows.length*46+26;
- rr(ctx,P,y,CW,totH,20,'#faf7f7');
- let ty=y+16;
- rows.forEach((r,i)=>{
-  const last=i===rows.length-1;
-  ctx.textBaseline='top';ctx.direction='rtl';ctx.textAlign='right';
-  ctx.fillStyle=last?'#231f20':'#444';ctx.font=(last?'bold 32px ':'bold 26px ')+AR_FONT;
-  ctx.fillText(r[0],W-P-20,ty+8);
-  ctx.direction='ltr';ctx.textAlign='left';
-  ctx.fillStyle=last?'#B12704':'#444';ctx.font=(last?'bold 34px ':'bold 26px ')+AR_FONT;
-  ctx.fillText(r[1],P+20,ty+(last?6:8));
-  ty+=46;
- });
- y+=totH+26;
- // ---- footer ----
- if(rec.uid){
-  ctx.direction='rtl';ctx.textAlign='right';ctx.textBaseline='top';ctx.fillStyle='#231f20';ctx.font='bold 26px '+AR_FONT;
-  ctx.fillText('تابع حالة طلبك من اللينك ده:',W-P,y+4);
-  ctx.direction='ltr';ctx.textAlign='right';ctx.fillStyle='#1565c0';ctx.font='bold 22px '+AR_FONT;
-  const url=trackURL(rec.uid);
-  const uLines=[];let cur=url;
-  while(cur){const fit=wrapAr(ctx,cur,CW);if(fit.length<=1){uLines.push(cur);break;}uLines.push(fit[0]);cur=cur.slice(fit[0].length).trim();}
-  uLines.slice(0,3).forEach((ln,k)=>ctx.fillText(ln,W-P,y+40+k*30));
-  y+=40+Math.min(3,uLines.length)*30;
- }
- ctx.direction='rtl';ctx.textAlign='right';ctx.textBaseline='top';ctx.fillStyle='#8a8a8e';ctx.font='bold 22px '+AR_FONT;
- ctx.fillText('الأسعار: سعر الجمهور — قائمة أسعار جيفز الرسمية',W-P,y+20);
- return cv;
+const NUM=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+const DLOC='ar-EG-u-nu-latn';
+function splitLabel(l){const t=String(l==null?'':l);const i=t.indexOf('=');return i<0?[t.trim(),'']:[t.slice(0,i).trim(),t.slice(i+1).trim()];}
+function wrapChars(ctx,text,maxW){
+ const out=[];let cur='';
+ for(const ch of String(text)){if(ctx.measureText(cur+ch).width>maxW&&cur){out.push(cur);cur=ch;}else cur+=ch;}
+ if(cur)out.push(cur);return out;
 }
+// يرجّع صفحات الطلب كـ canvas. paged=true => صفحات A4 (للـ PDF)، false => صورة واحدة طويلة (للمشاركة كصورة)
+async function orderSheetPages(rec,paged){
+ await ensureArFont();
+ const W=1240,PH=1754,P=70,CW=W-P*2,R=W-P;
+ const F=(w,px)=>w+' '+px+'px '+AR_FONT;
+ const m=document.createElement('canvas').getContext('2d');
+ const lines=rec.lines||[];
+ const hasUp=lines.length>0&&lines.every(l=>l.up!=null);
+ const cNo=64,cQty=220,cUp=hasUp?190:0,cTot=210,cName=CW-cNo-cQty-cUp-cTot;
+ const xNo=R-cNo,xName=xNo-cName,xQty=xName-cQty,xUp=xQty-cUp;
+ const mid=(a,b)=>(a+b)/2;
+ const limit=paged?PH-120:1e9;
+ const logo=await loadImg('logo.png');
+ const dt=new Date(rec.ts||Date.now());
+ const dateTxt=dt.toLocaleDateString(DLOC,{day:'numeric',month:'long',year:'numeric'})+' — '+dt.toLocaleTimeString(DLOC,{hour:'2-digit',minute:'2-digit'});
+ const T=(ctx,t,x,y,o)=>{o=o||{};ctx.direction=o.dir||'rtl';ctx.textAlign=o.al||'right';ctx.textBaseline=o.bl||'top';ctx.fillStyle=o.c||'#231f20';ctx.font=o.f||F('bold',28);ctx.fillText(t,x,y);};
+ const blocks=[];
+ // ---- header ----
+ blocks.push({h:210+34,draw(ctx,y){
+  ctx.fillStyle='#231f20';ctx.fillRect(0,y,W,210);
+  const bw=330,bh=130,bx=R-bw,by=y+40;
+  rr(ctx,bx,by,bw,bh,22,'#ffffff');
+  if(logo){const sc=Math.min((bw-36)/logo.width,(bh-28)/logo.height);const lw=logo.width*sc,lh=logo.height*sc;ctx.drawImage(logo,bx+(bw-lw)/2,by+(bh-lh)/2,lw,lh);}
+  const tx=bx-40;
+  T(ctx,'طلب جديد',tx,y+38,{f:F('800',56),c:'#ffffff'});
+  T(ctx,'طلب رقم  #'+orderNo(rec),tx,y+112,{f:F('bold',30),c:'#ffffff'});
+  T(ctx,dateTxt,tx,y+156,{f:F('bold',24),c:'#cfcfcf'});
+ }});
+ // ---- customer ----
+ const c=rec.cust||{};
+ const cells=[];
+ const addCell=(k,v,span,ltr)=>{if(v&&String(v).trim())cells.push({k,v:String(v).trim(),span,ltr});};
+ addCell('الاسم',c.name,1);addCell('التليفون',c.phone,1,true);
+ addCell('العنوان',c.addr,2);addCell('تليفون احتياطي',c.phone2,1,true);
+ const rowsC=[];let curR=[],used=0;
+ cells.forEach(ce=>{if(used+ce.span>2){rowsC.push(curR);curR=[];used=0;}curR.push(ce);used+=ce.span;if(used>=2){rowsC.push(curR);curR=[];used=0;}});
+ if(curR.length)rowsC.push(curR);
+ const colW=(CW-60)/2;
+ m.font=F('bold',30);
+ rowsC.forEach(r=>{r.forEach(ce=>{const w=(ce.span===2?CW-40:colW)-8;ce.lines=ce.ltr?[ce.v]:wrapAr(m,ce.v,w).slice(0,3);});r.h=34+Math.max(...r.map(ce=>ce.lines.length))*42+14;});
+ if(rowsC.length){
+  const bh=rowsC.reduce((a,r)=>a+r.h,0)+24;
+  blocks.push({h:bh+30,draw(ctx,y){
+   rr(ctx,P,y,CW,bh,22,'#f4f4f6');
+   let cy=y+14;
+   rowsC.forEach(r=>{
+    let xr=R-24;
+    r.forEach(ce=>{
+     const wcell=ce.span===2?CW-40:colW;
+     T(ctx,ce.k,xr,cy,{f:F('bold',22),c:'#6B7A8C'});
+     ce.lines.forEach((ln,i)=>T(ctx,ln,xr,cy+32+i*42,{f:F('bold',30),dir:ce.ltr?'ltr':'rtl',al:'right'}));
+     xr-=wcell+20;
+    });
+    cy+=r.h;
+   });
+  }});
+ }
+ // ---- table head ----
+ const head={h:64,isHead:true,draw(ctx,y){
+  ctx.fillStyle='#231f20';ctx.fillRect(P,y,CW,64);
+  const o={f:F('bold',24),c:'#ffffff',bl:'middle',al:'center'};
+  T(ctx,'م',mid(xNo,R),y+33,o);
+  T(ctx,'الصنف',xName+cName-18,y+33,Object.assign({},o,{al:'right'}));
+  T(ctx,'الكمية',mid(xQty,xName),y+33,o);
+  if(hasUp)T(ctx,'سعر الوحدة',mid(xUp,xQty),y+33,o);
+  T(ctx,'الإجمالي',mid(P,xUp),y+33,o);
+ }};
+ blocks.push(head);
+ // ---- rows ----
+ lines.forEach((l,i)=>{
+  m.font=F('bold',29);
+  const nm=wrapAr(m,l.name,cName-34).slice(0,3);
+  const [q1,q2]=splitLabel(l.label);
+  const h=Math.max(92,22+nm.length*40+(l.code?30:0)+16);
+  blocks.push({h,isRow:true,draw(ctx,y){
+   if(i%2===1){ctx.fillStyle='#f8f8f9';ctx.fillRect(P,y,CW,h);}
+   const cy=y+h/2;
+   T(ctx,String(i+1),mid(xNo,R),cy,{f:F('bold',24),c:'#8a8a8e',al:'center',bl:'middle'});
+   const th=nm.length*40+(l.code?30:0);let ny=y+(h-th)/2;
+   nm.forEach((ln,k)=>T(ctx,ln,xName+cName-18,ny+k*40,{f:F('bold',29)}));
+   if(l.code)T(ctx,l.code,xName+cName-18,ny+nm.length*40-2,{f:F('bold',21),c:'#8a8a8e',dir:'ltr',al:'right'});
+   if(q2){T(ctx,q1,mid(xQty,xName),cy-14,{f:F('800',28),al:'center',bl:'middle'});T(ctx,q2,mid(xQty,xName),cy+20,{f:F('bold',21),c:'#6B7A8C',al:'center',bl:'middle'});}
+   else T(ctx,q1,mid(xQty,xName),cy,{f:F('800',28),al:'center',bl:'middle'});
+   if(hasUp)T(ctx,NUM(l.up)+' ج',mid(xUp,xQty),cy,{f:F('bold',25),c:'#444',al:'center',bl:'middle'});
+   if(l.total!=null)T(ctx,NUM(l.total)+' ج',mid(P,xUp),cy,{f:F('800',28),c:'#B12704',al:'center',bl:'middle'});
+   else T(ctx,'غير متاح',mid(P,xUp),cy,{f:F('bold',22),c:'#DC2626',al:'center',bl:'middle'});
+   ctx.strokeStyle='#e8e8eb';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(P,y+h-1);ctx.lineTo(R,y+h-1);ctx.stroke();
+  }});
+ });
+ // ---- summary (totals + tracking) ----
+ const tr=[['إجمالي القطع',NUM(rec.pcs||0)],['الإجمالي قبل الخصم',NUM(rec.sum||0)+' ج']];
+ if(rec.discPct>0)tr.push(['الخصم '+rec.discPct+'%','- '+NUM(rec.disc||0)+' ج']);
+ const boxW=560,rowH=52,finalH=82,boxH=tr.length*rowH+finalH+30;
+ const url=rec.uid?trackURL(rec.uid):'';
+ m.font=F('bold',21);
+ const urlLines=url?wrapChars(m,url,CW-boxW-50).slice(0,4):[];
+ const leftH=url?(44+urlLines.length*28+10):0;
+ const sumH=Math.max(boxH,leftH);
+ blocks.push({h:sumH+30+70,keep:true,draw(ctx,y){
+  y+=30;
+  const bx=P;
+  rr(ctx,bx,y,boxW,boxH,22,'#f4f4f6');
+  let ty=y+14;
+  tr.forEach(r=>{T(ctx,r[0],bx+boxW-24,ty+8,{f:F('bold',26),c:'#444'});T(ctx,r[1],bx+24,ty+8,{f:F('bold',26),c:'#444',dir:'ltr',al:'left'});ty+=rowH;});
+  rr(ctx,bx+10,ty+4,boxW-20,finalH-10,16,'#231f20');
+  T(ctx,'الصافي',bx+boxW-34,ty+4+(finalH-10)/2,{f:F('800',30),c:'#fff',bl:'middle'});
+  T(ctx,NUM(rec.net||0)+' ج',bx+34,ty+4+(finalH-10)/2,{f:F('800',36),c:'#fff',dir:'ltr',al:'left',bl:'middle'});
+  if(url){
+   T(ctx,'تابع حالة طلبك من اللينك ده:',R,y+4,{f:F('bold',25)});
+   urlLines.forEach((ln,k)=>T(ctx,ln,R,y+44+k*28,{f:F('bold',21),c:'#1565c0',dir:'ltr',al:'right'}));
+  }
+  T(ctx,'الأسعار: سعر الجمهور — قائمة أسعار جيفز الرسمية',R,y+sumH+22,{f:F('bold',21),c:'#8a8a8e'});
+ }});
+ // ---- paginate ----
+ const pages=[[]];let yy=0;
+ const put=(b,y)=>pages[pages.length-1].push({b,y});
+ blocks.forEach(b=>{
+  if(yy+b.h>limit&&pages[pages.length-1].length){
+   pages.push([]);yy=56;
+   if(b.isRow){put(head,yy);yy+=head.h;}
+  }
+  put(b,yy);yy+=b.h;
+ });
+ const n=pages.length;
+ return pages.map((items,pi)=>{
+  const last=pi===n-1;
+  const H=paged?PH:Math.ceil(yy+70);
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  const ctx=cv.getContext('2d');
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
+  items.forEach(it=>it.b.draw(ctx,it.y));
+  const fy=H-62;
+  ctx.strokeStyle='#e0e0e4';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(P,fy-12);ctx.lineTo(R,fy-12);ctx.stroke();
+  T(ctx,'جيفز مصر — طلب رقم '+orderNo(rec),R,fy,{f:F('bold',21),c:'#8a8a8e'});
+  if(n>1)T(ctx,'صفحة '+(pi+1)+' من '+n,P,fy,{f:F('bold',21),c:'#8a8a8e',al:'left'});
+  return cv;
+ });
+}
+async function orderSheetCanvas(rec){return (await orderSheetPages(rec,false))[0];}
+
 function canvasBlob(cv,type,q){
  return new Promise(resolve=>{
   try{
@@ -895,33 +969,39 @@ function canvasBlob(cv,type,q){
 async function orderSheetPng(rec){
  try{const cv=await orderSheetCanvas(rec);return await canvasBlob(cv,'image/png');}catch(e){return null;}
 }
-function pdfFromJpeg(jpg,w,h){
+function pdfFromJpegs(pgs,PW,PHp){
  const enc=new TextEncoder();const out=[];let len=0;
  const push=x=>{const b=typeof x==='string'?enc.encode(x):x;out.push(b);len+=b.length;};
- const PW=595.28,PH=Math.round(PW*h/w*100)/100;
- const offs=[];const startObj=n=>{offs[n]=len;push(n+' 0 obj\n');};
+ const n=pgs.length;const offs=[];const so=k=>{offs[k]=len;push(k+' 0 obj\n');};
  push('%PDF-1.4\n');
- startObj(1);push('<</Type /Catalog /Pages 2 0 R>>\nendobj\n');
- startObj(2);push('<</Type /Pages /Kids [3 0 R] /Count 1>>\nendobj\n');
- startObj(3);push('<</Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources <</XObject <</Im0 4 0 R>>>> /Contents 5 0 R>>\nendobj\n');
- startObj(4);push('<</Type /XObject /Subtype /Image /Width '+w+' /Height '+h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+'>>\nstream\n');push(jpg);push('\nendstream\nendobj\n');
- const content='q '+PW+' 0 0 '+PH+' 0 0 cm /Im0 Do Q';
- startObj(5);push('<</Length '+content.length+'>>\nstream\n'+content+'\nendstream\nendobj\n');
- const xref=len;
- push('xref\n0 6\n0000000000 65535 f \n');
- for(let i=1;i<=5;i++)push(String(offs[i]).padStart(10,'0')+' 00000 n \n');
- push('trailer\n<</Size 6 /Root 1 0 R>>\nstartxref\n'+xref+'\n%%EOF\n');
+ so(1);push('<</Type /Catalog /Pages 2 0 R>>\nendobj\n');
+ so(2);push('<</Type /Pages /Kids ['+pgs.map((_,i)=>(3+3*i)+' 0 R').join(' ')+'] /Count '+n+'>>\nendobj\n');
+ pgs.forEach((p,i)=>{
+  const po=3+3*i,io=4+3*i,co=5+3*i;
+  so(po);push('<</Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PHp+'] /Resources <</XObject <</Im0 '+io+' 0 R>>>> /Contents '+co+' 0 R>>\nendobj\n');
+  so(io);push('<</Type /XObject /Subtype /Image /Width '+p.w+' /Height '+p.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+p.jpg.length+'>>\nstream\n');push(p.jpg);push('\nendstream\nendobj\n');
+  const ct='q '+PW+' 0 0 '+PHp+' 0 0 cm /Im0 Do Q';
+  so(co);push('<</Length '+ct.length+'>>\nstream\n'+ct+'\nendstream\nendobj\n');
+ });
+ const size=3+3*n;const xref=len;
+ push('xref\n0 '+size+'\n0000000000 65535 f \n');
+ for(let k=1;k<size;k++)push(String(offs[k]).padStart(10,'0')+' 00000 n \n');
+ push('trailer\n<</Size '+size+' /Root 1 0 R>>\nstartxref\n'+xref+'\n%%EOF\n');
  return new Blob(out,{type:'application/pdf'});
 }
 async function orderSheetPdf(rec){
  try{
-  const cv=await orderSheetCanvas(rec);
-  const url=cv.toDataURL('image/jpeg',0.9);
-  const b64=url.split(',')[1];const bin=atob(b64);const jpg=new Uint8Array(bin.length);
-  for(let i=0;i<bin.length;i++)jpg[i]=bin.charCodeAt(i);
-  return pdfFromJpeg(jpg,cv.width,cv.height);
+  const cvs=await orderSheetPages(rec,true);
+  const pgs=cvs.map(cv=>{
+   const b64=cv.toDataURL('image/jpeg',0.92).split(',')[1];const bin=atob(b64);const jpg=new Uint8Array(bin.length);
+   for(let i=0;i<bin.length;i++)jpg[i]=bin.charCodeAt(i);
+   return {jpg,w:cv.width,h:cv.height};
+  });
+  return pdfFromJpegs(pgs,595.28,841.89);
  }catch(e){return null;}
 }
+
+function markShared(rec){if(rec&&rec.id){rec.shared=true;saveOrderRecord(rec);}}
 function isMobileDev(){
  const ua=navigator.userAgent||'';
  return /Android|iPhone|iPad|iPod|Mobile/i.test(ua)||( /Macintosh/.test(ua)&&navigator.maxTouchPoints>1 );
@@ -932,14 +1012,14 @@ async function shareFileBlob(blob,fname,rec,text){
  try{
   if(file&&isMobileDev()&&navigator.canShare&&navigator.canShare({files:[file]})){
    await navigator.share({files:[file],text});
-   rec.shared=true;saveOrderRecord(rec);return true;
+   markShared(rec);return true;
   }
  }catch(e){}
  try{
   const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=fname;
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),6000);
   toast('الملف اتحفظ على جهازك — ابعته من الصور أو الملفات');
-  rec.shared=true;saveOrderRecord(rec);return true;
+  markShared(rec);return true;
  }catch(e){return false;}
 }
 async function shareOrderImage(rec){
@@ -960,8 +1040,8 @@ function orderShareText(rec){
 }
 async function shareOrderText(rec){
  const text=orderShareText(rec);
- if(navigator.share){try{await navigator.share({title:'طلب جيفز مصر',text});rec.shared=true;saveOrderRecord(rec);return true;}catch(e){return false;}}
- try{await navigator.clipboard.writeText(text);alert('تم نسخ الطلب — الصقه في واتساب');rec.shared=true;saveOrderRecord(rec);return true;}catch(e){alert(text);return false;}
+ if(navigator.share){try{await navigator.share({title:'طلب جيفز مصر',text});markShared(rec);return true;}catch(e){return false;}}
+ try{await navigator.clipboard.writeText(text);alert('تم نسخ الطلب — الصقه في واتساب');markShared(rec);return true;}catch(e){alert(text);return false;}
 }
 function showSent(rec,ok){
  const old=document.getElementById('sntov');if(old)old.remove();
@@ -1037,13 +1117,13 @@ function showPriceNote(ts){
 // ===== customer info =====
 const CUST_IDS=['cName','cPhone','cAddr','cPhone2'];
 const CUST_REQ=['cName','cPhone','cAddr'];
-function custInfo(){return{name:gv('cName'),phone:gv('cPhone'),addr:gv('cAddr'),phone2:gv('cPhone2')};}
+function custInfo(){return{name:gv('cName'),phone:arDigits(gv('cPhone')),addr:gv('cAddr'),phone2:arDigits(gv('cPhone2'))};}
 function gv(id){return (document.getElementById(id).value||'').trim();}
 function validateCust(){
  const labels={cName:'الاسم',cPhone:'رقم التليفون',cAddr:'العنوان',cPhone2:'رقم تليفون احتياطي'};
  const miss=[];
  CUST_IDS.forEach(id=>{
-  const el=document.getElementById(id);let v=gv(id);let bad=false;
+  const el=document.getElementById(id);let v=gv(id);if(id==='cPhone'||id==='cPhone2')v=arDigits(v);let bad=false;
   if(CUST_REQ.includes(id)&&!v)bad=true;
   if((id==='cPhone'||id==='cPhone2')&&v&&v.replace(/\D/g,'').length<7)bad=true;
   el.classList.toggle('bad',bad);
@@ -1078,7 +1158,7 @@ lb.addEventListener('dblclick',()=>{lbScale=lbScale>1.2?1:2.5;lbX=0;lbY=0;lbAppl
   if(mode==='pinch'&&pts.size===2){const a=[...pts.values()];const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);lbScale=Math.min(5,Math.max(0.5,baseScale*d/(baseDist||1)));lbApply();}
   else if(mode==='drag'){
    if(lbScale>1.2){lbX=e.clientX-dragX;lbY=e.clientY-dragY;}
-   else{lbRot=startRot+(e.clientX-dragX-lbX)*0.4;lbX=0;lbY=0;}
+   else{lbX=0;lbY=0;}
    lbApply();}});
  const up=e=>{pts.delete(e.pointerId);if(pts.size===0)mode=null;};
  lb.addEventListener('pointerup',up);lb.addEventListener('pointercancel',up);
@@ -1101,6 +1181,7 @@ function openAdmin(){amodal.classList.add('open');document.getElementById('aLock
 })();
 document.getElementById('aCancel').onclick=()=>amodal.classList.remove('open');
 document.getElementById('aClose').onclick=()=>amodal.classList.remove('open');
+document.getElementById('aX').onclick=()=>amodal.classList.remove('open');
 document.getElementById('aEnter').onclick=async()=>{
  const pw=document.getElementById('aPass').value;
  const err=document.getElementById('aErr');err.textContent='جارٍ التحقق…';
@@ -1109,7 +1190,7 @@ document.getElementById('aEnter').onclick=async()=>{
   if(!r.ok){err.textContent='كلمة السر غير صحيحة';return;}
   const j=await r.json();adminTok=j.access_token;
   err.textContent='';document.getElementById('aLock').style.display='none';
-  const p=document.getElementById('aPanel');p.style.display='flex';renderAdmin();
+  const p=document.getElementById('aPanel');p.style.display='flex';setAMode('dash');
  }catch(e){err.textContent='مشكلة في الاتصال — حاول تاني';}
 };
 document.getElementById('aPass').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('aEnter').click();});
@@ -1128,7 +1209,7 @@ function renderAdmin(){
   d.appendChild(inp);L.appendChild(d);
  });
 }
-document.getElementById('aQ').addEventListener('input',renderAdmin);
+document.getElementById('aQ').addEventListener('input',()=>{if(aMode==='orders')renderOrdersAdmin();else renderAdmin();});
 document.getElementById('aSave').onclick=async()=>{
  const msg=document.getElementById('aMsg');msg.textContent='جارٍ الحفظ…';
  const map={};ITEMS.forEach(it=>{map[it.name]=pending.hasOwnProperty(it.name)?pending[it.name]:it.p;});
@@ -1142,27 +1223,88 @@ document.getElementById('aSave').onclick=async()=>{
   msg.textContent='تم حفظ الأسعار وهتظهر لكل المستخدمين ✓';
  }catch(e){msg.textContent='مشكلة في الاتصال';}
 };
-let aMode='prices';
+let aMode='dash';
 function setAMode(m){aMode=m;
- document.getElementById('aTabP').classList.toggle('on',m==='prices');
- document.getElementById('aTabO').classList.toggle('on',m==='orders');
- document.getElementById('aTools').style.display=m==='prices'?'flex':'none';
+ [['aTabD','dash'],['aTabO','orders'],['aTabP','prices'],['aTabT','tools']].forEach(([id,k])=>document.getElementById(id).classList.toggle('on',m===k));
+ const tools=document.getElementById('aTools');
+ tools.style.display=(m==='prices'||m==='orders')?'flex':'none';
+ document.getElementById('aFileLbl').style.display=m==='prices'?'inline-block':'none';
+ document.getElementById('aQ').placeholder=m==='orders'?'بحث بالاسم أو التليفون أو رقم الطلب…':'بحث…';
  document.getElementById('aBar').style.display=m==='prices'?'flex':'none';
  document.getElementById('aMsg').textContent='';
- if(m==='prices')renderAdmin();else fetchOrdersAdmin();
+ if(m==='prices')renderAdmin();
+ else if(m==='orders')fetchOrdersAdmin();
+ else if(m==='dash')fetchOrdersAdmin(true);
+ else renderTools();
 }
+document.getElementById('aTabD').onclick=()=>setAMode('dash');
 document.getElementById('aTabP').onclick=()=>setAMode('prices');
 document.getElementById('aTabO').onclick=()=>setAMode('orders');
-document.getElementById('aRef').onclick=()=>{if(aMode==='orders')fetchOrdersAdmin();else renderAdmin();};
+document.getElementById('aTabT').onclick=()=>setAMode('tools');
+document.getElementById('aRef').onclick=()=>{if(aMode==='orders')fetchOrdersAdmin();else if(aMode==='dash')fetchOrdersAdmin(true);else if(aMode==='prices')renderAdmin();else renderTools();};
+function waNum(ph){let d=arDigits(String(ph||'')).replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('0'))d='20'+d.slice(1);return d;}
+function parsePcs(l){const s=String(l&&l.label||'');let m=s.match(/=\s*(\d+)\s*قطعة/);if(m)return Number(m[1]);m=s.match(/^(\d+)/);return m?Number(m[1]):0;}
+function auditOrder(p){
+ // يعيد حساب الطلب بالأسعار الحالية وشريحة الخصم. بيشتغل بس على الطلبات الجديدة (اللي فيها q و u).
+ const ls=(p&&p.lines)||[];if(!ls.length||!ls.every(l=>l.q!=null&&l.u))return null;
+ let sum=0,ctn=0;
+ for(const l of ls){const it=ITEMS.find(x=>x.name===l.name);if(!it||it.p==null)return {bad:true,why:'صنف غير موجود أو بدون سعر'};
+  const n=cartonN(it);sum+=uprice(it,l.u)*l.q;if(n>0)ctn+=l.u==='c'?l.q:l.q/n;}
+ ctn=Math.round(ctn*100)/100;
+ const net=sum-sum*discFor(ctn)/100;
+ const got=Number(p.net)||0;
+ return Math.abs(net-got)>1?{bad:true,why:'الصافي المفروض '+fmt(net)+' ج والمبعوت '+fmt(got)+' ج'}:{bad:false};
+}
+function renderDash(){
+ const L=document.getElementById('aList');L.innerHTML='';
+ const act=adminOrders.filter(o=>normStatus(o.status)!==ST_CANCEL);
+ const today=new Date().toDateString();
+ const todayN=adminOrders.filter(o=>new Date(o.created_at).toDateString()===today).length;
+ const by=st=>adminOrders.filter(o=>normStatus(o.status)===st).length;
+ const open=adminOrders.filter(o=>{const x=normStatus(o.status);return x!==ST_DONE&&x!==ST_CANCEL;});
+ const val=act.reduce((a,o)=>a+(Number(o.payload&&o.payload.net)||0),0);
+ const openVal=open.reduce((a,o)=>a+(Number(o.payload&&o.payload.net)||0),0);
+ const top={};act.forEach(o=>((o.payload&&o.payload.lines)||[]).forEach(l=>{top[l.name]=(top[l.name]||0)+parsePcs(l);}));
+ const topL=Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,8);
+ const cust={};act.forEach(o=>{const c=o.payload&&o.payload.cust;if(!c)return;const k=(c.phone||c.name||'—');cust[k]=cust[k]||{n:c.name||k,c:0,v:0};cust[k].c++;cust[k].v+=Number(o.payload.net)||0;});
+ const topC=Object.values(cust).sort((a,b)=>b.v-a.v).slice(0,5);
+ const card=(n,t)=>`<div class="dcard"><b>${n}</b><span>${t}</span></div>`;
+ L.innerHTML=`<div class="dgrid">${card(todayN,'طلبات النهارده')}${card(by(ST_RECV),'جديدة (استنى تأكيد)')}${card(by(ST_WORK),'تحت التنفيذ')}${card(by(ST_READY),'جاهزة للتحميل')}${card(open.length,'طلبات مفتوحة')}${card(fmt(openVal)+' ج','قيمة المفتوحة')}</div>
+  <div class="drow"><span>إجمالي قيمة آخر ${adminOrders.length} طلب (غير الملغي)</span><span>${fmt(val)} ج</span></div>
+  <div class="dsec">أكتر الأصناف طلبًا (بالقطعة)</div>
+  ${topL.length?topL.map(([n,q])=>`<div class="drow"><span>${esc(n)}</span><span>${fmt(q)}</span></div>`).join(''):'<div class="drow">لا توجد بيانات</div>'}
+  <div class="dsec">أكبر العملاء (بالقيمة)</div>
+  ${topC.length?topC.map(c=>`<div class="drow"><span>${esc(c.n)} — ${c.c} طلب</span><span>${fmt(c.v)} ج</span></div>`).join(''):'<div class="drow">لا توجد بيانات</div>'}`;
+}
+function downloadBlob(blob,name){const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6000);}
+function csvCell(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"';}
+function renderTools(){
+ const L=document.getElementById('aList');
+ L.innerHTML=`<div class="dsec">تصدير ونسخ احتياطي</div>
+  <button class="abtn" id="tCsv">تصدير الطلبات (CSV — يفتح في Excel)</button>
+  <button class="abtn" id="tPr">نسخة احتياطية من الأسعار (JSON)</button>
+  <div class="dsec">الجلسة</div>
+  <button class="abtn red" id="tOut">تسجيل خروج من الإدارة</button>
+  <div class="setnote">التصدير بيشمل الطلبات الظاهرة في «الطلبات» (آخر 100 طلب غير مؤرشف).</div>`;
+ L.querySelector('#tCsv').onclick=async()=>{
+  if(!adminOrders.length)await fetchOrdersAdmin(true);
+  const head=['رقم الطلب','التاريخ','الاسم','التليفون','تليفون احتياطي','العنوان','الحالة','عدد الأصناف','القطع','الإجمالي','الخصم','الصافي','التفاصيل'];
+  const rows=adminOrders.map(o=>{const p=o.payload||{},c=p.cust||{};return [orderNo({uid:o.id}),new Date(o.created_at).toLocaleString('en-GB'),c.name,c.phone,c.phone2,c.addr,normStatus(o.status),(p.lines||[]).length,p.pcs,p.sum,p.disc,p.net,(p.lines||[]).map(l=>l.name+' × '+l.label).join(' | ')];});
+  const csv='\ufeff'+[head].concat(rows).map(r=>r.map(csvCell).join(',')).join('\r\n');
+  downloadBlob(new Blob([csv],{type:'text/csv;charset=utf-8'}),'geviss-orders-'+new Date().toISOString().slice(0,10)+'.csv');
+ };
+ L.querySelector('#tPr').onclick=()=>{const map={};ITEMS.forEach(it=>{map[it.name]=it.p;});downloadBlob(new Blob([JSON.stringify(map,null,1)],{type:'application/json'}),'geviss-prices-'+new Date().toISOString().slice(0,10)+'.json');};
+ L.querySelector('#tOut').onclick=()=>{adminTok=null;amodal.classList.remove('open');};
+}
 let adminOrders=[],aArchive=[],aFilter='all',aBusy=false;
 function aToast(msg){
  const m=document.getElementById('aMsg');if(!m)return;
  m.textContent=msg;m.style.cssText='position:fixed;bottom:70px;left:12px;right:12px;background:#231f20;color:#fff;padding:10px;border-radius:10px;text-align:center;font-weight:700;z-index:70';
  clearTimeout(window._aT);window._aT=setTimeout(()=>{m.textContent='';m.style.cssText='';},3500);
 }
-async function fetchOrdersAdmin(){
+async function fetchOrdersAdmin(dash){
  const L=document.getElementById('aList');
- L.innerHTML='<div style="text-align:center;color:#8a8a8e;padding:24px;font-weight:700">جارٍ تحميل الطلبات الواردة…</div>';
+ L.innerHTML='<div style="text-align:center;color:#8a8a8e;padding:24px;font-weight:700">جارٍ التحميل…</div>';
  const h={apikey:SUPA_ANON,Authorization:'Bearer '+adminTok};
  try{
   const [r1,r2]=await Promise.all([
@@ -1174,7 +1316,7 @@ async function fetchOrdersAdmin(){
   aArchive=r2.ok?await r2.json():[];
  }catch(e){L.innerHTML='<div style="text-align:center;color:#DC2626;padding:24px;font-weight:700">مشكلة في الاتصال</div>';return;}
  await purgeOldArchive();
- renderOrdersAdmin();
+ if(dash===true||aMode==='dash')renderDash();else renderOrdersAdmin();
 }
 async function purgeOldArchive(){
  const cut=Date.now()-30*864e5;
@@ -1192,8 +1334,8 @@ async function deleteOrderHard(id){
  try{const r=await fetch(SUPA_URL+'/rest/v1/orders?id=eq.'+id,{method:'DELETE',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+adminTok,Prefer:'return=minimal'}});return r.ok;}catch(e){return false;}
 }
 function orderDetailsHTML(p){
- return (p.lines||[]).map(l=>`• ${l.name} × ${l.label}${l.total!=null?' = '+fmt(l.total)+' ج':''}`).join('<br>')
-  +(p.cust&&p.cust.addr?'<br>العنوان: '+p.cust.addr:'')+(p.cust&&p.cust.phone2?'<br>تليفون احتياطي: '+p.cust.phone2:'')
+ return (p.lines||[]).map(l=>`• ${esc(l.name)} × ${esc(l.label)}${l.total!=null?' = '+fmt(l.total)+' ج':''}`).join('<br>')
+  +(p.cust&&p.cust.addr?'<br>العنوان: '+esc(p.cust.addr):'')+(p.cust&&p.cust.phone2?'<br>تليفون احتياطي: '+esc(p.cust.phone2):'')
   +(p.disc>0?'<br>الخصم: '+fmt(p.disc)+' ج':'');
 }
 function renderOrdersAdmin(){
@@ -1222,14 +1364,16 @@ function renderOrdersAdmin(){
  else if(aFilter==='work')list=adminOrders.filter(o=>normStatus(o.status)===ST_WORK);
  else if(aFilter==='ready')list=adminOrders.filter(o=>normStatus(o.status)===ST_READY);
  else if(aFilter==='done')list=adminOrders.filter(o=>normStatus(o.status)===ST_DONE);
+ const sq=arDigits((document.getElementById('aQ').value||'').trim()).toLowerCase();
+ if(sq)list=list.filter(o=>{const c=(o.payload&&o.payload.cust)||{};return [c.name,c.phone,c.phone2,orderNo({uid:o.id})].some(v=>String(v||'').toLowerCase().includes(sq));});
  if(!list.length){const e=document.createElement('div');e.style.cssText='text-align:center;color:#8a8a8e;padding:24px;font-weight:700';e.textContent=aFilter==='arch'?'الأرشيف فاضي':'لا توجد طلبات في القسم ده';L.appendChild(e);return;}
  list.forEach(o=>{
   const p=o.payload||{};const dt=new Date(o.created_at);
   const d=document.createElement('div');d.className='orow';
   const isArch=!!o.archived_at;
   const archDays=isArch?Math.max(0,30-Math.floor((Date.now()-Date.parse(o.archived_at))/864e5)):0;
-  d.innerHTML=`<div class="orow-top"><div class="oname">${p.cust&&p.cust.name||'بدون اسم'}</div><span class="ochip">${statusChip(o.status)}</span></div>
-   <div class="ocode">${dt.toLocaleDateString('ar-EG')} ${dt.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}${p.cust&&p.cust.phone?' — '+p.cust.phone:''}</div>
+  d.innerHTML=`<div class="orow-top"><div class="oname">${esc(p.cust&&p.cust.name||'بدون اسم')} <span class="ocode">#${orderNo({uid:o.id})}</span></div><span class="ochip">${statusChip(o.status)}</span></div>
+   <div class="ocode">${dt.toLocaleDateString('ar-EG')} ${dt.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}${p.cust&&p.cust.phone?' — '+esc(p.cust.phone):''}</div>
    <div style="display:flex;justify-content:space-between;align-items:center"><div class="ocode">${(p.lines||[]).length} صنف — ${p.pcs||0} قطعة${isArch?' — باقي '+archDays+' يوم في الأرشيف':''}</div><div class="oprice">${p.net!=null?fmt(p.net)+' ج':''}</div></div>
    <div class="odetails" style="display:none">${orderDetailsHTML(p)}</div>`;
   d.querySelector('.orow-top').onclick=()=>{const x=d.querySelector('.odetails');x.style.display=x.style.display==='none'?'block':'none';};
@@ -1267,6 +1411,13 @@ function renderOrdersAdmin(){
    }
   };
   d.appendChild(bar);
+  const au=auditOrder(p);
+  if(au&&au.bad){const w=document.createElement('div');w.style.cssText='background:#fdecec;color:#c62828;border-radius:8px;padding:6px 9px;font-size:12px;font-weight:800;margin-top:6px';w.textContent='⚠ راجع الطلب — '+au.why;d.appendChild(w);}
+  const ct=document.createElement('div');ct.className='oacts';
+  const ph=p.cust&&p.cust.phone;
+  ct.innerHTML=(ph?`<a href="tel:${esc(arDigits(ph).replace(/[^0-9+]/g,''))}">📞 اتصال</a><a href="https://wa.me/${waNum(ph)}" target="_blank" rel="noopener">💬 واتساب</a>`:'')+`<button data-x="img">صورة</button><button data-x="pdf">PDF</button>`;
+  ct.onclick=async e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const rec=Object.assign({uid:o.id,ts:Date.parse(o.created_at)},p);b.disabled=true;if(b.dataset.x==='pdf')await shareOrderPdf(rec);else await shareOrderImage(rec);b.disabled=false;};
+  d.appendChild(ct);
   L.appendChild(d);
  });
 }
