@@ -518,7 +518,7 @@ body.dark .waconf .wc-share,body.dark .waconf .wc-skip{background:#232837!import
 <header>
 <div class="hrow2">
 <div class="avatar"><img class="logo" src="img/geviss-web-logo.png" alt="GEVISS"></div>
-<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 26</div></div></div>
+<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 27</div></div></div>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
 <div class="srow"><input id="q" type="search" placeholder="ابحث بالاسم أو الكود…"></div>
@@ -526,7 +526,7 @@ body.dark .waconf .wc-share,body.dark .waconf .wc-skip{background:#232837!import
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 26</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 27</div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -542,7 +542,7 @@ body.dark .waconf .wc-share,body.dark .waconf .wc-skip{background:#232837!import
 <div class="mt">تتبّع طلب</div>
 <div class="mrow"><input id="trIn" placeholder="الصق لينك تتبع الطلب هنا"><button id="trGo">تتبّع</button></div>
 <button class="mb" id="moreOrders">سجل الطلبات</button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 26</div>
+<div class="mver" id="mver">جيفز مصر — الإصدار 27</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -1718,7 +1718,7 @@ function trimImg(im){
  }catch(e){return {im,sx:0,sy:0,sw:im.width,sh:im.height};}
 }
 async function priceListPages(){
- const W=1240,H=1754,PAD=56,GAP=22,COLS=3,CW=Math.floor((W-2*PAD-GAP*(COLS-1))/COLS),IMGH=132;
+ const W=1240,H=1754,PAD=56,GAP=16,COLS=4,CW=Math.floor((W-2*PAD-GAP*(COLS-1))/COLS),IMGH=96;
  const FN=(w,sz)=>w+' '+sz+'px Arial, Tahoma, "Noto Naskh Arabic", sans-serif';
  const RED='#B12704',INK='#231f20',GREY='#6b6b70';
  const logo=await loadImg('img/geviss-web-logo.png');
@@ -1726,34 +1726,42 @@ async function priceListPages(){
  const imgs=new Map();
  await Promise.all([...new Set(rows.map(it=>it.img).filter(Boolean))].map(async u=>{const im=await loadImg(u);if(im)imgs.set(u,trimImg(im));}));
  const dateTxt=new Date().toLocaleDateString(DLOC,{day:'numeric',month:'long',year:'numeric'});
- // group: main -> sub -> items
  const tree={};
  rows.forEach(it=>{const pth=pathOf(it);const m=pth[0],sb=pth[1]||'';(tree[m]=tree[m]||{});(tree[m][sb]=tree[m][sb]||[]).push(it);});
- const mains=MAIN_ORDER.filter(m=>tree[m]);Object.keys(tree).forEach(m=>{if(!mains.includes(m))mains.push(m);});
- // layout into blocks
- const blocks=[];
+ const ORD_PL=['سبلونات','مفصلي قلاب','مفصلات','سكاكات وترباسات وزاما','كوالين وتسكيك','دراعات','عجل'];
+ const mains=ORD_PL.filter(m=>tree[m]);MAIN_ORDER.forEach(m=>{if(tree[m]&&!mains.includes(m))mains.push(m);});Object.keys(tree).forEach(m=>{if(!mains.includes(m))mains.push(m);});
+ const seenMain=new Set();
+ const MH=58,SH=44,topFirst=330,topOther=150,foot=70;
+ const mkRows=its=>{const out=[];for(let i=0;i<its.length;i+=COLS){const ri=its.slice(i,i+COLS);let ih=34;
+  ri.forEach(it=>{const t=it.img&&imgs.get(it.img);if(t){const sc=Math.min((CW-28)/t.sw,IMGH/t.sh,2.4);ih=Math.max(ih,Math.min(IMGH,Math.round(t.sh*sc)));}});
+  out.push({t:'row',items:ri,ih,h:ih+138+GAP});}return out;};
+ const sum=a=>a.reduce((x,b)=>x+b.h,0);
+ const pages=[];let cur={top:topFirst,blocks:[]},used=0;
+ const capOf=top=>H-top-foot;
+ const newPage=()=>{pages.push(cur);cur={top:topOther,blocks:[]};used=0;};
+ const room=()=>capOf(cur.top)-used;
  mains.forEach(m=>{
-  blocks.push({t:'main',text:m});
-  Object.keys(tree[m]).forEach(sb=>{
-   if(sb)blocks.push({t:'sub',text:sb});
-   const its=tree[m][sb];
-   for(let i=0;i<its.length;i+=COLS){const ri=its.slice(i,i+COLS);let ih=44;
-    ri.forEach(it=>{const t=it.img&&imgs.get(it.img);if(t){const sc=Math.min((CW-40)/t.sw,IMGH/t.sh,2.4);ih=Math.max(ih,Math.min(IMGH,Math.round(t.sh*sc)));}});
-    blocks.push({t:'row',items:ri,ih,h:ih+196});}
+  const subs=Object.keys(tree[m]).map(sb=>({sb,rows:mkRows(tree[m][sb])}));
+  const subH=u=>(u.sb?SH:0)+sum(u.rows);
+  const total=MH+subs.reduce((x,u)=>x+subH(u),0);
+  let mainShown=false;
+  const showMain=cont=>{cur.blocks.push({t:'main',text:m+((cont||seenMain.has(m))?' (تابع)':''),h:MH});used+=MH;mainShown=true;seenMain.add(m);};
+  subs.forEach(u=>{
+   const h=subH(u),first=u.rows[0].h;
+   const need=(mainShown?0:MH)+(u.sb?SH:0)+first;
+   if(h<=capOf(topOther)){ // keep the whole sub-group together
+    if((mainShown?0:MH)+h>room()&&cur.blocks.length){newPage();mainShown=false;}
+    if(!mainShown)showMain(pages.length>0&&cur.top===topOther&&false);
+    if(u.sb){cur.blocks.push({t:'sub',text:u.sb,h:SH});used+=SH;}
+    u.rows.forEach(r=>{cur.blocks.push(r);used+=r.h;});
+   }else{ // too big for one page: split by rows
+    if(need>room()&&cur.blocks.length){newPage();mainShown=false;}
+    if(!mainShown)showMain(false);
+    if(u.sb){cur.blocks.push({t:'sub',text:u.sb,h:SH});used+=SH;}
+    u.rows.forEach(r=>{if(r.h>room()){newPage();showMain(true);}cur.blocks.push(r);used+=r.h;});
+   }
   });
  });
- const HB={main:68,sub:50};const BH=bl=>bl.t==='row'?bl.h+GAP:HB[bl.t];
- const topFirst=330,topOther=170,foot=80;
- const pages=[];let cur={top:topFirst,blocks:[]},used=0;
- const cap=()=>H-cur.top-foot;
- for(let i=0;i<blocks.length;i++){
-  const bl=blocks[i];let need=BH(bl);
-  if(bl.t==='main'||bl.t==='sub'){ // keep header with its next row
-   need+= (blocks[i+1]&&blocks[i+1].t==='sub'?HB.sub+BH(blocks[i+2]||{t:'sub'}):BH(blocks[i+1]||{t:'sub'}));
-  }
-  if(used+need>cap()&&cur.blocks.length){pages.push(cur);cur={top:topOther,blocks:[]};used=0;}
-  cur.blocks.push(bl);used+=BH(bl);
- }
  pages.push(cur);
  const out=[];
  for(let pi=0;pi<pages.length;pi++){
@@ -1771,43 +1779,43 @@ async function priceListPages(){
    T('الأسعار بالجنيه المصري للقطعة',PAD,300,{f:FN('normal',24),c:GREY,al:'left'});
   }else{
    ctx.fillStyle=RED;ctx.fillRect(0,0,W,10);
-   if(logo){const sc=Math.min(210/logo.width,64/logo.height);const lw=logo.width*sc,lh=logo.height*sc;ctx.drawImage(logo,W-PAD-lw,42+(64-lh)/2,lw,lh);}
-   T('قائمة الأسعار — '+dateTxt,PAD,74,{al:'left',f:FN('bold',24),c:GREY});
-   ctx.fillStyle='#e6e6e9';ctx.fillRect(PAD,130,W-2*PAD,2);
+   if(logo){const sc=Math.min(190/logo.width,56/logo.height);const lw=logo.width*sc,lh=logo.height*sc;ctx.drawImage(logo,W-PAD-lw,34+(56-lh)/2,lw,lh);}
+   T('قائمة الأسعار — '+dateTxt,PAD,62,{al:'left',f:FN('bold',24),c:GREY});
+   ctx.fillStyle='#e6e6e9';ctx.fillRect(PAD,110,W-2*PAD,2);
   }
   let y=pg.top;
   for(const bl of pg.blocks){
    if(bl.t==='main'){
-    ctx.fillStyle=RED;ctx.fillRect(PAD,y,W-2*PAD,56);
-    T(bl.text,W-PAD-20,y+29,{c:'#fff',f:FN('bold',32)});
-    y+=HB.main;
+    ctx.fillStyle=RED;ctx.fillRect(PAD,y,W-2*PAD,48);
+    T(bl.text,W-PAD-20,y+25,{c:'#fff',f:FN('bold',30)});
+    y+=bl.h;
    }else if(bl.t==='sub'){
-    ctx.fillStyle=RED;ctx.fillRect(W-PAD-8,y+6,8,34);
-    T(bl.text,W-PAD-24,y+23,{c:INK,f:FN('bold',28)});
-    y+=HB.sub;
+    ctx.fillStyle=RED;ctx.fillRect(W-PAD-7,y+6,7,30);
+    T(bl.text,W-PAD-22,y+21,{c:INK,f:FN('bold',26)});
+    y+=bl.h;
    }else{
     bl.items.forEach((it,k)=>{
-     const x=W-PAD-CW-k*(CW+GAP),CH=bl.h;
+     const x=W-PAD-CW-k*(CW+GAP),CH=bl.h-GAP;
      ctx.fillStyle='#fff';ctx.fillRect(x,y,CW,CH);
      ctx.strokeStyle='#dcdce0';ctx.lineWidth=2;ctx.strokeRect(x+1,y+1,CW-2,CH-2);
      const ti=it.img&&imgs.get(it.img);
-     if(ti){const bw=CW-40,bh=bl.ih;const sc=Math.min(bw/ti.sw,bh/ti.sh,2.4);const iw=ti.sw*sc,ih=ti.sh*sc;
+     if(ti){const bw=CW-28,bh=bl.ih;const sc=Math.min(bw/ti.sw,bh/ti.sh,2.4);const iw=ti.sw*sc,ih=ti.sh*sc;
       ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.globalCompositeOperation='multiply';
-      ctx.drawImage(ti.im,ti.sx,ti.sy,ti.sw,ti.sh,x+(CW-iw)/2,y+14+(bh-ih)/2,iw,ih);ctx.globalCompositeOperation='source-over';}
-     const ib=y+14+bl.ih+10;
-     ctx.fillStyle='#ececef';ctx.fillRect(x+16,ib,CW-32,1);
-     ctx.font=FN('bold',25);const ln=wrapAr(ctx,it.name,CW-32);
-     T(ln[0],x+CW-16,ib+26,{f:FN('bold',25)});
-     if(ln[1])T(ln.slice(1).join(' '),x+CW-16,ib+57,{f:FN('bold',25)});
-     const meta=[it.code||'',cartonN(it)?('كرتونة '+cartonN(it)):''].filter(Boolean).join('  |  ');
-     if(meta)T(meta,x+CW-16,ib+90,{f:FN('normal',21),c:GREY});
-     ctx.fillStyle='#fbeeea';ctx.fillRect(x+1,y+CH-55,CW-2,54);
-     T(NUM(it.p)+' ج',x+CW/2,y+CH-28,{al:'center',f:FN('bold',34),c:RED});
+      ctx.drawImage(ti.im,ti.sx,ti.sy,ti.sw,ti.sh,x+(CW-iw)/2,y+10+(bh-ih)/2,iw,ih);ctx.globalCompositeOperation='source-over';}
+     const ib=y+10+bl.ih+8;
+     ctx.fillStyle='#ececef';ctx.fillRect(x+12,ib,CW-24,1);
+     ctx.font=FN('bold',21);const ln=wrapAr(ctx,it.name,CW-24);
+     T(ln[0],x+CW-12,ib+18,{f:FN('bold',21)});
+     if(ln[1])T(ln.slice(1).join(' '),x+CW-12,ib+42,{f:FN('bold',21)});
+     const meta=[it.code||'',cartonN(it)?('كرتونة '+cartonN(it)):''].filter(Boolean).join(' | ');
+     if(meta)T(meta,x+CW-12,ib+68,{f:FN('normal',17),c:GREY});
+     ctx.fillStyle='#fbeeea';ctx.fillRect(x+1,y+CH-43,CW-2,42);
+     T(NUM(it.p)+' ج',x+CW/2,y+CH-22,{al:'center',f:FN('bold',29),c:RED});
     });
-    y+=bl.h+GAP;
+    y+=bl.h;
    }
   }
-  T('Geviss Egypt  |  '+(pi+1)+' / '+pages.length,W/2,H-36,{al:'center',f:FN('normal',22),c:'#9a9a9e'});
+  T('Geviss Egypt  |  '+(pi+1)+' / '+pages.length,W/2,H-34,{al:'center',f:FN('normal',22),c:'#9a9a9e'});
   out.push(cv);
  }
  return out;
