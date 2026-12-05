@@ -846,7 +846,7 @@ body.dark #gvacc .ab.danger{background:#121c30;color:#ff9a8a;border-color:#4a253
 <header>
 <div class="hrow2">
 <div class="avatar"><img class="logo" src="img/geviss-web-logo.png" alt="GEVISS"></div>
-<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 64</div></div></div>
+<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 65</div></div></div>
 <button id="qBtn" type="button" aria-label="بحث" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
@@ -855,7 +855,7 @@ body.dark #gvacc .ab.danger{background:#121c30;color:#ff9a8a;border-color:#4a253
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 64</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 65</div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -871,7 +871,7 @@ body.dark #gvacc .ab.danger{background:#121c30;color:#ff9a8a;border-color:#4a253
 <div class="mrow"><input id="trIn" placeholder="الصق لينك تتبع الطلب هنا"><button id="trGo">تتبّع</button></div>
 <button class="mb" id="moreOrders">سجل الطلبات</button>
 <button class="mb" id="admLink" type="button" style="display:flex;align-items:center;justify-content:center;gap:8px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>الإدارة</span></button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 64</div>
+<div class="mver" id="mver">جيفز مصر — الإصدار 65</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -2080,6 +2080,7 @@ async function loadPrices(){
    try{
     const r=await fetch(SUPA_URL+'/rest/v1/rpc/price_list',{method:'POST',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+SUPA_ANON,'Content-Type':'application/json'},body:JSON.stringify({p_phone:(c&&c.phone)||'',p_user:a.u,p_hash:a.h})});
     if(r.ok){const j=await r.json();if(j&&j.prices&&Object.keys(j.prices).length){pr=j.prices;ts=j.updated_at||null;}}
+    else if(r.status===401){try{localStorage.setItem('gv_relogin','1');}catch(e){}}
    }catch(e){}
   }
   if(!pr&&adminTok){
@@ -2925,7 +2926,7 @@ renderGrid();renderBar();
 /* v55: تحديث إجباري — لو على السيرفر إصدار أحدث من اللي شغال، نمسح الكاش ونعيد التحميل مرة واحدة */
 (function(){
  if(!('serviceWorker' in navigator))return;
- var BUILD=64, FLAG='gv_updated_'+BUILD, reloaded=false;
+ var BUILD=65, FLAG='gv_updated_'+BUILD, reloaded=false;
  navigator.serviceWorker.addEventListener('controllerchange',function(){
   if(reloaded)return;reloaded=true;
   try{sessionStorage.removeItem(FLAG);}catch(e){}
@@ -3625,6 +3626,22 @@ function retryAuthSync(){
    body:JSON.stringify({p_phone:String(phone),p_user:rec.u,p_salt:rec.s,p_hash:rec.h})}).then(function(r){return r.ok;}).catch(function(){return false;});
  }catch(e){return Promise.resolve(false);}
 }
+function syncAuth(rec,u,p){
+ try{
+  var url=SUPA_URL,key=SUPA_ANON;
+  if(!url||!key||!rec||!rec.s||!rec.h)return Promise.resolve(false);
+  var body=JSON.stringify({p_user:String(u||rec.u||'').trim(),p_pass:String(p||''),p_salt:rec.s,p_hash:rec.h});
+  var one=function(){
+   return fetch(url+'/rest/v1/rpc/customer_auth_sync',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},body:body})
+    .then(function(r){if(!r.ok)return false;return r.json().then(function(j){return j===true;}).catch(function(){return false;});})
+    .catch(function(){return false;});
+  };
+  return one().then(function(ok){
+   if(ok)return true;
+   return new Promise(function(res){setTimeout(function(){one().then(res);},1200);});
+  });
+ }catch(e){return Promise.resolve(false);}
+}
 function serverLogin(u,p){
  try{
   var url=SUPA_URL, key=SUPA_ANON;
@@ -3637,7 +3654,7 @@ function serverLogin(u,p){
  }catch(e){return Promise.resolve(null);}
 }
 function checkAccount(u,p){var a=acct();if(!a)return Promise.resolve(false);if(String(a.u||'').toLowerCase()!==String(u||'').trim().toLowerCase())return Promise.resolve(false);return sha(a.s+':'+p).then(function(h){return h===a.h;});}
-window.gvAuth={makeAccount:makeAccount,checkAccount:checkAccount,acct:acct,pushAuth:pushAuth,serverLogin:serverLogin};
+window.gvAuth={makeAccount:makeAccount,checkAccount:checkAccount,acct:acct,pushAuth:pushAuth,serverLogin:serverLogin,syncAuth:syncAuth};
 var CSS=''
 +'#gvlg{position:fixed;inset:0;z-index:99999;display:none;direction:rtl;font-family:Cairo,Arial,sans-serif;color:#fff;overflow:auto;'
 +'background:radial-gradient(120% 80% at 80% -10%,#4a1109 0%,#250c08 45%,#12090a 100%)}'
@@ -3753,15 +3770,28 @@ function submit(){
  if(MODE==='login'||MODE==='bio'){
   if(!u||!p1){err('اكتب اسم المستخدم والباسورد');return;}
   checkAccount(u,p1).then(function(ok){
-   if(ok){hide();toast('أهلاً بيك ✓');return;}
+   if(ok){
+    hide();toast('أهلاً بيك ✓');
+    var a0=acct();
+    if(a0&&a0.h){syncAuth(a0,u,p1).then(function(s){if(s){try{localStorage.removeItem('gv_relogin');}catch(e){}try{loadPrices();}catch(e){}}});}
+    return;
+   }
    if(isAdmin()){err('اسم المستخدم أو الباسورد غلط');return;}
    err('بندوّر على حسابك…');
    serverLogin(u,p1).then(function(c){
     if(!c){err('اسم المستخدم أو الباسورد غلط');return;}
     try{setCust({name:c.name||'',phone:c.phone,gov:c.gov||'',city:c.city||'',street:c.street||'',status:c.status||'verified',ts:Date.now()});}catch(e){}
-    makeAccount(u,p1).then(function(){
-     try{var gn=document.getElementById('greetName');if(gn&&c.name)gn.textContent=gvGN('أهلاً '+c.name);}catch(e){}
-     hide();toast('أهلاً بيك ✓');try{renderGrid();fetchPoints();syncChip();}catch(e){}
+    makeAccount(u,p1).then(function(rec){
+     var done=function(){
+      try{localStorage.removeItem('gv_relogin');}catch(e){}
+      try{var gn=document.getElementById('greetName');if(gn&&c.name)gn.textContent=gvGN('أهلاً '+c.name);}catch(e){}
+      hide();toast('أهلاً بيك ✓');try{renderGrid();fetchPoints();syncChip();loadPrices();}catch(e){}
+     };
+     syncAuth(rec,u,p1).then(function(ok){
+      if(ok){done();return;}
+      try{localStorage.removeItem(ACCT);}catch(e){}
+      err('مش قادر أوصّل حسابك بالسيرفر — جرّب تدخل تاني');
+     });
     });
    }).catch(function(){err('مش قادر أوصل للسيرفر — جرّب تاني');});
   });
@@ -3802,6 +3832,7 @@ function bio(){
 }
 function gate(){
  try{
+  try{if(localStorage.getItem('gv_relogin')==='1'&&acct()){sessOff();show('login');return;}}catch(e){}
   var c=cust();
   if(gvPhone()){
    // ===== موبايل: الجلسة محفوظة داخل التاب، والقفل/الفتح من جديد يطلب بصمة =====
