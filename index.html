@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>window.__bip=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__bip=e;});</script>
 <meta name="theme-color" content="#231f20">
 <title>جيفز مصر | الطلبات</title>
 <link rel="manifest" href="manifest.json">
@@ -843,7 +844,7 @@ body.dark #gvacc .ab.danger{background:#121c30;color:#ff9a8a;border-color:#4a253
 <header>
 <div class="hrow2">
 <div class="avatar"><img class="logo" src="img/geviss-web-logo.png" alt="GEVISS"></div>
-<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 54</div></div></div>
+<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 55</div></div></div>
 <button id="qBtn" type="button" aria-label="بحث" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
@@ -852,7 +853,7 @@ body.dark #gvacc .ab.danger{background:#121c30;color:#ff9a8a;border-color:#4a253
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 54</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 55</div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -868,7 +869,7 @@ body.dark #gvacc .ab.danger{background:#121c30;color:#ff9a8a;border-color:#4a253
 <div class="mrow"><input id="trIn" placeholder="الصق لينك تتبع الطلب هنا"><button id="trGo">تتبّع</button></div>
 <button class="mb" id="moreOrders">سجل الطلبات</button>
 <button class="mb" id="admLink" type="button" style="display:flex;align-items:center;justify-content:center;gap:8px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>الإدارة</span></button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 54</div>
+<div class="mver" id="mver">جيفز مصر — الإصدار 55</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -1004,8 +1005,8 @@ const CARTON_SVG='<svg viewBox="0 0 24 24" fill="none" style="width:100%;height:
 var gvLastUnlock=0;
 function gvPhone(){try{return /Android|iPhone|iPad|iPod|Mobile|Windows Phone|Opera Mini/i.test(navigator.userAgent);}catch(e){return false;}}
 function sess(){try{return sessionStorage.getItem('gv_sess')==='1';}catch(e){return false;}}
-function sessOn(){try{sessionStorage.setItem('gv_sess','1');}catch(e){}}
-function sessOff(){try{sessionStorage.removeItem('gv_sess');}catch(e){}}
+function sessOn(){try{sessionStorage.setItem('gv_sess','1');sessionStorage.setItem('gv_unl','1');}catch(e){}}
+function sessOff(){try{sessionStorage.removeItem('gv_sess');sessionStorage.removeItem('gv_unl');}catch(e){}}
 function gvGN(txt){try{var gn=document.getElementById('greetName');if(!gn)return txt;var t=String(txt==null?'':txt);if(innerWidth<=400&&/^أهلاً/.test(t)){var r0=t.replace(/^أهلاً[،,]?\s*/,'').trim();if(r0&&r0!=='بيك')t=r0;}gn.textContent=t;return t;}catch(e){return txt;}}
 function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 const cart=JSON.parse(localStorage.getItem('gv_cart')||'{}');
@@ -2763,12 +2764,17 @@ document.getElementById('aFile').addEventListener('change',async e=>{
  function paint(){btns().forEach(b=>{b.hidden=standalone;});}
  paint();
  window.gvInstall={paint:paint};
- window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;paint();});
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__bip=e;deferred=e;paint();});
  window.addEventListener('appinstalled',()=>{btns().forEach(b=>{b.hidden=true;});});
  const run=async()=>{
-  if(deferred){deferred.prompt();try{const r=await deferred.userChoice;if(r.outcome==='accepted')btns().forEach(b=>{b.hidden=true;});}catch(e){}deferred=null;}
-  else if(isIOS){document.getElementById('iosTip').classList.add('open');}
-  else{var at=document.getElementById('andTip');if(at)at.classList.add('open');}
+  const d=deferred||window.__bip;
+  if(d){
+   try{d.prompt();}catch(e){deferred=null;window.__bip=null;toast('التثبيت مش جاهز من المتصفح ده — افتح اللينك في كروم واختار «تثبيت التطبيق»');return;}
+   try{const r=await d.userChoice;if(r.outcome==='accepted')btns().forEach(b=>{b.hidden=true;});}catch(e){}
+   deferred=null;window.__bip=null;return;}
+  if(isIOS){document.getElementById('iosTip').classList.add('open');return;}
+  // مفيش برومبت جاهز من المتصفح: تنبيه قصير بدل شاشة الشرح
+  toast('التثبيت مش جاهز من المتصفح ده — افتح اللينك في كروم واختار «تثبيت التطبيق»');
  };
  window.gvInstallRun=run;
  btns().forEach(b=>b.addEventListener('click',run));
@@ -2786,8 +2792,40 @@ try{(function(){setTimeout(function(){try{
 }catch(e){}},1200);})();}catch(e){}
 renderGrid();renderBar();
 // auto-refresh once when a new service worker takes control (cart/customer data persist in localStorage)
-if('serviceWorker' in navigator){let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;location.reload();});}
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+/* v55: تحديث إجباري — لو على السيرفر إصدار أحدث من اللي شغال، نمسح الكاش ونعيد التحميل مرة واحدة */
+(function(){
+ if(!('serviceWorker' in navigator))return;
+ var BUILD=55, FLAG='gv_updated_'+BUILD, reloaded=false;
+ navigator.serviceWorker.addEventListener('controllerchange',function(){
+  if(reloaded)return;reloaded=true;
+  try{sessionStorage.removeItem(FLAG);}catch(e){}
+  location.reload();
+ });
+ function nuke(){try{caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('geviss-v')===0){caches.delete(k);}});});}catch(e){}}
+ function check(){
+  fetch('sw.js?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
+   var m=/const C='geviss-v([0-9]+)'/.exec(t);
+   if(!m)return;
+   var remote=parseInt(m[1],10);
+   if(remote>BUILD && !sessionStorage.getItem(FLAG)){
+    sessionStorage.setItem(FLAG,'1');
+    return navigator.serviceWorker.getRegistrations().then(function(rs){
+     return Promise.all(rs.map(function(r){return r.unregister();}));
+    }).then(function(){nuke();location.reload();});
+   }
+  }).catch(function(){});
+ }
+ try{
+  navigator.serviceWorker.register('sw.js').then(function(reg){
+   try{reg.update();}catch(e){}
+   setInterval(function(){try{reg.update();}catch(e){}},900000);
+   document.addEventListener('visibilitychange',function(){if(!document.hidden){try{reg.update();}catch(e){}check();}});
+   window.addEventListener('focus',function(){try{reg.update();}catch(e){}});
+  }).catch(function(){});
+ }catch(e){}
+ check();
+ setTimeout(check,8000);
+})();
 /* ===== طقم مفصلي قلاب ===== */
 const SET_BASE=[ // [اسم الصنف بالضبط, كمية ضلفة, كمية ضلفتين]
  ['ترباس دبل تلت 1 ضلفه',1,1],['سكاك ترباس دبل تلت 1 ضلفه',1,1],['زاويه مفصلي قلاب جيفز',1,1],
@@ -3514,16 +3552,18 @@ function show(mode){
   u.classList.add('hide');p2.classList.remove('hide');go.textContent='حفظ';
   hint.textContent='';
  }
- var ok=hasPk()&&MODE!=='change'&&MODE!=='changeuser';
+ var ok=hasPk()&&MODE!=='change'&&MODE!=='changeuser'&&gvPhone();
  bioB.classList.toggle('hide',!ok);
  try{T().hideEntry&&T().hideEntry();}catch(e){}
  var d=el('gvlg');d.classList.add('on');
  document.documentElement.style.overflow='hidden';
  fpPaint();
- if((MODE==='login'||MODE==='bio')&&hasPk()){
+ if((MODE==='login'||MODE==='bio')&&hasPk()&&gvPhone()){
   setTimeout(function(){try{var g=el('gvlg');if(g&&g.classList.contains('on')&&MODE==='login')bio();}catch(e){}},900);
  }
 }
+function gvUnlockedThisTab(){try{return sessionStorage.getItem('gv_unl')==='1';}catch(e){return false;}}
+function gvMarkUnlocked(){try{sessionStorage.setItem('gv_unl','1');}catch(e){}}
 function hide(){
  sessOn();gvLastUnlock=Date.now();
  var d=el('gvlg');if(d)d.classList.remove('on');fpPend=0;clearTimeout(fpTimer);fpPaint();
@@ -3569,10 +3609,11 @@ function gate(){
   }
   if(sess()){
    // v54: الموبايل — الجلسة محفوظة والبصمة تتطلب مع كل فتح؛ اللابتوب — باسورد كل مرة
-   if(gvPhone()){ if(hasPk()&&(Date.now()-gvLastUnlock>20000))show('bio'); }
+   if(gvPhone()){ if(hasPk()&&!gvUnlockedThisTab()&&(Date.now()-gvLastUnlock>20000))show('bio'); }
    else{ show('login'); }
    return;
   }
+  if(gvPhone()&&hasPk()){show('bio');return;}
   show(acct()?'login':'setpass');
  }catch(e){}
 }
