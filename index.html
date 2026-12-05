@@ -776,7 +776,7 @@ body.dark #rwcard.rwsticky{background:#131b30}
 <header>
 <div class="hrow2">
 <div class="avatar"><img class="logo" src="img/geviss-web-logo.png" alt="GEVISS"></div>
-<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 48</div></div></div>
+<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 49</div></div></div>
 <button id="qBtn" type="button" aria-label="بحث" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
@@ -785,7 +785,7 @@ body.dark #rwcard.rwsticky{background:#131b30}
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 48</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 49</div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -802,7 +802,7 @@ body.dark #rwcard.rwsticky{background:#131b30}
 <button class="mb" id="moreOrders">سجل الطلبات</button>
 <button class="mb" id="moreWelcome">شاشة الترحيب (معاينة)</button>
 <button class="mb" id="admLink" type="button" style="display:flex;align-items:center;justify-content:center;gap:8px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>الإدارة</span></button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 48</div>
+<div class="mver" id="mver">جيفز مصر — الإصدار 49</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -2902,7 +2902,7 @@ async function doRegister(){
   if(CONFIG.verifyMode==='blocklist'&&await phoneIsBlocked(ph))status='blocked';
   else if(CONFIG.verifyMode==='existing')status=(await phoneHasOrders(ph))?'verified':'pending';
   else if(CONFIG.verifyMode==='off')status='verified';
-  if(CONFIG.requireApproval)status='pending';
+if(CONFIG.requireApproval){status='pending';try{if((await checkCustomerStatus(ph))==='accepted')status='verified';}catch(e){}}
  }catch(e){}
  btn.disabled=false;btn.textContent='تسجيل';
  if(status==='blocked'){gateErr('الرقم ده مسجّل عندنا كموزع — تطبيق جيفز للعملاء. لو في مشكلة اتواصل مع الإدارة.');return;}
@@ -3254,5 +3254,195 @@ setHdrH();window.addEventListener('resize',setHdrH);window.addEventListener('ori
 try{var hd=document.querySelector('header');if(hd&&window.ResizeObserver){new ResizeObserver(function(){setHdrH();}).observe(hd);}}catch(e){}
 })();
 </script>
+<script id="v49lock">
+/* v49: قفل التطبيق ببصمة صباعك (اختياري) */
+(function(){
+var LK='gv_lock', REC='gv_lock_rec';
+function ls(k){try{return localStorage.getItem(k)||'';}catch(e){return '';}}
+function setv(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}}
+function on(){return ls(LK)==='1';}
+function hasCust(){try{return !!JSON.parse(localStorage.getItem('gv_cust')||'null');}catch(e){return false;}}
+function hasPk(){try{return !!localStorage.getItem('gv_pk');}catch(e){return false;}}
+function T(){try{return window.gvEntryTest||{};}catch(e){return {};}}
+function toast(m){try{window.toast&&window.toast(m);}catch(e){}}
+function sha(s){try{return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){var h='',u=new Uint8Array(b);for(var i=0;i<u.length;i++)h+=('0'+u[i].toString(16)).slice(-2);return h;});}catch(e){return Promise.resolve('');}}
+function newCode(){var a=new Uint8Array(4);crypto.getRandomValues(a);var n=((a[0]<<16)|(a[1]<<8)|a[2])%900000+100000;return String(n);}
+var CSS=''
++'#gvlk{position:fixed;inset:0;z-index:99999;display:none;direction:rtl;font-family:Cairo,Arial,sans-serif;color:#fff;'
++'background:radial-gradient(120% 80% at 80% -10%,#4a1109 0%,#250c08 45%,#12090a 100%);overflow:auto}'
++'#gvlk.on{display:flex}'
++'#gvlk .w{width:100%;max-width:420px;margin:auto;padding:28px 22px;text-align:center}'
++'#gvlk .lk{width:78px;height:78px;margin:0 auto 16px;border-radius:50%;display:flex;align-items:center;justify-content:center;'
++'background:rgba(226,58,22,.16);border:1px solid rgba(226,58,22,.45)}'
++'#gvlk .lk svg{width:36px;height:36px;stroke:#FF6B3D;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}'
++'#gvlk h2{font-size:23px;font-weight:800;margin:0 0 8px;color:#fff}'
++'#gvlk p{font-size:13.5px;line-height:1.9;color:rgba(255,255,255,.72);margin:0 0 20px}'
++'#gvlk .b1{width:100%;padding:16px;border:0;border-radius:16px;font-family:inherit;font-size:16px;font-weight:800;color:#fff;'
++'background:linear-gradient(135deg,#F0471C,#B12704);box-shadow:0 14px 32px rgba(226,58,22,.32);display:flex;align-items:center;justify-content:center;gap:9px}'
++'#gvlk .b1 svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round}'
++'#gvlk .lnk{display:inline-block;margin-top:16px;font-size:12.5px;font-weight:800;color:#FFB59B;text-decoration:none;border-bottom:1px solid rgba(255,181,155,.45);padding-bottom:1px}'
++'#gvlk .recbox{display:none;margin-top:16px;text-align:right}'
++'#gvlk .recbox.on{display:block}'
++'#gvlk .recbox input{width:100%;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);'
++'color:#fff;font-family:inherit;font-size:18px;text-align:center;letter-spacing:3px;outline:none}'
++'#gvlk .recbox button{width:100%;margin-top:10px;padding:13px;border:0;border-radius:14px;font-family:inherit;font-size:14px;font-weight:800;background:#fff;color:#231f20}'
++'#gvlk .err{min-height:18px;margin-top:8px;font-size:12px;font-weight:800;color:#FFB59B;text-align:center}'
++'#gvlk .out{display:block;margin-top:26px;font-size:11.5px;font-weight:700;color:rgba(255,255,255,.45);text-decoration:none}'
++'#gvlkNote{font-size:12px;font-weight:800;color:#FFD9C9;background:rgba(226,58,22,.18);border:1px solid rgba(226,58,22,.45);border-radius:12px;padding:9px;margin-bottom:14px;display:none}'
++'#gvlkCode{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6);direction:rtl;font-family:Cairo,Arial,sans-serif;padding:20px}'
++'#gvlkCode.on{display:flex}'
++'#gvlkCode .c{background:#fff;border-radius:20px;padding:22px;max-width:360px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.4)}'
++'#gvlkCode h3{margin:0 0 6px;font-size:17px;font-weight:800;color:#231f20}'
++'#gvlkCode p{margin:0 0 14px;font-size:12.5px;line-height:1.8;color:#6b6b72}'
++'#gvlkCode .num{font-size:34px;font-weight:800;letter-spacing:8px;color:#B12704;background:#fff5f2;border:1px dashed #F0C3B8;border-radius:14px;padding:14px 8px;margin-bottom:14px}'
++'#gvlkCode button{width:100%;padding:13px;border:0;border-radius:14px;font-family:inherit;font-size:14px;font-weight:800;background:#B12704;color:#fff}'
++'#gvSecRow{margin-top:6px}';
+function css(){if(document.getElementById('gvlkCSS'))return;var st=document.createElement('style');st.id='gvlkCSS';st.textContent=CSS;document.head.appendChild(st);}
+var LOCKICON='<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+var FPI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3.2a8.8 8.8 0 0 0-8.8 8.8"/><path d="M12 20.8a8.8 8.8 0 0 0 8.8-8.8"/><path d="M12 6.6A5.4 5.4 0 0 1 17.4 12c0 2.1-.4 4.1-1.1 6"/><path d="M12 9.7a2.3 2.3 0 0 1 2.3 2.3c0 2.9-.6 5.1-1.5 6.8"/><path d="M6.6 12A5.4 5.4 0 0 1 9 7.4"/><path d="M6.9 15.4c.2-1.1.3-2.3.3-3.4"/><path d="M9.3 19.6c.8-1.7 1.2-3.9 1.2-7.6"/></svg>';
+function mk(){
+ if(document.getElementById('gvlk'))return;
+ var d=document.createElement('div');d.id='gvlk';
+ d.innerHTML='<div class="w"><div class="lk">'+LOCKICON+'</div><h2>التطبيق مقفول</h2>'
+ +'<p>افتح ببصمة صباعك — مفيش حد تاني يفتح التطبيق ده</p>'
+ +'<div id="gvlkNote">البصمة مش متاحة على الجهاز ده — استخدم كود الاسترجاع</div>'
+ +'<button class="b1" id="gvlkBtn">'+FPI+'<span>افتح بالبصمة</span></button>'
+ +'<div><a class="lnk" id="gvlkRec" href="#">نسيت البصمة؟ كود الاسترجاع</a></div>'
+ +'<div class="recbox" id="gvlkRecBox"><input id="gvlkIn" inputmode="numeric" maxlength="8" placeholder="كود الاسترجاع"><button id="gvlkGo">فتح</button></div>'
+ +'<div class="err" id="gvlkErr"></div>'
+ +'<a class="out" id="gvlkOut" href="#">خروج من الجهاز ده (يمسح بيانات التطبيق من التليفون)</a></div>';
+ document.body.appendChild(d);
+ document.getElementById('gvlkBtn').onclick=doBio;
+ document.getElementById('gvlkRec').onclick=function(e){e.preventDefault();document.getElementById('gvlkRecBox').classList.add('on');};
+ document.getElementById('gvlkGo').onclick=doCode;
+ document.getElementById('gvlkOut').onclick=function(e){e.preventDefault();
+   if(!confirm('هيتم مسح بيانات التطبيق من التليفون ده (السلة والطلبات المحفوظة). تكمل؟'))return;
+   ['gv_cust','gv_pk','gv_lock','gv_lock_rec','gv_orders','gv_cart','gv_pts','gv_rw','gv_disc','gv_visitor','gv_admin'].forEach(function(k){setv(k,null);});
+   location.reload();};
+}
+function err(m){var e=document.getElementById('gvlkErr');if(e)e.textContent=m||'';}
+function doBio(){
+ var b=document.getElementById('gvlkBtn'),s=b.querySelector('span');err('');
+ var t=T();if(!t.bioUnlock){err('البصمة مش متاحة هنا');return;}
+ s.textContent='جاري التحقق…';b.disabled=true;
+ t.bioUnlock().then(function(ok){
+  b.disabled=false;s.textContent='افتح بالبصمة';
+  if(ok){closeLock();toast('أهلاً بيك ✓');}
+  else{document.getElementById('gvlkRecBox').classList.add('on');err('البصمة ما اتطابقتش — جرّب تاني أو استخدم كود الاسترجاع');}
+ }).catch(function(){b.disabled=false;s.textContent='افتح بالبصمة';
+  document.getElementById('gvlkRecBox').classList.add('on');err('البصمة ما اتطابقتش — جرّب تاني أو استخدم كود الاسترجاع');});
+}
+function doCode(){
+ var v=(document.getElementById('gvlkIn').value||'').replace(/[^0-9]/g,'');err('');
+ if(v.length<4){err('اكتب الكود');return;}
+ var saved=ls(REC);
+ if(!saved){err('مفيش كود استرجاع محفوظ على الجهاز ده');return;}
+ sha(v).then(function(h){
+  if(h&&h===saved){closeLock();toast('اتفتح ✓');}
+  else err('الكود غلط');
+ });
+}
+function showLock(){
+ css();mk();
+ try{T().hideEntry&&T().hideEntry();}catch(e){}
+ var d=document.getElementById('gvlk');d.classList.add('on');
+ document.documentElement.style.overflow='hidden';
+ err('');
+ var t=T();
+ if(t.bioAvail){t.bioAvail().then(function(ok){
+   var n=document.getElementById('gvlkNote'),b=document.getElementById('gvlkBtn');
+   if(!ok){n.style.display='block';b.style.display='none';document.getElementById('gvlkRecBox').classList.add('on');}
+   else{n.style.display='none';b.style.display='';}
+ });}
+}
+function closeLock(){
+ var d=document.getElementById('gvlk');if(d)d.classList.remove('on');
+ document.documentElement.style.overflow='';
+ try{if(window.syncChip)syncChip();if(window.renderGrid)renderGrid();}catch(e){}
+}
+window.gvLock={show:showLock,close:closeLock,isOn:on,setOn:function(v){setv(LK,v?'1':null);},code:function(){return ls(REC);},setCode:function(h){setv(REC,h);},sha:sha,newCode:newCode};
+/* ---- trigger on load ---- */
+setTimeout(function(){try{if(on()&&hasCust())showLock();}catch(e){}},150);
+document.addEventListener('visibilitychange',function(){
+ if(document.visibilityState==='visible'){try{if(on()&&hasCust())showLock();}catch(e){}}
+});
+window.addEventListener('pageshow',function(){try{if(on()&&hasCust())showLock();}catch(e){}});
+/* ---- settings row inside المزيد ---- */
+function codeModal(code){
+ css();
+ var d=document.getElementById('gvlkCode');
+ if(!d){d=document.createElement('div');d.id='gvlkCode';document.body.appendChild(d);}
+ d.innerHTML='<div class="c"><h3>كود الاسترجاع</h3><p>لو البصمة ما اشتغلتش (أو غيّرت التليفون) الكود ده بيفتح التطبيق. اكتبه في مكان آمن — مش هيظهر تاني.</p>'
+  +'<div class="num">'+code+'</div><button id="gvlkCodeOk">حفظته — تمام</button></div>';
+ d.classList.add('on');
+ document.getElementById('gvlkCodeOk').onclick=function(){d.classList.remove('on');};
+}
+function verified(){try{return !!(window.custVerified&&custVerified());}catch(e){return false;}}
+function enableLock(){
+ var t=T();
+ if(!hasCust()){toast('سجّل بياناتك الأول — البصمة بعد التسجيل');return;}
+ if(!verified()){toast('حسابك لسه ما اتأكدش — أول ما الإدارة توافق تقدر تفعّل البصمة');return;}
+ var go=function(){
+  var code=newCode();
+  sha(code).then(function(h){
+   if(!h){toast('مش قادر أفعّل القفل');return;}
+   window.gvLock.setCode(h);window.gvLock.setOn(true);syncRow();
+   codeModal(code);
+   try{localStorage.setItem('gv_lock_ts',String(Date.now()));}catch(e){}
+  });
+ };
+ var needEnroll=!hasPk();
+ if(!needEnroll){go();return;}
+ if(!t.bioAvail||!t.bioEnroll){toast('البصمة مش متاحة على الجهاز ده');return;}
+ t.bioAvail().then(function(ok){
+  if(!ok){toast('البصمة مش متاحة على الجهاز ده');return;}
+  t.bioEnroll().then(go).catch(function(){toast('مش قادر أفعّل البصمة على الجهاز ده');});
+ });
+}
+function syncRow(){
+ var b=document.getElementById('gvlkToggle'),s=document.getElementById('gvlkState');
+ if(!b)return;
+ var v=verified();
+ if(on()){b.textContent='🔒 القفل شغال — بصمتك بس اللي تفتح';b.disabled=false;if(s)s.textContent='التطبيق بيفتح ببصمة صباعك بس';}
+ else if(v){b.textContent='🔒 القفل متوقف — فعّله';b.disabled=false;if(s)s.textContent='فعّله مرة واحدة، وبعدها بصمتك بس اللي تفتح التطبيق';}
+ else{b.textContent='🔒 بصمة صباعك (بعد التسجيل والموافقة)';b.disabled=true;if(s)s.textContent='سجّل بياناتك واستنى موافقة الإدارة الأول';}
+}
+function disableLock(){
+ var t=T();
+ var done=function(){window.gvLock.setOn(false);window.gvLock.setCode(null);syncRow();toast('اتلغى القفل');};
+ if(!hasPk()){done();return;}
+ t.bioUnlock&&t.bioUnlock().then(function(ok){if(ok)done();else{
+  var c=prompt('اكتب كود الاسترجاع لإلغاء القفل:');
+  if(!c)return;
+  sha(c.replace(/[^0-9]/g,'')).then(function(h){if(h&&h===window.gvLock.code())done();else toast('الكود غلط');});
+ }}).catch(function(){});
+}
+function wire(){
+ css();
+ var sheet=document.querySelector('#moreov .msheet');
+ if(!sheet||document.getElementById('gvlkToggle'))return;
+ var ver=sheet.querySelector('#mver');
+ var box=document.createElement('div');box.id='gvSecRow';
+ box.innerHTML='<div class="mt">الأمان</div>'
+  +'<button class="mb" id="gvlkToggle">🔒 اقفل التطبيق ببصمة صباعك</button>'
+  +'<div id="gvlkState" style="font-size:11.5px;color:#7a7a80;text-align:center;margin:-2px 0 6px">سجّل بياناتك واستنى موافقة الإدارة الأول</div>';
+ if(ver)sheet.insertBefore(box,ver);else sheet.appendChild(box);
+ document.getElementById('gvlkToggle').onclick=function(){
+  if(!on()){enableLock();return;}
+  var act=prompt('القفل مفعّل.\nاكتب: قفل (يقفل التطبيق دلوقتي) — أو الغاء (يلغي القفل) — أو كود (كود استرجاع جديد)','');
+  act=(act||'').trim();
+  if(act==='قفل'){showLock();}
+  else if(act==='الغاء'||act==='إلغاء'){disableLock();}
+  else if(act==='كود'){var c=newCode();sha(c).then(function(h){window.gvLock.setCode(h);codeModal(c);});}
+ };
+ syncRow();
+ setInterval(syncRow,1200);
+ document.addEventListener('click',function(){setTimeout(syncRow,60);},true);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(wire,60);});
+else setTimeout(wire,60);
+})();
+</script>
+
 </body>
 </html>
