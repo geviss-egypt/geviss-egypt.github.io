@@ -582,6 +582,24 @@ body.dark .waconf .wc-share,body.dark .waconf .wc-skip{background:#232837!import
 .accb{display:none;padding:0 0 6px}
 .accrow.open .accb{display:block}
 .accsub{font-size:11px;font-weight:800;color:#B12704;background:#fbf1ee;padding:5px 12px;margin:0}
+/* v48 — صفوف الأقسام تبان أزرار واضحة: خلفية مميزة + سهم في دايرة متحرك + اضغط هنا */
+.accw{padding-bottom:6px}
+.accrow{margin:8px 8px 0;border:1px solid #f4dbd0;border-radius:13px;background:#fff6f1;box-shadow:0 1px 3px rgba(177,39,4,.06);transition:background .18s,box-shadow .18s}
+.accrow:last-child{margin-bottom:8px;border-bottom:1px solid #f4dbd0}
+.acch{padding:10px 11px;gap:7px;-webkit-tap-highlight-color:transparent}
+.acch:active{background:#fdeade}
+.accn{font-size:14px;line-height:1.35}
+.accc{font-size:10.5px;color:#8a8a8e;font-weight:700;margin-inline-start:2px;white-space:nowrap}
+.acccue{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;margin-inline-start:auto;margin-inline-end:7px;font-size:11px;font-weight:800;line-height:1.45;color:#B12704;background:#fff;border:1px solid #f3c8b7;border-radius:999px;padding:5px 14px;white-space:nowrap;box-shadow:0 1px 2px rgba(177,39,4,.1);animation:cuepulse 2.6s ease-in-out infinite}
+.accbtn{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:linear-gradient(180deg,#c93a16,#9c2205);box-shadow:0 2px 5px rgba(177,39,4,.3);animation:accnudge 2.6s ease-in-out infinite}
+.accch{margin-inline-start:0;transition:transform .25s}
+.accrow.open{background:#fff;box-shadow:0 2px 9px rgba(177,39,4,.13)}
+.accrow.open .acch{background:#fdf3ee}
+.accrow.open .accbtn{animation:none}
+.accrow.open .acccue{display:none}
+@keyframes accnudge{0%,60%,100%{transform:translateY(0)}70%{transform:translateY(3px)}82%{transform:translateY(0)}}
+@keyframes cuepulse{0%,100%{box-shadow:0 0 0 0 rgba(177,39,4,.15)}55%{box-shadow:0 0 0 4px rgba(177,39,4,0)}}
+@media (prefers-reduced-motion:reduce){.accbtn,.acccue{animation:none}}
 .irow{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px dashed #f0f0f2}
 .irow:last-child{border-bottom:0}
 .irm{min-width:0;flex:1}
@@ -612,6 +630,11 @@ body.dark .accq{border-color:#202632;color:#e8ecf5}
 body.dark .accrow{border-color:#202632}
 body.dark .accrow.open .acch{background:#1a2338}
 body.dark .accsub{background:#1a2338}
+body.dark .accrow{background:#18213a;border-color:#26314f;box-shadow:none}
+body.dark .accrow:last-child{border-color:#26314f}
+body.dark .accrow.open{background:#131b30;box-shadow:none}
+body.dark .acch:active{background:#22304d}
+body.dark .acccue{background:#2a1a16;border-color:#5a2a1c;color:#ffb199}
 body.dark .shipbox{background:#0f1117;border-color:#26314f}
 body.dark .shipopt{background:#131b30;border-color:#26314f;color:#e8ecf5}
 </style>
@@ -753,7 +776,7 @@ body.dark #rwcard.rwsticky{background:#131b30}
 <header>
 <div class="hrow2">
 <div class="avatar"><img class="logo" src="img/geviss-web-logo.png" alt="GEVISS"></div>
-<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 47</div></div></div>
+<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 48</div></div></div>
 <button id="qBtn" type="button" aria-label="بحث" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
@@ -762,7 +785,7 @@ body.dark #rwcard.rwsticky{background:#131b30}
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 47</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 48</div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -779,7 +802,7 @@ body.dark #rwcard.rwsticky{background:#131b30}
 <button class="mb" id="moreOrders">سجل الطلبات</button>
 <button class="mb" id="moreWelcome">شاشة الترحيب (معاينة)</button>
 <button class="mb" id="admLink" type="button" style="display:flex;align-items:center;justify-content:center;gap:8px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>الإدارة</span></button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 47</div>
+<div class="mver" id="mver">جيفز مصر — الإصدار 48</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -1160,7 +1183,7 @@ function accWrap(){
   const items=ITEMS.map((it,i)=>({it,i})).filter(x=>!x.it.off&&pathOf(x.it)[0]===m);
   if(!items.length)return;
   const subs=[...new Set(items.map(x=>pathOf(x.it)[1]).filter(Boolean))];
-  h+=`<div class="accrow${accOpen.has(si)?" open":""}" data-acc="${si}"><div class="acch"><span class="accn">${esc(m)}</span><span class="accc">${items.length} صنف</span><svg class="accch" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9aa0aa" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div><div class="accb">`;
+  h+=`<div class="accrow${accOpen.has(si)?" open":""}" data-acc="${si}"><div class="acch"><span class="accn">${esc(m)}</span><span class="accc">${items.length} صنف</span><span class="acccue">اضغط هنا</span><span class="accbtn"><svg class="accch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div><div class="accb">`;
   const srt=a=>a.sort((x,y)=>(sizeKey(x.it)-sizeKey(y.it))||(x.i-y.i));
   if(subs.length>1){
    subs.forEach(sb=>{h+=`<div class="accsub">${esc(sb)}</div>`+famBlock(items.filter(x=>pathOf(x.it)[1]===sb));});
