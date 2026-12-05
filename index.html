@@ -844,7 +844,7 @@ body.dark #gvacc .ab.danger{background:#121c30;color:#ff9a8a;border-color:#4a253
 <header>
 <div class="hrow2">
 <div class="avatar"><img class="logo" src="img/geviss-web-logo.png" alt="GEVISS"></div>
-<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 57</div></div></div>
+<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 58</div></div></div>
 <button id="qBtn" type="button" aria-label="بحث" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
@@ -853,7 +853,7 @@ body.dark #gvacc .ab.danger{background:#121c30;color:#ff9a8a;border-color:#4a253
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 57</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 58</div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -869,7 +869,7 @@ body.dark #gvacc .ab.danger{background:#121c30;color:#ff9a8a;border-color:#4a253
 <div class="mrow"><input id="trIn" placeholder="الصق لينك تتبع الطلب هنا"><button id="trGo">تتبّع</button></div>
 <button class="mb" id="moreOrders">سجل الطلبات</button>
 <button class="mb" id="admLink" type="button" style="display:flex;align-items:center;justify-content:center;gap:8px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>الإدارة</span></button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 57</div>
+<div class="mver" id="mver">جيفز مصر — الإصدار 58</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -1128,8 +1128,10 @@ async function refreshMyOrders(){
  ords.forEach(o=>{
   if(!o.uid)return;
   const h=by[o.uid];
-  if(h){if(!o.synced){o.synced=true;changed=true;}if(o.status!==h.status){o.status=h.status;changed=true;}if(o.gone){delete o.gone;changed=true;}}
-  else if(o.synced&&!o.gone&&normStatus(o.status)!==ST_CANCEL){o.gone=true;o.goneAt=Date.now();changed=true;}
+  if(h){if(!o.synced){o.synced=true;changed=true;}if(o.miss){o.miss=0;changed=true;}if(o.status!==h.status){o.status=h.status;changed=true;}if(o.gone){delete o.gone;changed=true;}}
+  else if(o.gone){}
+  else if(normStatus(o.status)===ST_CANCEL){o.gone=true;o.goneAt=Date.now();changed=true;}
+  else{o.miss=(o.miss||0)+1;if(o.miss>=3&&o.synced){o.synced=false;o.pendingSync=true;changed=true;}}
  });
  if(changed)saveOrders(ords);
  return changed;
@@ -1380,7 +1382,7 @@ function renderOrdersList(g,onlyPend){
   d.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><div style="font-weight:800;font-size:13px;color:#8a8a8e">طلب #${orderNo(o)}</div><div style="display:flex;align-items:center;gap:6px">${statusChip(o.status,o.legacy)}<button data-del="${o.id}" title="حذف من سجلي" style="border:0;background:#f1f1f2;color:#8a8a8e;border-radius:8px;padding:3px 9px;font-size:13px;font-weight:800;font-family:inherit;cursor:pointer">✕</button></div></div>
    <div class="name" style="height:auto;font-size:15px">${esc(o.cust&&o.cust.name||'بدون اسم')}</div>
    <div class="code">${dt.toLocaleDateString('ar-EG-u-nu-latn')} ${dt.toLocaleTimeString('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit'})}</div>
-   <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><div class="carton">${o.lines.length} صنف — ${o.pcs} قطعة${o.shared?'':' — لم تتم المشاركة'}</div><div class="price" style="white-space:nowrap">${fmt(o.net)} ج</div></div>
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><div class="carton">${o.lines.length} صنف — ${o.pcs} قطعة${o.shared?'':' — لسه ما اتبعتش للإدارة'}${o.synced||o.legacy?'':' — مش متزامن'}</div><div class="price" style="white-space:nowrap">${fmt(o.net)} ج</div></div>
    ${o.legacy?'<div class="code" style="color:#b45309;font-weight:800">طلب قديم — مش متسجل على السيرفر، مفيش متابعة لحالته</div>':stepperHTML(o.status)}`;
   d.onclick=()=>{view={page:'od',id:o.id};renderGrid();window.scrollTo(0,0);};
   const db=d.querySelector('[data-del]');
@@ -2045,10 +2047,14 @@ function validateCust(){
  });
  return miss.length?miss.join('، '):null;
 }
+const FORM_KEY='gv_form';
+function formStore(){try{return JSON.parse(localStorage.getItem(FORM_KEY)||'{}');}catch(e){return {};}}
 CUST_IDS.forEach(id=>{
  const el=document.getElementById(id);
- try{el.value=JSON.parse(localStorage.getItem('gv_cust')||'{}')[id]||'';}catch(e){}
- el.addEventListener('input',()=>{el.classList.remove('bad');const o={};CUST_IDS.forEach(k=>o[k]=gv(k));localStorage.setItem('gv_cust',JSON.stringify(o));});
+ const _f=formStore();let _c={};try{_c=JSON.parse(localStorage.getItem('gv_cust')||'{}')||{};}catch(e){_c={};}
+ const _def={cName:_c.name||'',cPhone:_c.phone||'',cAddr:_c.street||'',cPhone2:''};
+ el.value=(typeof _f[id]==='string'&&_f[id])?_f[id]:(_def[id]||'');
+ el.addEventListener('input',()=>{el.classList.remove('bad');const o=formStore();CUST_IDS.forEach(k=>o[k]=gv(k));try{localStorage.setItem(FORM_KEY,JSON.stringify(o));}catch(e){}});
 });
 
 // ===== lightbox =====
@@ -2795,7 +2801,7 @@ renderGrid();renderBar();
 /* v55: تحديث إجباري — لو على السيرفر إصدار أحدث من اللي شغال، نمسح الكاش ونعيد التحميل مرة واحدة */
 (function(){
  if(!('serviceWorker' in navigator))return;
- var BUILD=57, FLAG='gv_updated_'+BUILD, reloaded=false;
+ var BUILD=58, FLAG='gv_updated_'+BUILD, reloaded=false;
  navigator.serviceWorker.addEventListener('controllerchange',function(){
   if(reloaded)return;reloaded=true;
   try{sessionStorage.removeItem(FLAG);}catch(e){}
@@ -2928,9 +2934,10 @@ async function openTrack(){
 // ===== الصفحة الرئيسية الجديدة: ترويسة + شريط سفلي + وضع ليلي =====
 function updateHeader(t){
  t=t||totals();
- let nm='';try{nm=(JSON.parse(localStorage.getItem('gv_cust')||'{}').cName||'').trim();}catch(e){}
+ let nm='';try{const _f=JSON.parse(localStorage.getItem('gv_form')||'{}');const _c=JSON.parse(localStorage.getItem('gv_cust')||'{}');nm=((_f.cName||'').trim()||(_c.name||'').trim());}catch(e){}
  const gn=document.getElementById('greetName');if(gn)gn.textContent=gvGN(nm?('أهلاً، '+nm.split(/\s+/)[0]):'أهلاً بيك');
  const gs=document.getElementById('greetSub');if(gs)gs.textContent=t.cnt?('في السلة '+t.cnt+' صنف'):'ابدأ طلبك من الأقسام';
+ try{if(!localStorage.getItem('gv_fphint')&&document.getElementById('fpBtn')&&!hasPk()){localStorage.setItem('gv_fphint','1');setTimeout(function(){try{toast('دوس على أيقونة البصمة في الأعلى عشان تدخل ببصمتك بعد كده');}catch(e){}},1400);}}catch(e){}
  const pb=document.getElementById('pendBadge');if(pb){const n=loadOrders().filter(o=>!o.synced&&!o.legacy&&!o.gone).length;pb.textContent=n;pb.style.display=n?'flex':'none';}
 }
 function setNav(){
@@ -3546,7 +3553,7 @@ function show(mode){
  css();build();MODE=mode||'login';
  var a=acct(),c=cust();
  var title=el('gvlgTitle'),sub=el('gvlgSub'),u=el('gvlgUser'),p1=el('gvlgPass'),p2=el('gvlgPass2'),go=el('gvlgGo'),bioB=el('gvlgBio'),hint=el('gvlgHint');
- err('');p1.value='';p2.value='';
+ err('');p1.value='';p2.value='';var _sg=el('gvlgSignup');if(_sg)_sg.classList.toggle('hide',MODE==='change');
  if(MODE==='bio'){
   title.textContent='افتح ببصمتك';sub.textContent='دوس على زرار البصمة، أو اكتب الباسورد لو البصمة مش شغالة';
   u.classList.remove('hide');u.value=(a&&a.u)||'';p2.classList.add('hide');go.textContent='دخول';
@@ -3670,7 +3677,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.addEventListener('pageshow',function(){gate();});
 window.gvLogin={show:show,hide:hide,gate:gate};
 var FPI='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path d="M12 3.6a8.4 8.4 0 0 1 8.4 8.4c0 2.5-.5 4.9-1.3 7"/><path d="M3.6 12A8.4 8.4 0 0 1 12 3.6"/><path d="M12 7.1a4.9 4.9 0 0 1 4.9 4.9c0 2.9-.5 5.5-1.5 7.7"/><path d="M7.1 12A4.9 4.9 0 0 1 12 7.1"/><path d="M12 10.6a1.4 1.4 0 0 1 1.4 1.4c0 2.6-.4 4.8-1.2 6.7"/><path d="M8.1 16.2c.3-1.3.4-2.7.4-4.2"/><path d="M10.1 18.6c.4-1.5.6-3.1.6-4.8"/></svg>';
-function fpPaint(){var fb=el('fpBtn');if(!fb)return;var on=hasPk();fb.classList.toggle('on',on);
+function fpPaint(){var fb=el('fpBtn');if(!fb)return;var on=hasPk();fb.classList.toggle('on',on);fb.setAttribute('aria-label',on?'الدخول بالبصمة مفعّل — اضغط عشان توقفه':'تفعيل الدخول بالبصمة');fb.setAttribute('title',on?'الدخول بالبصمة مفعّل':'تفعيل الدخول بالبصمة');
  fb.setAttribute('aria-label',on?'الدخول بالبصمة شغال':'فعّل الدخول بالبصمة');
  fb.setAttribute('title',on?'الدخول بالبصمة شغال — اضغط مرتين عشان توقفه':'فعّل الدخول بالبصمة');}
 var fpPend=0,fpTimer=null;
@@ -3686,7 +3693,7 @@ function fpInit(){
   grp.appendChild(qb);
  }
  if(gvPhone()){
-  var fb=document.createElement('button');fb.id='fpBtn';fb.type='button';fb.innerHTML=FPI;
+  var fb=document.createElement('button');fb.id='fpBtn';fb.type='button';fb.innerHTML=FPI;fb.setAttribute('title','تفعيل الدخول بالبصمة');fb.setAttribute('aria-label','تفعيل الدخول بالبصمة');
   grp.appendChild(fb);
  }
  var ib=document.createElement('button');ib.id='instBtn';ib.type='button';
