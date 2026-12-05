@@ -743,6 +743,52 @@ body.dark #grid .iincart{background:#12301f;color:#5ee08f}
 #rwcard.rwsticky .rwdist{margin-top:0;font-size:10px}
 @media (max-width:340px){#rwcard.rwsticky{padding:7px 11px 5px}#rwcard.rwsticky .rws{display:none}#rwcard.rwsticky .rwtrack{height:40px;margin-top:1px}#rwcard.rwsticky .rwroad{top:22px}#rwcard.rwsticky .rwchest{top:7px}#rwcard.rwsticky .rwcarton{top:6px}}
 body.dark #rwcard.rwsticky{background:#131b30}
+
+/* ===== v53: تباعد الهيدر — منع تداخل زرار البصمة مع شارة «حسابي» ===== */
+.hrow2{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:nowrap!important}
+.hrow2 .greet{flex:1 1 auto!important;min-width:0!important;overflow:hidden!important}
+.hrow2 .gsrow{min-width:0!important;overflow:hidden!important}
+.hrow2 .gsrow .gs{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+#regChip{flex:0 0 auto!important;margin:0!important;white-space:nowrap!important}
+#fpBtn{flex:0 0 auto!important;margin:0!important;width:38px!important;height:38px!important;border-radius:12px!important;padding:0!important}
+#qBtn,#themeBtn{flex:0 0 auto!important}
+@media (max-width:400px){
+ .hrow2{gap:6px!important}
+ .hrow2 .avatar{width:48px!important;height:36px!important;border-radius:11px!important}
+ .hrow2 .avatar .logo{padding:5px 6px!important}
+ #qBtn,#themeBtn,#fpBtn{width:34px!important;height:34px!important;border-radius:11px!important}
+ #qBtn svg{width:18px!important;height:18px!important}
+ #themeBtn{font-size:15px!important}
+ #fpBtn svg{width:21px!important;height:21px!important}
+ #regChip{font-size:10.5px!important;padding:3px 7px!important}
+ .gh{font-size:15.5px!important}
+ .hrow2 .gsrow .gs{display:none!important}
+ .gsrow #verTop{font-size:10px!important}
+}
+
+/* ===== v53: صفحة حسابي ===== */
+#gvacc{position:fixed;inset:0;z-index:82;background:#f4f4f5;display:none;flex-direction:column;overflow:auto}
+#gvacc.on{display:flex}
+#gvacc .ah{background:#231f20;color:#fff;padding:14px;display:flex;align-items:center;gap:10px}
+#gvacc .ah b{font-size:16px;font-weight:800}
+#gvacc .ax{background:transparent;border:0;color:#fff;font-size:18px;font-weight:800;margin-inline-start:auto;cursor:pointer;padding:4px 6px}
+#gvacc .aw{padding:14px;max-width:460px;margin:0 auto;width:100%}
+#gvacc .ac{background:#fff;border-radius:16px;padding:4px 14px;box-shadow:0 4px 16px rgba(0,0,0,.07);margin-bottom:12px}
+#gvacc .ar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #eee;font-size:13.5px;line-height:1.6}
+#gvacc .ar:last-child{border-bottom:0}
+#gvacc .ar b{font-weight:800;color:#231f20;flex:0 0 auto}
+#gvacc .ar span{color:#5f5f66;text-align:left;overflow:hidden;text-overflow:ellipsis}
+#gvacc .ab{width:100%;padding:13px;border:0;border-radius:12px;background:#f1f1f2;color:#231f20;font-family:inherit;font-size:14.5px;font-weight:800;margin-bottom:8px;cursor:pointer}
+#gvacc .ab.red{background:#B12704;color:#fff}
+#gvacc .ab.danger{background:#fff;color:#c62828;border:1.5px solid #f0c4c4}
+#gvacc .anote{font-size:11px;color:#8a8a8e;line-height:1.7;text-align:center;padding:2px 6px 22px}
+body.dark #gvacc{background:#0b1220}
+body.dark #gvacc .ac{background:#121c30}
+body.dark #gvacc .ar{border-color:#22304d;color:#e8ecf5}
+body.dark #gvacc .ar b{color:#fff}
+body.dark #gvacc .ar span{color:#a9b6cf}
+body.dark #gvacc .ab{background:#18223c;color:#e8ecf5}
+body.dark #gvacc .ab.danger{background:#121c30;color:#ff9a8a;border-color:#4a2530}
 </style>
 </head>
 <body>
@@ -757,9 +803,9 @@ body.dark #rwcard.rwsticky{background:#131b30}
    <input class="gf" id="gName" placeholder="اسم المحل / الاسم" autocomplete="organization">
    <input class="gf" id="gPhone" placeholder="رقم الموبايل" inputmode="tel" autocomplete="tel">
    <select class="gf" id="gGov" autocomplete="address-level1"><option value="">المحافظة</option><option value="القاهرة">القاهرة</option><option value="الجيزة">الجيزة</option><option value="الإسكندرية">الإسكندرية</option><option value="الدقهلية">الدقهلية</option><option value="البحر الأحمر">البحر الأحمر</option><option value="البحيرة">البحيرة</option><option value="الفيوم">الفيوم</option><option value="الغربية">الغربية</option><option value="الإسماعيلية">الإسماعيلية</option><option value="المنوفية">المنوفية</option><option value="المنيا">المنيا</option><option value="القليوبية">القليوبية</option><option value="الوادي الجديد">الوادي الجديد</option><option value="السويس">السويس</option><option value="أسوان">أسوان</option><option value="أسيوط">أسيوط</option><option value="بني سويف">بني سويف</option><option value="بورسعيد">بورسعيد</option><option value="دمياط">دمياط</option><option value="الشرقية">الشرقية</option><option value="جنوب سيناء">جنوب سيناء</option><option value="كفر الشيخ">كفر الشيخ</option><option value="مطروح">مطروح</option><option value="الأقصر">الأقصر</option><option value="قنا">قنا</option><option value="شمال سيناء">شمال سيناء</option><option value="سوهاج">سوهاج</option></select>
-   <input class="gf" id="gCity" placeholder="المدينة / المركز" autocomplete="address-level2">
-   <input class="gf" id="gArea" placeholder="المنطقة / القرية">
-   <input class="gf" id="gStreet" placeholder="الشارع ورقم العمارة / علامة مميزة (اختياري)">
+   <select class="gf" id="gCity" autocomplete="address-level2"><option value="">اختار المحافظة الأول</option></select>
+   <input class="gf" id="gCityTxt" placeholder="اكتب المدينة / المركز" style="display:none">
+   <input class="gf" id="gStreet" placeholder="العنوان (الشارع ورقم العمارة / علامة مميزة)">
    <input class="gf" id="gUser" type="text" placeholder="اسم المستخدم (حروف أو أرقام)" autocomplete="username">
 <input class="gf" id="gPass" type="password" placeholder="الباسورد (٦ حروف/أرقام على الأقل)" autocomplete="new-password">
 <button class="gbtn" id="gGo">تسجيل</button>
@@ -778,7 +824,7 @@ body.dark #rwcard.rwsticky{background:#131b30}
 <header>
 <div class="hrow2">
 <div class="avatar"><img class="logo" src="img/geviss-web-logo.png" alt="GEVISS"></div>
-<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 52</div></div></div>
+<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 53</div></div></div>
 <button id="qBtn" type="button" aria-label="بحث" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
@@ -787,7 +833,7 @@ body.dark #rwcard.rwsticky{background:#131b30}
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 52</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 53</div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -803,7 +849,7 @@ body.dark #rwcard.rwsticky{background:#131b30}
 <div class="mrow"><input id="trIn" placeholder="الصق لينك تتبع الطلب هنا"><button id="trGo">تتبّع</button></div>
 <button class="mb" id="moreOrders">سجل الطلبات</button>
 <button class="mb" id="admLink" type="button" style="display:flex;align-items:center;justify-content:center;gap:8px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>الإدارة</span></button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 52</div>
+<div class="mver" id="mver">جيفز مصر — الإصدار 53</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -921,8 +967,8 @@ async function fetchPoints(){
   const r=await fetch(SUPA_URL+'/rest/v1/rpc/order_status_by_phone',{method:'POST',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+SUPA_ANON,'Content-Type':'application/json'},body:JSON.stringify({p_phone:CUST.phone})});
   const rows=await r.json();
   if(!Array.isArray(rows))return;
-  let t=0;rows.forEach(x=>{t+=Number(x.net)||0;});
-  savePts(t,rows.length);updateRewards();
+  let t=0,n=0;rows.forEach(x=>{var st=String((x&&x.status)||'');if(/ملغي|ملغى|رفض|cancel|reject|void|مسترجع/i.test(st))return;t+=Number(x.net)||0;n++;});
+  savePts(t,n);updateRewards();
  }catch(e){}
 }
 async function phoneHasOrders(ph){
@@ -935,6 +981,10 @@ async function phoneHasOrders(ph){
 const LOCK_SVG='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#9a9a9e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11"/></svg>';
 const CHEST_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:auto"><rect x="3.5" y="9.5" width="17" height="10" rx="2"/><path d="M3.5 13.5h17"/><path d="M12 9.5v10"/><path d="M12 9.5c-2.6 0-4-1.1-4-2.6S9.4 4.5 12 4.5s4 1 4 2.4-1.4 2.6-4 2.6z"/></svg>';
 const CARTON_SVG='<svg viewBox="0 0 24 24" fill="none" style="width:100%;height:auto"><path d="M3.2 8.2 12 4l8.8 4.2v8.6L12 21 3.2 16.8z" fill="#e8a33d" stroke="#b97f22" stroke-width="1.2" stroke-linejoin="round"/><path d="M3.2 8.2 12 12.4l8.8-4.2" stroke="#b97f22" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 12.4V21" stroke="#b97f22" stroke-width="1.2"/><path d="M7.6 6.1 16.4 10.3" stroke="#b97f22" stroke-width="1.2"/></svg>';
+function sess(){try{return sessionStorage.getItem('gv_sess')==='1';}catch(e){return false;}}
+function sessOn(){try{sessionStorage.setItem('gv_sess','1');}catch(e){}}
+function sessOff(){try{sessionStorage.removeItem('gv_sess');}catch(e){}}
+function gvGN(txt){try{var gn=document.getElementById('greetName');if(!gn)return txt;var t=String(txt==null?'':txt);if(innerWidth<=400&&/^أهلاً/.test(t)){var r0=t.replace(/^أهلاً[،,]?\s*/,'').trim();if(r0&&r0!=='بيك')t=r0;}gn.textContent=t;return t;}catch(e){return txt;}}
 function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 const cart=JSON.parse(localStorage.getItem('gv_cart')||'{}');
 for(const k in cart){if(typeof cart[k]==='number')cart[k]={q:cart[k],u:'p'};}
@@ -2806,7 +2856,7 @@ async function openTrack(){
 function updateHeader(t){
  t=t||totals();
  let nm='';try{nm=(JSON.parse(localStorage.getItem('gv_cust')||'{}').cName||'').trim();}catch(e){}
- const gn=document.getElementById('greetName');if(gn)gn.textContent=nm?('أهلاً، '+nm.split(/\s+/)[0]):'أهلاً بيك';
+ const gn=document.getElementById('greetName');if(gn)gn.textContent=gvGN(nm?('أهلاً، '+nm.split(/\s+/)[0]):'أهلاً بيك');
  const gs=document.getElementById('greetSub');if(gs)gs.textContent=t.cnt?('في السلة '+t.cnt+' صنف'):'ابدأ طلبك من الأقسام';
  const pb=document.getElementById('pendBadge');if(pb){const n=loadOrders().filter(o=>!o.synced&&!o.legacy&&!o.gone).length;pb.textContent=n;pb.style.display=n?'flex':'none';}
 }
@@ -2883,19 +2933,74 @@ async function phoneIsBlocked(p){
  if(!(window.crypto&&window.crypto.subtle))return false;
  try{return hs.indexOf(await sha256Hex(n))>=0;}catch(e){return false;}
 }
+const GOVCITY={
+'القاهرة':['مدينة نصر','المعادي','مصر الجديدة','حلوان','شبرا','الزمالك','وسط البلد','التجمع الخامس','المقطم','عين شمس','المرج','السلام','الوايلي','بولاق','السيدة زينب','مصر القديمة','التبين','طرة','الخصوص','الأميرية','الزيتون','حدائق القبة','المطرية','العباسية','منشية ناصر'],
+'الجيزة':['الجيزة','الدقي','العجوزة','إمبابة','الوراق','بولاق الدكرور','الهرم','فيصل','العمرانية','الحوامدية','البدرشين','الصف','أطفيح','العياط','الواحات البحرية','أوسيم','كرداسة','منشأة القناطر','6 أكتوبر','الشيخ زايد'],
+'الإسكندرية':['المنتزه','شرق','وسط','غرب','الجمرك','العطارين','المحرمية','العامرية','كرموز','الدخيلة','الأنفوشي','سيدي جابر','سموحة','المعمورة','أبو قير','برج العرب'],
+'الدقهلية':['المنصورة','طلخا','ميت غمر','أجا','السنبلاوين','دكرنس','بلقاس','شربين','منية النصر','المطرية','الجمالية','بني عبيد','ميت سلسيل','جمصة','نبروه','المنزلة','تمي الأمديد'],
+'البحر الأحمر':['الغردقة','سفاجا','القصير','مرسى علم','رأس غارب','الشلاتين','حلايب'],
+'البحيرة':['دمنهور','كفر الدوار','رشيد','إيتاي البارود','أبو حمص','الدلنجات','المحمودية','الرحمانية','شبراخيت','كوم حمادة','بدر','وادي النطرون','حوش عيسى','أبو المطامير','النوبارية'],
+'الفيوم':['الفيوم','سنورس','إطسا','طامية','أبشواي','يوسف الصديق'],
+'الغربية':['طنطا','المحلة الكبرى','كفر الزيات','زفتى','السنطة','بسيون','قطور','سمنود'],
+'الإسماعيلية':['الإسماعيلية','فايد','القنطرة شرق','القنطرة غرب','التل الكبير','أبو صوير'],
+'المنوفية':['شبين الكوم','تلا','قويسنا','الباجور','أشمون','منوف','السادات','الشهداء','بركة السبع','سرس الليان'],
+'المنيا':['المنيا','ملوي','سمالوط','بني مزار','مطاي','أبو قرقاص','دير مواس','العدوة','مغاغة'],
+'القليوبية':['بنها','شبرا الخيمة','القناطر الخيرية','قليوب','طوخ','الخانكة','كفر شكر','شبين القناطر','العبور'],
+'الوادي الجديد':['الخارجة','الداخلة','الفرافرة','باريس','بلاط'],
+'السويس':['السويس','الأربعين','عتاقة','الجناين','فيصل'],
+'أسوان':['أسوان','كوم أمبو','إدفو','دراو','نصر النوبة','أبو سمبل'],
+'أسيوط':['أسيوط','ديروط','القوصية','أبنوب','منفلوط','أبو تيج','الغنايم','ساحل سليم','البداري','صدفا','الفتح'],
+'بني سويف':['بني سويف','الواسطى','ناصر','إهناسيا','ببا','سمسطا','الفشن'],
+'بورسعيد':['بورسعيد','بورفؤاد','الزهور','الشرق','المناخ','العرب','الجنوب'],
+'دمياط':['دمياط','دمياط الجديدة','فارسكور','كفر سعد','الزرقا','رأس البر','كفر البطيخ','الروضة'],
+'الشرقية':['الزقازيق','بلبيس','أبو حماد','منيا القمح','أبو كبير','ههيا','ديرب نجم','فاقوس','الإبراهيمية','كفر صقر','أولاد صقر','صان الحجر','الحسينية','مشتول السوق','القرين','العاشر من رمضان'],
+'جنوب سيناء':['الطور','شرم الشيخ','دهب','نويبع','سانت كاترين','أبو رديس','أبو زنيمة','رأس سدر'],
+'كفر الشيخ':['كفر الشيخ','دسوق','فوه','مطوبس','بيلا','الرياض','سيدي سالم','قلين','الحامول','بلطيم'],
+'شمال سيناء':['العريش','الشيخ زويد','رفح','بئر العبد','الحسنة','نخل'],
+'سوهاج':['سوهاج','أخميم','المراغة','المنشاة','جرجا','طهطا','جهينة','ساقلته','دار السلام','العسيرات','طما'],
+'مطروح':['مرسى مطروح','الحمام','العلمين','الضبعة','سيوة','السلوم','النجيلة','براني'],
+'الأقصر':['الأقصر','إسنا','أرمنت','البياضية','القرنة','الطود','الزينية'],
+'قنا':['قنا','نجع حمادي','دشنا','الوقف','قفط','قوص','أبو تشت','فرشوط','نقادة']
+};
+function fillCities(gov){
+ var sel=document.getElementById('gCity'),txt=document.getElementById('gCityTxt');
+ if(!sel)return;
+ var list=(GOVCITY[gov]||[]).slice();
+ var html='<option value="">'+(gov?(list.length?'اختار المدينة / المركز':'اكتب المدينة / المركز'):'اختار المحافظة الأول')+'</option>';
+ for(var i=0;i<list.length;i++)html+='<option value="'+list[i]+'">'+list[i]+'</option>';
+ if(gov)html+='<option value="__other">أخرى (اكتبها)</option>';
+ sel.innerHTML=html;
+ if(txt){txt.style.display='none';txt.value='';}
+}
+(function(){
+ var g=document.getElementById('gGov'),c=document.getElementById('gCity'),t=document.getElementById('gCityTxt');
+ if(!g||!c)return;
+ g.addEventListener('change',function(){fillCities(g.value);});
+ c.addEventListener('change',function(){
+  if(!t)return;
+  var other=(c.value==='__other');
+  t.style.display=other?'':'none';
+  if(other)setTimeout(function(){try{t.focus();}catch(e){}},60);
+ });
+ fillCities(g.value||'');
+})();
+
+
 async function doRegister(){
  const nm=(document.getElementById('gName').value||'').trim();
  const ph=arDigits(document.getElementById('gPhone').value||'').replace(/[^0-9]/g,'');
  const gv=(document.getElementById('gGov').value||'').trim();
- const ct=(document.getElementById('gCity').value||'').trim();
- const ar=(document.getElementById('gArea').value||'').trim();
+ const _cs=document.getElementById('gCity');
+ const _ct0=_cs?(_cs.value||'').trim():'';
+ const ct=(_ct0==='__other')?((document.getElementById('gCityTxt').value||'').trim()):_ct0;
+ const ar='';                                        // v52: خانة المنطقة/القرية اتشالت
  const st=(document.getElementById('gStreet').value||'').trim();
  gateErr('');gateOk('');
  if(nm.length<2){gateErr('اكتب اسم المحل أو الاسم');return;}
  if(ph.length<9){gateErr('اكتب رقم موبايل صحيح');return;}
  if(!gv){gateErr('اختار المحافظة');return;}
- if(ct.length<2){gateErr('اكتب المدينة أو المركز');return;}
- if(ar.length<2){gateErr('اكتب المنطقة أو القرية');return;}
+ if(ct.length<2){gateErr('اختار المدينة أو المركز');return;}
+ if(st.length<2){gateErr('اكتب العنوان (الشارع أو علامة مميزة)');return;}
  const _u=(document.getElementById('gUser').value||'').trim();
  const _p=(document.getElementById('gPass').value||'');
  if(_u.length<3){gateErr('اكتب اسم مستخدم ٣ حروف على الأقل');return;}
@@ -2912,11 +3017,12 @@ if(CONFIG.requireApproval){status='pending';try{if((await checkCustomerStatus(ph
  if(status==='blocked'){gateErr('الرقم ده مسجّل عندنا كموزع — تطبيق جيفز للعملاء. لو في مشكلة اتواصل مع الإدارة.');return;}
  try{if(window.gvAuth)await window.gvAuth.makeAccount(_u,_p);}catch(e){}
  setCust({name:nm,phone:ph,gov:gv,city:ct,area:ar,street:st,status:status,ts:Date.now()});
+ try{sessOn();}catch(e){}
  try{const ca=document.getElementById('cAddr');if(ca&&!ca.value.trim())ca.value=[gv,ct,ar,st].filter(Boolean).join(' - ');}catch(e){}
  const rc=document.getElementById('regChip');if(rc)rc.textContent='حسابي';
  if(status==='pending'){sendCustomerRequest({name:nm,phone:ph,gov:gv,city:ct,area:ar,street:st});openGate();return;}
  setVisitorMode(false);
- const gn=document.getElementById('greetName');if(gn)gn.textContent='أهلاً '+nm;
+ const gn=document.getElementById('greetName');if(gn)gn.textContent=gvGN('أهلاً '+nm);
  closeGate();toast('تم التسجيل — الأسعار اتفتحت ✓');
  renderGrid();fetchPoints();
 }
@@ -2938,19 +3044,22 @@ function gv34Init(){
  if(/[?&]t=/.test(location.search))return;              // صفحة تتبع طلب — مش محتاجة تسجيل
  if(!CUST){if(!isVisitorMode()&&!isAdminDevice())openGate();}
  else{
-  if(CUST.name){const gn=document.getElementById('greetName');if(gn)gn.textContent='أهلاً '+CUST.name;}
+  if(CUST.name){const gn=document.getElementById('greetName');if(gn)gn.textContent=gvGN('أهلاً '+CUST.name);}
   if(CUST.status==='pending'&&!isVisitorMode())openGate();
   if(CUST.status==='pending'){startPendPoll();checkCustomerStatus(CUST.phone).then(st=>{if(st==='accepted'){setCust(Object.assign({},CUST,{status:'verified'}));closeGate();syncChip();renderGrid();fetchPoints();try{window.showBioBar&&window.showBioBar();}catch(e){}}});}
   if(custVerified())fetchPoints();
  }
  // زر تسجيل صغير في الهيدر
  try{
-  const row=document.querySelector('.gsrow');
+  const row=document.querySelector('.hrow2')||document.querySelector('.gsrow');
   if(row&&!document.getElementById('regChip')){
    const b=document.createElement('button');b.id='regChip';b.className='gchip';
    b.textContent=custVerified()?'حسابي':'سجّل';
-   b.onclick=()=>{ if(custVerified()){ if(confirm('تحب تمسح بيانات التسجيل من الجهاز؟')){ try{localStorage.removeItem('gv_cust');}catch(e){} location.reload(); } } else openGate(); };
-   row.appendChild(b);
+   b.onclick=()=>{ if(custVerified()){ if(window.gvAcctOpen){gvAcctOpen();} else {openGate();} } else {openGate();} };
+   var fp0=document.getElementById('fpBtn'),qb0=document.getElementById('qBtn');
+   if(fp0&&fp0.parentNode===row){row.insertBefore(b,fp0);}
+   else if(qb0&&qb0.parentNode===row){row.insertBefore(b,qb0);}
+   else{row.appendChild(b);}
   }
  }catch(e){}
 }
@@ -3315,10 +3424,12 @@ function build(){
  +'<button class="b1" id="gvlgGo">دخول</button>'
  +'<button class="b2 hide" id="gvlgBio">'+FPI+'<span>افتح بالبصمة</span></button>'
  +'<div class="err" id="gvlgErr"></div>'
- +'<div class="hint" id="gvlgHint">لو نسيت الباسورد، اكتب لباسورد جديد من شاشة التسجيل بنفس رقمك.</div></div>';
+ +'<div class="hint" id="gvlgHint">لو نسيت الباسورد، اكتب لباسورد جديد من شاشة التسجيل بنفس رقمك.</div>'
+ +'<div class="hint" id="gvlgSignup" style="margin-top:10px">مالكش حساب؟ <b id="gvlgSign" style="color:#F0471C;text-decoration:underline;cursor:pointer;font-size:13px">تسجيل حساب جديد</b></div></div>';
  document.body.appendChild(d);
  el('gvlgGo').onclick=submit;
  el('gvlgBio').onclick=bio;
+ var sg=el('gvlgSign');if(sg)sg.onclick=function(){var d=el('gvlg');if(d)d.classList.remove('on');document.documentElement.style.overflow='';try{openGate();}catch(e){}};
  el('gvlgPass').addEventListener('keydown',function(e){if(e.key==='Enter')submit();});
  el('gvlgPass2').addEventListener('keydown',function(e){if(e.key==='Enter')submit();});
 }
@@ -3363,6 +3474,7 @@ function show(mode){
  }
 }
 function hide(){
+ sessOn();
  var d=el('gvlg');if(d)d.classList.remove('on');fpPend=0;clearTimeout(fpTimer);fpPaint();
  document.documentElement.style.overflow='';
  try{if(window.syncChip)syncChip();if(window.renderGrid)renderGrid();}catch(e){}
@@ -3404,6 +3516,7 @@ function gate(){
    if(!c)return;
    if(c.status==='pending')return;   // لسه مستني موافقة — شاشة الانتظار هي اللي بتظهر
   }
+  if(sess())return;   // v53: الجلسة شغالة — مفيش طرد بعد refresh أو تحديث السو
   show(acct()?'login':'setpass');
  }catch(e){}
 }
@@ -3438,6 +3551,54 @@ function fpInit(){
  };
  fpPaint();
 }
+function gvAddrText(c){try{if(!c)return '—';var a=[];if(c.gov)a.push(c.gov);if(c.city)a.push(c.city);if(c.area)a.push(c.area);if(c.street)a.push(c.street);return a.join(' - ')||'—';}catch(e){return '—';}}
+function acctPaint(){
+ var c=cust(),a=acct();
+ var set=function(id,txt){var e=el(id);if(e)e.textContent=txt;};
+ set('gvaccName',(c&&c.name)||'—');
+ set('gvaccPhone',(c&&c.phone)||'—');
+ set('gvaccUser',(a&&a.u)||'—');
+ set('gvaccAddr',gvAddrText(c));
+ var b=el('gvaccBio');if(b)b.textContent=hasPk()?'الدخول بالبصمة شغال — اضغط عشان توقفه':'تفعيل الدخول بالبصمة';
+}
+function gvAcctOpen(){
+ var d=el('gvacc');
+ if(!d){
+  d=document.createElement('div');d.id='gvacc';document.body.appendChild(d);
+  d.innerHTML='<div class="ah"><b>حسابي</b><button class="ax" id="gvaccX" aria-label="إغلاق">✕</button></div>'
+   +'<div class="aw"><div class="ac">'
+   +'<div class="ar"><b>الاسم</b><span id="gvaccName"></span></div>'
+   +'<div class="ar"><b>الموبايل</b><span id="gvaccPhone" dir="ltr"></span></div>'
+   +'<div class="ar"><b>اسم المستخدم</b><span id="gvaccUser"></span></div>'
+   +'<div class="ar"><b>العنوان</b><span id="gvaccAddr" style="max-width:62%"></span></div>'
+   +'</div>'
+   +'<button class="ab" id="gvaccPw">تغيير الباسورد</button>'
+   +'<button class="ab" id="gvaccU">تغيير اسم المستخدم</button>'
+   +'<button class="ab" id="gvaccBio"></button>'
+   +'<button class="ab red" id="gvaccOut">خروج من الحساب</button>'
+   +'<button class="ab danger" id="gvaccDel">امسح الحساب من الجهاز</button>'
+   +'<div class="anote">مسح الحساب بيشيل بيانات التسجيل من الجهاز ده بس، ومش بيأثر على أي طلبات مسجلة عند الإدارة.</div></div>';
+  el('gvaccX').onclick=function(){d.classList.remove('on');};
+  el('gvaccPw').onclick=function(){d.classList.remove('on');show('change');};
+  el('gvaccU').onclick=function(){d.classList.remove('on');show('changeuser');};
+  el('gvaccBio').onclick=function(){
+   if(hasPk()){if(!confirm('توقف الدخول بالبصمة؟'))return;setv('gv_pk',null);acctPaint();fpPaint();toast('اتوقفت البصمة');return;}
+   var E=T();if(!E.bioEnroll){toast('الجهاز ده مش بيدعم البصمة');return;}
+   var bb=el('gvaccBio');bb.textContent='جاري التفعيل…';
+   E.bioEnroll().then(function(){acctPaint();fpPaint();toast('تم تفعيل البصمة ✓');})
+    .catch(function(){acctPaint();toast('مش قادر أفعّل البصمة على الجهاز ده');});
+  };
+  el('gvaccOut').onclick=function(){d.classList.remove('on');sessOff();show('login');};
+  el('gvaccDel').onclick=function(){
+   if(!confirm('متأكد إنك عايز تمسح بيانات الحساب من الجهاز ده؟ الخطوة دي مش بتترجع.'))return;
+   try{localStorage.removeItem('gv_cust');localStorage.removeItem('gv_acct');localStorage.removeItem('gv_pk');}catch(e){}
+   sessOff();location.reload();
+  };
+ }
+ acctPaint();
+ d.classList.add('on');
+}
+window.gvAcctOpen=gvAcctOpen;
 function wire(){
  var sheet=document.querySelector('#moreov .msheet');
  if(!sheet||el('gvAcctBox'))return;
@@ -3453,7 +3614,7 @@ function wire(){
  if(ver)sheet.insertBefore(box,ver);else sheet.appendChild(box);
  el('gvChg').onclick=function(){show('change');};
  el('gvChgU').onclick=function(){show('changeuser');};
- el('gvOut').onclick=function(){show('login');};
+ el('gvOut').onclick=function(){sessOff();show('login');};
  var bioPend=0,bioTimer=null;
  el('gvBioRow').onclick=function(){
   var b=el('gvBioRow');
