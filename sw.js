@@ -1,4 +1,4 @@
-const C='geviss-v58';
+const C='geviss-v59';
 const A=['./','index.html','manifest.json','logo.png','icon-180.png','icon-192.png','icon-512.png',
 'icon-192-maskable.png','icon-512-maskable.png',
 'fonts/cairo-arabic-400-normal.woff2','fonts/cairo-arabic-700-normal.woff2','fonts/cairo-arabic-800-normal.woff2',

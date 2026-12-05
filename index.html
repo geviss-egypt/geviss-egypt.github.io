@@ -844,7 +844,7 @@ body.dark #gvacc .ab.danger{background:#121c30;color:#ff9a8a;border-color:#4a253
 <header>
 <div class="hrow2">
 <div class="avatar"><img class="logo" src="img/geviss-web-logo.png" alt="GEVISS"></div>
-<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 58</div></div></div>
+<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 59</div></div></div>
 <button id="qBtn" type="button" aria-label="بحث" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
@@ -853,7 +853,7 @@ body.dark #gvacc .ab.danger{background:#121c30;color:#ff9a8a;border-color:#4a253
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 58</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 59</div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -869,7 +869,7 @@ body.dark #gvacc .ab.danger{background:#121c30;color:#ff9a8a;border-color:#4a253
 <div class="mrow"><input id="trIn" placeholder="الصق لينك تتبع الطلب هنا"><button id="trGo">تتبّع</button></div>
 <button class="mb" id="moreOrders">سجل الطلبات</button>
 <button class="mb" id="admLink" type="button" style="display:flex;align-items:center;justify-content:center;gap:8px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>الإدارة</span></button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 58</div>
+<div class="mver" id="mver">جيفز مصر — الإصدار 59</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -1455,7 +1455,7 @@ function orderTextFromRecord(o){
  lines.push('------------------------------');
  lines.push(`إجمالي القطع: ${o.pcs}`);
  lines.push(`الإجمالي قبل الخصم: ${fmt(o.sum)} ج`);
- if(o.discPct>0)lines.push(`الخصم ${o.discPct}%: ${fmt(o.disc)} ج`);
+ if(o.discPct>0)lines.push(`خصم المكافأة ${o.discPct}%: ${fmt(o.disc)} ج`);
  lines.push(`الصافي: ${fmt(o.net)} ج (سعر الجمهور)`);
  return lines.join('\n');
 }
@@ -1480,19 +1480,17 @@ function renderItems(g,filterFn,order){
  });
 }
 // شرائح الخصم التلقائي حسب إجمالي الكراتين في الطلب (القطع بتتحوّل لكراتين بحجم كرتونة كل صنف)
-const DISC_TIERS=[[30,15],[20,10],[10,7],[5,5]]; // [الحد، نسبة الخصم]: الخصم بيبدأ بعد الحد (أكتر من الحد). من 1 لحد 5 كراتين 3%
-function discFor(c){for(const [thr,pc] of DISC_TIERS){if(c>thr)return pc;}return 3;}
-function nextTier(c){const up=[[5,5],[10,7],[20,10],[30,15]];for(const [thr,pc] of up){if(c<=thr)return {over:Math.round((thr-c)*100)/100,pc,st:1};}return null;}
+function discFor(c){return 0;}
 function totals(){
  let cnt=0,pcs=0,sum=0,ctn=0;
  for(const k in cart){const e=cart[k];if(!e||!e.q)continue;const it=ITEMS[k];if(!it||it.off)continue;const n=cartonUnits(it);const m=e.u==='c'?n:1;cnt++;pcs+=e.q*m*packOf(it);if(n>0)ctn+=e.u==='c'?e.q:e.q/n;const up=uprice(it,e.u);if(up!=null)sum+=up*e.q;}
  ctn=Math.round(ctn*100)/100;
- const tierPct=cnt?discFor(ctn):0;
+ const tierPct=0;
  const rpc=Number(CONFIG.rewardPct)||0;
  RW_APPLIED=false;discPct=tierPct;
- if(cnt&&rwReady()&&rpc>tierPct){discPct=rpc;RW_APPLIED=true;}
- const d=sum*discPct/100;
- return{cnt,pcs,sum,ctn,disc:d,net:sum-d,rw:RW_APPLIED};
+ if(cnt&&rwReady()&&rpc>0){discPct=rpc;RW_APPLIED=true;}
+ const d=r2(sum*discPct/100);
+ return{cnt,pcs,sum:r2(sum),ctn,disc:d,net:r2(sum-d),rw:RW_APPLIED};
 }
 function renderBar(){
  const t=totals();
@@ -1533,9 +1531,9 @@ function renderCartPage(g){
  tot.innerHTML=`<div class="ct-h">ملخص الطلب</div><div class="tr"><span>عدد الأصناف</span><span>${t.cnt}</span></div>
   <div class="tr"><span>إجمالي القطع</span><span>${t.pcs}</span></div>
   <div class="tr"><span>الإجمالي قبل الخصم</span><span>${fmt(t.sum)} ج</span></div>
-  ${discPct>0?`<div class="tr"><span>${RW_APPLIED?'خصم المكافأة':'الخصم'} ${discPct}%</span><span>− ${fmt(t.disc)} ج</span></div>`:''}
+  ${RW_APPLIED&&discPct>0?`<div class="tr"><span>خصم المكافأة ${discPct}%</span><span>− ${fmt(t.disc)} ج</span></div>`:''}
   <div class="tr f"><span>الصافي</span><span>${fmt(t.net)} ج</span></div>
-  <div class="setnote" style="margin:8px 0 0">${RW_APPLIED?'خصم المكافأة '+discPct+'% اتطبق على الطلب ده — بعد إتمامه العداد يبدأ من جديد.':'إجمالي الطلب '+fmt(t.ctn)+' كرتونة — الخصم تلقائي.'}${RW_APPLIED?'':(()=>{const n=nextTier(t.ctn);return n?(n.st?(n.over>0?` زوّد أكتر من ${fmt(n.over)} كرتونة كمان ويبقى الخصم ${n.pc}%`:` زوّد أي كمية كمان ويبقى الخصم ${n.pc}%`):` زوّد ${fmt(n.over)} كرتونة كمان ويبقى الخصم ${n.pc}%`):' وصلت لأعلى خصم';})()}</div>`;
+  <div class="setnote" style="margin:8px 0 0">${RW_APPLIED?'خصم المكافأة '+discPct+'% اتطبق على الطلب ده — بعد إتمامه العداد يبدأ من جديد.':'السعر النهائي = سعر القطعة × الكمية. الخصم الوحيد هو خصم النقاط لما توصل '+fmt(Number(CONFIG.pointsDiscount||5000))+' نقطة.'}</div>`;
  g.appendChild(tot);
  const acts=document.createElement('div');acts.className='cartacts';
  acts.innerHTML='<button id="goCheck">إتمام الطلب ‹</button>';
@@ -1651,7 +1649,7 @@ function buildOrderRecord(){
  const t=totals();if(!t.cnt)return null;
  const lines=[];
  for(const k in cart){const e=cart[k];if(!e||!e.q)continue;const it=ITEMS[k];const up=uprice(it,e.u);
-  lines.push({name:it.name,code:it.code||'',q:e.q,u:e.u,up:up,label:unitQtyLabel(it,e.q,e.u),total:up!=null?up*e.q:null});}
+  lines.push({name:it.name,code:it.code||'',q:e.q,u:e.u,up:up==null?null:r2(up),label:unitQtyLabel(it,e.q,e.u),total:up!=null?r2(up*e.q):null});}
  return {v:34,id:'o'+Date.now(),uid:newUid(),ts:Date.now(),cust:custInfo(),lines,pcs:t.pcs,sum:t.sum,discPct,disc:t.disc,net:t.net,status:ST_RECV,ship:SHIP,shared:false,synced:false,rw:RW_APPLIED};
 }
 async function pushOrder(o){
@@ -1803,7 +1801,7 @@ async function orderSheetPages(rec,paged,compact){
  });
  // ---- summary (totals + tracking) ----
  const tr=[['إجمالي القطع',NUM(rec.pcs||0)],['الإجمالي قبل الخصم',NUM(rec.sum||0)+' ج']];
- if(rec.discPct>0)tr.push(['الخصم '+rec.discPct+'%',NUM(rec.disc||0)+' ج']);
+ if(rec.discPct>0)tr.push(['خصم المكافأة '+rec.discPct+'%',NUM(rec.disc||0)+' ج']);
  const boxW=CW,rowH=compact?40:52,finalH=compact?68:82,boxH=tr.length*rowH+finalH+30;
  const url=rec.uid?trackURL(rec.uid):'';
  const qi=url.indexOf('?');
@@ -2008,17 +2006,21 @@ const SUPA_URL='https://zeaatjgjlgwydzrxfmzn.supabase.co';
 const SUPA_ANON='sb_publishable_czUddzL4LyA5bbP74jizlw_vcEH-f-R';
 const ADMIN_EMAIL='admin@geviss-egypt.github.io';
 let adminTok=null;
+function r2(x){return Math.round((Number(x)||0)*100)/100;}
 function applyPrices(map){let n=0;ITEMS.forEach(it=>{if(map&&Object.prototype.hasOwnProperty.call(map,it.name)){it.p=map[it.name];n++;}});return n;}
 async function fetchPrices(){
  try{
-  const r=await fetch(SUPA_URL+'/rest/v1/price_store?id=eq.1&select=payload,updated_at',{headers:{apikey:SUPA_ANON,Authorization:'Bearer '+SUPA_ANON}});
+  var a=null,c=null;
+  try{a=JSON.parse(localStorage.getItem('gv_acct')||'null');}catch(e){}
+  try{c=JSON.parse(localStorage.getItem('gv_cust')||'null');}catch(e){}
+  if(!a||!a.u||!a.h)return;
+  const r=await fetch(SUPA_URL+'/rest/v1/rpc/price_list',{method:'POST',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+SUPA_ANON,'Content-Type':'application/json'},body:JSON.stringify({p_phone:(c&&c.phone)||'',p_user:a.u,p_hash:a.h})});
   if(!r.ok)return;
-  const rows=await r.json();
-  if(rows&&rows[0]&&rows[0].payload&&rows[0].payload.prices){
-   const pr=rows[0].payload.prices;
-   localStorage.setItem('gv_prices',JSON.stringify({prices:pr,updated_at:rows[0].updated_at}));
-   applyPrices(pr);renderGrid();renderBar();showPriceNote(rows[0].updated_at);
-  }
+  const j=await r.json();
+  const pr=j&&j.prices?j.prices:null;
+  if(!pr)return;
+  localStorage.setItem('gv_prices',JSON.stringify({prices:pr,updated_at:j.updated_at||new Date().toISOString()}));
+  applyPrices(pr);renderGrid();renderBar();showPriceNote(j.updated_at);
  }catch(e){}
 }
 function showPriceNote(ts){
@@ -2288,7 +2290,7 @@ function auditOrder(p){
  for(const l of ls){const it=ITEMS.find(x=>x.name===l.name);if(!it||it.p==null)return {bad:true,why:'صنف غير موجود أو بدون سعر'};
   const n=cartonUnits(it);sum+=uprice(it,l.u)*l.q;if(n>0)ctn+=l.u==='c'?l.q:l.q/n;}
  ctn=Math.round(ctn*100)/100;
- const net=sum-sum*discFor(ctn)/100;
+ const net=sum;
  const got=Number(p.net)||0;
  return Math.abs(net-got)>1?{bad:true,why:'الصافي المفروض '+fmt(net)+' ج والمبعوت '+fmt(got)+' ج'}:{bad:false};
 }
@@ -2552,7 +2554,7 @@ document.getElementById('aPdf').onclick=function(){exportPricePdf(this);};
  const run=async()=>{if(busy)return;if(!loadOrders().some(o=>!o.synced&&!o.legacy&&!o.gone))return;busy=true;
   try{await refreshMyOrders();}catch(e){}
   busy=false;try{renderBar();if(view.page==='pending'||view.page==='orders')renderGrid();}catch(e){}};
- setTimeout(run,1500);addEventListener('online',run);setInterval(run,60000);
+ setTimeout(run,1500);addEventListener('online',run);addEventListener('online',function(){try{retryAuthSync();}catch(e){}});setInterval(run,60000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)run();});
 })();
 /* v25: الشريط السفلي في الإدارة */
@@ -2801,7 +2803,7 @@ renderGrid();renderBar();
 /* v55: تحديث إجباري — لو على السيرفر إصدار أحدث من اللي شغال، نمسح الكاش ونعيد التحميل مرة واحدة */
 (function(){
  if(!('serviceWorker' in navigator))return;
- var BUILD=58, FLAG='gv_updated_'+BUILD, reloaded=false;
+ var BUILD=59, FLAG='gv_updated_'+BUILD, reloaded=false;
  navigator.serviceWorker.addEventListener('controllerchange',function(){
   if(reloaded)return;reloaded=true;
   try{sessionStorage.removeItem(FLAG);}catch(e){}
@@ -3474,7 +3476,20 @@ function hex(b){var u=new Uint8Array(b),s='';for(var i=0;i<u.length;i++)s+=('0'+
 function sha(s){try{return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(hex);}catch(e){return Promise.resolve('');}}
 function salt(){var a=new Uint8Array(16);crypto.getRandomValues(a);return hex(a.buffer);}
 function makeAccount(u,p){var s=salt();return sha(s+':'+p).then(function(h){var rec={u:String(u||'').trim(),s:s,h:h,ts:Date.now()};setv(ACCT,JSON.stringify(rec));return rec;});}
-function pushAuth(rec,phone){
+function retryAuthSync(){
+  try{
+   if(!localStorage.getItem('gv_auth_pending'))return Promise.resolve(true);
+   var a=null,c=null;
+   try{a=JSON.parse(localStorage.getItem('gv_acct')||'null');}catch(e){}
+   try{c=JSON.parse(localStorage.getItem('gv_cust')||'null');}catch(e){}
+   if(!a||!a.u||!a.h||!c||!c.phone)return Promise.resolve(false);
+   return pushAuth(a,c.phone).then(function(ok){
+    if(ok){try{localStorage.removeItem('gv_auth_pending');}catch(e){}toast('تم ربط حسابك بالسيرفر ✓');}
+    return ok;
+   });
+  }catch(e){return Promise.resolve(false);}
+ }
+ function pushAuth(rec,phone){
  try{
   if(!rec||!rec.u||!rec.h||!phone)return Promise.resolve(false);
   var url=SUPA_URL, key=SUPA_ANON;
@@ -3640,8 +3655,14 @@ function submit(){
  if(!un){err('اكتب اسم مستخدم');return;}
  makeAccount(un,p1).then(function(rec){
   var c=cust();
-  if(c&&c.phone){try{pushAuth(rec,c.phone);}catch(e){}}
   hide();toast('تم ✓');
+  if(c&&c.phone){
+   pushAuth(rec,c.phone).then(function(ok){
+    if(ok){try{localStorage.removeItem('gv_auth_pending');}catch(e){}return;}
+    try{localStorage.setItem('gv_auth_pending','1');}catch(e){}
+    setTimeout(function(){toast('الحساب اتحفظ على الجهاز بس — مش قادر أوصله للسيرفر. هحاول تاني أول ما النت يرجع');},900);
+   });
+  }
  });
 }
 function bio(){
