@@ -844,7 +844,7 @@ body.dark #gvacc .ab.danger{background:#121c30;color:#ff9a8a;border-color:#4a253
 <header>
 <div class="hrow2">
 <div class="avatar"><img class="logo" src="img/geviss-web-logo.png" alt="GEVISS"></div>
-<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 60</div></div></div>
+<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 62</div></div></div>
 <button id="qBtn" type="button" aria-label="بحث" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
@@ -853,7 +853,7 @@ body.dark #gvacc .ab.danger{background:#121c30;color:#ff9a8a;border-color:#4a253
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 60</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 62</div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -869,7 +869,7 @@ body.dark #gvacc .ab.danger{background:#121c30;color:#ff9a8a;border-color:#4a253
 <div class="mrow"><input id="trIn" placeholder="الصق لينك تتبع الطلب هنا"><button id="trGo">تتبّع</button></div>
 <button class="mb" id="moreOrders">سجل الطلبات</button>
 <button class="mb" id="admLink" type="button" style="display:flex;align-items:center;justify-content:center;gap:8px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>الإدارة</span></button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 60</div>
+<div class="mver" id="mver">جيفز مصر — الإصدار 62</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -2052,14 +2052,15 @@ async function fetchPrices(){
   }
   if(!pr){
    try{
-    const r2=await fetch(SUPA_URL+'/rest/v1/price_store?id=eq.1&select=payload,updated_at',{headers:{apikey:SUPA_ANON,Authorization:'Bearer '+SUPA_ANON}});
+    const r2=await fetch(SUPA_URL+'/rest/v1/price_store?id=eq.1&select=payload,updated_at',{headers:{apikey:SUPA_ANON,Authorization:'Bearer '+(adminTok||SUPA_ANON)}});
     if(r2.ok){const rows=await r2.json();if(rows&&rows[0]&&rows[0].payload&&rows[0].payload.prices){pr=rows[0].payload.prices;ts=rows[0].updated_at;}}
    }catch(e){}
   }
-  if(!pr)return;
+  if(!pr)return false;
   localStorage.setItem('gv_prices',JSON.stringify({prices:pr,updated_at:ts||new Date().toISOString()}));
   applyPrices(pr);renderGrid();renderBar();showPriceNote(ts);
- }catch(e){}
+  return true;
+ }catch(e){return false;}
 }
 function showPriceNote(ts){
  const el=document.getElementById('pfoot');if(!el)return;
@@ -2196,6 +2197,15 @@ document.getElementById('aSave').onclick=async()=>{
   msg.textContent='تم حفظ الأسعار وهتظهر لكل المستخدمين ✓';
  }catch(e){msg.textContent='مشكلة في الاتصال';}
 };
+async function refreshPricesAdmin(){
+ const m=document.getElementById('aMsg');if(!m)return;
+ try{
+  m.textContent='جارٍ تحديث الأسعار من السيرفر…';
+  const ok=await fetchPrices();
+  renderAdmin();
+  m.textContent=ok?'الأسعار محدّثة من السيرفر ✓':'مش قادر أقرا الأسعار من السيرفر — متحفظش قبل ما القراءة تنجح عشان ماتمسحش أسعار جديدة';
+ }catch(e){m.textContent='مش قادر أقرا الأسعار من السيرفر — متحفظش قبل ما القراءة تنجح عشان ماتمسحش أسعار جديدة';}
+}
 let aMode='dash';
 function setAMode(m){aMode=m;
  [['aTabD','dash'],['aTabO','orders'],['aTabP','prices'],['aTabT','tools'],['aTabR','reg']].forEach(([id,k])=>document.getElementById(id).classList.toggle('on',m===k));
@@ -2206,7 +2216,7 @@ function setAMode(m){aMode=m;
  document.getElementById('aQ').placeholder=m==='orders'?'بحث بالاسم أو التليفون أو رقم الطلب…':'بحث…';
  document.getElementById('aBar').style.display=m==='prices'?'flex':'none';
  document.getElementById('aMsg').textContent='';
- if(m==='prices')renderAdmin();
+ if(m==='prices'){renderAdmin();refreshPricesAdmin();}
  else if(m==='orders')fetchOrdersAdmin();
  else if(m==='dash')fetchOrdersAdmin(true);
  else if(m==='reg')fetchRegAdmin();
@@ -2226,19 +2236,16 @@ function regBackup(x){
  }catch(e){}
 }
 async function regDel(phone){
- // بيحاول يمسح الصف نهائيًا. لو صلاحية الحذف مش مفتوحة على الجدول بيرجع لوضع العلامة "مرفوض" (والصف مش بيظهر في القائمة).
+ // v62: الحذف بقى عن طريق دالة السيرفر admin_delete_customer (بتمسح صف العميل وصف الباسورد بتاعه).
+ // مش بيعمل أي PATCH بديل: لو الحذف فشل بيقول السبب ومش بيلمس السجل.
  const h={apikey:SUPA_ANON,Authorization:'Bearer '+adminTok,'Content-Type':'application/json'};
+ window.__regDelErr='';
  try{
-  const r=await fetch(SUPA_URL+'/rest/v1/customers?phone=eq.'+encodeURIComponent(phone)+'&status=eq.pending',{method:'DELETE',headers:Object.assign({},h,{Prefer:'return=representation'})});
-  if(r.ok){
-   let n=0;try{const j=await r.json();n=Array.isArray(j)?j.length:1;}catch(e){n=1;}
-   if(n>0)return 'deleted';
-  }
- }catch(e){}
- try{
-  const r2=await fetch(SUPA_URL+'/rest/v1/customers?phone=eq.'+encodeURIComponent(phone),{method:'PATCH',headers:Object.assign({},h,{Prefer:'return=minimal'}),body:JSON.stringify({status:'rejected',updated_at:new Date().toISOString()})});
-  return r2.ok?'hidden':false;
- }catch(e){return false;}
+  const r=await fetch(SUPA_URL+'/rest/v1/rpc/admin_delete_customer',{method:'POST',headers:h,body:JSON.stringify({p:String(phone)})});
+  if(!r.ok){let t='';try{t=await r.text();}catch(e){}window.__regDelErr=(t||('HTTP '+r.status)).slice(0,140);return false;}
+  const n=Number(await r.json());
+  return n>0?'deleted':'notfound';
+ }catch(e){window.__regDelErr=String((e&&e.message)||e).slice(0,140);return false;}
 }
 async function regPatch(phone,status){
  try{
@@ -2301,17 +2308,17 @@ async function fetchRegAdmin(){
    else{busy(false);alert('فشل — جرب تسجيل دخول الإدارة تاني');}
   };
   bNo.onclick=async()=>{
-   busy(true);regBackup(x);
-   const rr=await regDel(x.phone);
-   if(rr){toast(rr==='deleted'?'اترفض واتشال نهائيًا':'اترفض واتشال من القائمة');fetchRegAdmin();}
+   busy(true);
+   if(await regPatch(x.phone,'rejected')){toast('اترفض — السجل فضل في القائمة بحالة مرفوض');fetchRegAdmin();}
    else{busy(false);alert('فشل — جرب تسجيل دخول الإدارة تاني');}
   };
   bDel.onclick=async()=>{
-   if(!confirm('حذف سجل "'+(x.name||x.phone)+'" نهائيًا؟'))return;
+   if(!confirm('حذف سجل "'+(x.name||x.phone)+'" نهائيًا من السيرفر؟ مش هيرجع.'))return;
    busy(true);regBackup(x);
    const rr=await regDel(x.phone);
-   if(rr){toast(rr==='deleted'?'السجل اتحذف نهائيًا':'السجل اتشال من القائمة');fetchRegAdmin();}
-   else{busy(false);alert('فشل — جرب تسجيل دخول الإدارة تاني');}
+   if(rr==='deleted'){toast('السجل اتحذف نهائيًا من السيرفر');fetchRegAdmin();}
+   else if(rr==='notfound'){busy(false);toast('مفيش سجل بالرقم ده — احدث القائمة');fetchRegAdmin();}
+   else{busy(false);alert('فشل الحذف: '+((window.__regDelErr||'')||'جرب تسجيل دخول الإدارة تاني'));}
   };
   bar.appendChild(bOk);bar.appendChild(bPause);bar.appendChild(bNo);bar.appendChild(bDel);
   d.appendChild(bar);
@@ -2841,7 +2848,7 @@ renderGrid();renderBar();
 /* v55: تحديث إجباري — لو على السيرفر إصدار أحدث من اللي شغال، نمسح الكاش ونعيد التحميل مرة واحدة */
 (function(){
  if(!('serviceWorker' in navigator))return;
- var BUILD=60, FLAG='gv_updated_'+BUILD, reloaded=false;
+ var BUILD=62, FLAG='gv_updated_'+BUILD, reloaded=false;
  navigator.serviceWorker.addEventListener('controllerchange',function(){
   if(reloaded)return;reloaded=true;
   try{sessionStorage.removeItem(FLAG);}catch(e){}
