@@ -94,7 +94,7 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 .carttot .ct-h{font-size:13.5px;font-weight:800;color:#231f20;padding-bottom:7px;border-bottom:1px solid #f0f0f2;margin-bottom:5px}
 .cartlinks{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:2px 4px 8px}
 .linkbtn{background:none;border:0;color:#6B7A8C;font-size:12.5px;font-weight:800;font-family:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
-.gvtoast{position:fixed;bottom:96px;left:12px;right:12px;background:#231f20;color:#fff;padding:11px;border-radius:12px;text-align:center;z-index:60;font-weight:800;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.gvtoast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);max-width:min(420px,calc(100% - 24px));width:max-content;background:#231f20;color:#fff;padding:11px;border-radius:12px;text-align:center;z-index:60;font-weight:800;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:20}
 #modal.open{display:flex;align-items:flex-end}
 .sheet{background:#fff;width:100%;max-height:88vh;border-radius:16px 16px 0 0;display:flex;flex-direction:column}
@@ -184,8 +184,8 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 #aMsg{font-size:12px;font-weight:700;color:#10803c;padding:0 14px 6px;min-height:16px}
 
 #installBtn{background:#fff;color:#231f20;border:0;border-radius:8px;padding:6px 9px;font-size:11px;font-weight:800;cursor:pointer;font-family:inherit;flex-shrink:0;white-space:nowrap}
-#iosTip{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:50;align-items:center;justify-content:center;padding:20px}
-#iosTip.open{display:flex}
+#iosTip,#andTip{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:50;align-items:center;justify-content:center;padding:20px}
+#iosTip.open,#andTip.open{display:flex}
 .tipbox{background:#fff;border-radius:14px;padding:18px;max-width:340px;font-size:14px;font-weight:700;line-height:2;text-align:center}
 .tipbox b{color:#231f20}
 .tipbox button{margin-top:10px;width:100%;padding:11px;border:0;border-radius:10px;background:#231f20;color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
@@ -360,9 +360,9 @@ header{background:#fff;color:#231f20;padding:10px 12px 10px;box-shadow:0 2px 12p
 .gh{font-size:19px;font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gs{font-size:12.5px;color:#6B7A8C;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #themeBtn{width:46px;height:46px;border-radius:14px;border:1.5px solid #e4e4e6;background:#f6f6f8;font-size:20px;cursor:pointer;flex-shrink:0}
-#qBtn{width:38px;height:38px;border-radius:12px;border:1.5px solid #e4e4e6;background:#f6f6f8;color:#231f20;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0}
+#qBtn,#sgBtn{width:38px;height:38px;border-radius:12px;border:1.5px solid #e4e4e6;background:#f6f6f8;color:#231f20;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0}
 #qBtn.on{background:#B12704;border-color:#B12704;color:#fff}
-body.dark #qBtn{background:#18223c;border-color:#26314f;color:#e8ecf5}
+body.dark #qBtn,body.dark #sgBtn{background:#18223c;border-color:#26314f;color:#e8ecf5}
 body.dark #qBtn.on{background:#B12704;border-color:#B12704;color:#fff}
 #srow{display:none}
 .rwcard .rwghost{position:absolute;top:0;right:0;height:11px;border-radius:6px;background:#f9e2b8;opacity:.95;pointer-events:none}
@@ -744,6 +744,11 @@ body.dark #grid .iincart{background:#12301f;color:#5ee08f}
 @media (max-width:340px){#rwcard.rwsticky{padding:7px 11px 5px}#rwcard.rwsticky .rws{display:none}#rwcard.rwsticky .rwtrack{height:40px;margin-top:1px}#rwcard.rwsticky .rwroad{top:22px}#rwcard.rwsticky .rwchest{top:7px}#rwcard.rwsticky .rwcarton{top:6px}}
 body.dark #rwcard.rwsticky{background:#131b30}
 
+/* ===== v54: صف أيقونات الهيدر (بحث + تسجيل + بصمة + تثبيت) ===== */
+#hdricons{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+#instBtn{width:38px;height:38px;border-radius:12px;border:1.5px solid #e4e4e6;background:#f6f6f8;color:#231f20;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto;padding:0}
+body.dark #instBtn{background:#18223c;border-color:#26314f;color:#e8ecf5}
+
 /* ===== v53: تباعد الهيدر — منع تداخل زرار البصمة مع شارة «حسابي» ===== */
 .hrow2{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:nowrap!important}
 .hrow2 .greet{flex:1 1 auto!important;min-width:0!important;overflow:hidden!important}
@@ -751,19 +756,33 @@ body.dark #rwcard.rwsticky{background:#131b30}
 .hrow2 .gsrow .gs{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
 #regChip{flex:0 0 auto!important;margin:0!important;white-space:nowrap!important}
 #fpBtn{flex:0 0 auto!important;margin:0!important;width:38px!important;height:38px!important;border-radius:12px!important;padding:0!important}
-#qBtn,#themeBtn{flex:0 0 auto!important}
+#hdricons #qBtn,#hdricons #sgBtn,#hdricons #fpBtn,#hdricons #instBtn{width:34px!important;height:34px!important}
+#qBtn,#themeBtn,#sgBtn{flex:0 0 auto!important}
 @media (max-width:400px){
  .hrow2{gap:6px!important}
  .hrow2 .avatar{width:48px!important;height:36px!important;border-radius:11px!important}
  .hrow2 .avatar .logo{padding:5px 6px!important}
- #qBtn,#themeBtn,#fpBtn{width:34px!important;height:34px!important;border-radius:11px!important}
+ #qBtn,#themeBtn,#fpBtn,#sgBtn{width:34px!important;height:34px!important;border-radius:11px!important}
  #qBtn svg{width:18px!important;height:18px!important}
  #themeBtn{font-size:15px!important}
- #fpBtn svg{width:21px!important;height:21px!important}
+ #fpBtn svg,#sgBtn svg{width:21px!important;height:21px!important}
  #regChip{font-size:10.5px!important;padding:3px 7px!important}
  .gh{font-size:15.5px!important}
  .hrow2 .gsrow .gs{display:none!important}
  .gsrow #verTop{font-size:10px!important}
+}
+
+@media (max-width:400px){
+ #hdricons{gap:4px!important}
+ #hdricons #qBtn,#hdricons #sgBtn,#hdricons #fpBtn,#hdricons #instBtn{width:30px!important;height:30px!important;border-radius:10px!important}
+ #hdricons #qBtn svg{width:17px!important;height:17px!important}
+ #hdricons #fpBtn svg,#hdricons #sgBtn svg{width:19px!important;height:19px!important}
+ #hdricons #instBtn svg{width:18px!important;height:18px!important}
+ #themeBtn{width:30px!important;height:30px!important;border-radius:10px!important;font-size:14px!important}
+ .hrow2{gap:5px!important}
+ #regChip{font-size:10px!important;padding:3px 5px!important}
+ .hrow2 .avatar{width:42px!important;height:34px!important}
+ .gh{font-size:14px!important;letter-spacing:0!important}
 }
 
 /* ===== v53: صفحة حسابي ===== */
@@ -824,7 +843,7 @@ body.dark #gvacc .ab.danger{background:#121c30;color:#ff9a8a;border-color:#4a253
 <header>
 <div class="hrow2">
 <div class="avatar"><img class="logo" src="img/geviss-web-logo.png" alt="GEVISS"></div>
-<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 53</div></div></div>
+<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 54</div></div></div>
 <button id="qBtn" type="button" aria-label="بحث" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
@@ -833,7 +852,7 @@ body.dark #gvacc .ab.danger{background:#121c30;color:#ff9a8a;border-color:#4a253
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 53</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 54</div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -844,12 +863,12 @@ body.dark #gvacc .ab.danger{background:#121c30;color:#ff9a8a;border-color:#4a253
 </nav>
 <div id="moreov"><div class="msheet">
 <div class="mh"><b>المزيد</b><button id="moreX" aria-label="إغلاق">✕</button></div>
-<button id="installBtn" hidden>⬇ تثبيت التطبيق على الموبايل</button>
+<button id="installBtn" hidden>تثبيت التطبيق على الموبايل</button>
 <div class="mt">تتبّع طلب</div>
 <div class="mrow"><input id="trIn" placeholder="الصق لينك تتبع الطلب هنا"><button id="trGo">تتبّع</button></div>
 <button class="mb" id="moreOrders">سجل الطلبات</button>
 <button class="mb" id="admLink" type="button" style="display:flex;align-items:center;justify-content:center;gap:8px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>الإدارة</span></button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 53</div>
+<div class="mver" id="mver">جيفز مصر — الإصدار 54</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -892,6 +911,7 @@ body.dark #gvacc .ab.danger{background:#121c30;color:#ff9a8a;border-color:#4a253
 </div>
 </div>
 </div></div>
+<div id="andTip"><div class="tipbox">لتثبيت التطبيق على أندرويد:<br>1) افتح اللينك في <b>كروم</b> (مش جوه واتساب أو فيسبوك)<br>2) اضغط على النقط الثلاثة فوق على اليمين<br>3) اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b><br>هيظهر أيقونة «جيفز مصر» مع باقي التطبيقات.<button id="andTipClose">تمام</button></div></div>
 <div id="iosTip"><div class="tipbox">لتثبيت التطبيق على الآيفون:<br>1) افتح اللينك في <b>سفاري</b><br>2) اضغط زرار <b>مشاركة</b> (مربع فوقه سهم لفوق)<br>3) اختر <b>«إضافة إلى الشاشة الرئيسية»</b><br>هيظهر أيقونة «جيفز مصر» زي أي تطبيق.<button id="iosTipClose">تمام</button></div></div>
 <div id="lb"><img id="lbImg" alt=""><div id="lbTools"><button id="lbRotL" title="لف شمال">⟲</button><button id="lbRotR" title="لف يمين">⟳</button><button id="lbPrev" style="display:none">›</button><button id="lbNext" style="display:none">‹</button><button id="lbClose">✕</button></div></div>
 <div id="amodal"><div class="sheet">
@@ -981,6 +1001,8 @@ async function phoneHasOrders(ph){
 const LOCK_SVG='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#9a9a9e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11"/></svg>';
 const CHEST_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:auto"><rect x="3.5" y="9.5" width="17" height="10" rx="2"/><path d="M3.5 13.5h17"/><path d="M12 9.5v10"/><path d="M12 9.5c-2.6 0-4-1.1-4-2.6S9.4 4.5 12 4.5s4 1 4 2.4-1.4 2.6-4 2.6z"/></svg>';
 const CARTON_SVG='<svg viewBox="0 0 24 24" fill="none" style="width:100%;height:auto"><path d="M3.2 8.2 12 4l8.8 4.2v8.6L12 21 3.2 16.8z" fill="#e8a33d" stroke="#b97f22" stroke-width="1.2" stroke-linejoin="round"/><path d="M3.2 8.2 12 12.4l8.8-4.2" stroke="#b97f22" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 12.4V21" stroke="#b97f22" stroke-width="1.2"/><path d="M7.6 6.1 16.4 10.3" stroke="#b97f22" stroke-width="1.2"/></svg>';
+var gvLastUnlock=0;
+function gvPhone(){try{return /Android|iPhone|iPad|iPod|Mobile|Windows Phone|Opera Mini/i.test(navigator.userAgent);}catch(e){return false;}}
 function sess(){try{return sessionStorage.getItem('gv_sess')==='1';}catch(e){return false;}}
 function sessOn(){try{sessionStorage.setItem('gv_sess','1');}catch(e){}}
 function sessOff(){try{sessionStorage.removeItem('gv_sess');}catch(e){}}
@@ -1477,6 +1499,7 @@ function renderBar(){
  if(typeof updateHeader==='function')updateHeader(t);
 }
 function toast(msg){
+ try{document.querySelectorAll('.gvtoast').forEach(function(x){x.remove();});}catch(e){}
  const t=document.createElement('div');t.className='gvtoast';t.textContent=msg;
  document.body.appendChild(t);setTimeout(()=>t.remove(),2200);
 }
@@ -2736,19 +2759,31 @@ document.getElementById('aFile').addEventListener('change',async e=>{
  let deferred=null;
  const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  const standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
- if(!standalone&&isIOS)iBtn.hidden=false;
- window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone)iBtn.hidden=false;});
- window.addEventListener('appinstalled',()=>{iBtn.hidden=true;});
- iBtn.addEventListener('click',async()=>{
-  if(deferred){deferred.prompt();try{const r=await deferred.userChoice;if(r.outcome==='accepted')iBtn.hidden=true;}catch(e){}deferred=null;}
+ function btns(){return [iBtn,document.getElementById('instBtn')].filter(Boolean);}
+ function paint(){btns().forEach(b=>{b.hidden=standalone;});}
+ paint();
+ window.gvInstall={paint:paint};
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;paint();});
+ window.addEventListener('appinstalled',()=>{btns().forEach(b=>{b.hidden=true;});});
+ const run=async()=>{
+  if(deferred){deferred.prompt();try{const r=await deferred.userChoice;if(r.outcome==='accepted')btns().forEach(b=>{b.hidden=true;});}catch(e){}deferred=null;}
   else if(isIOS){document.getElementById('iosTip').classList.add('open');}
-  else{document.getElementById('iosTip').classList.add('open');}
- });
+  else{var at=document.getElementById('andTip');if(at)at.classList.add('open');}
+ };
+ window.gvInstallRun=run;
+ btns().forEach(b=>b.addEventListener('click',run));
  document.getElementById('iosTipClose').addEventListener('click',()=>document.getElementById('iosTip').classList.remove('open'));
+ var atc=document.getElementById('andTipClose');if(atc)atc.addEventListener('click',()=>document.getElementById('andTip').classList.remove('open'));
+ var ato=document.getElementById('andTip');if(ato)ato.addEventListener('click',e=>{if(e.target.id==='andTip')e.target.classList.remove('open');});
  document.getElementById('iosTip').addEventListener('click',e=>{if(e.target.id==='iosTip')e.target.classList.remove('open');});
 })();
 
 try{migrateV6();}catch(e){}
+try{(function(){setTimeout(function(){try{
+  document.querySelectorAll('.gvtoast').forEach(function(x){x.remove();});
+  ['modal','moreov'].forEach(function(id){var e=document.getElementById(id);if(e&&!e.querySelector('.busy'))e.classList.remove('open');});
+  document.documentElement.style.overflow='';
+}catch(e){}},1200);})();}catch(e){}
 renderGrid();renderBar();
 // auto-refresh once when a new service worker takes control (cart/customer data persist in localStorage)
 if('serviceWorker' in navigator){let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;location.reload();});}
@@ -2900,7 +2935,7 @@ function applyTheme(d){
 if(/[?&]t=/.test(location.search)){try{openTrack();}catch(e){}}
 
 // ================= v34: التسجيل والزائر =================
-function openGate(){
+function openGate(back){
  const g=document.getElementById('gate');if(!g)return;
  const pend=!!(CUST&&CUST.status==='pending');
  const pn=document.getElementById('gPendNote');if(pn&&pend)pn.textContent='رقمك المسجل: '+((CUST&&CUST.phone)||'');
@@ -2908,6 +2943,15 @@ function openGate(){
  document.getElementById('gateForm').style.display=pend?'none':'block';
  document.getElementById('gatePend').style.display=pend?'block':'none';
  document.getElementById('gateNote').textContent=CONFIG.verifyMode==='existing'?'بنتحقق من الرقم إنه عميل مسجّل عندنا قبل ما الأسعار تفتح':'الأسعار بتفتح بعد التسجيل — وبنمنع أرقام الموزعين';
+ var bx=document.getElementById('gateBack');
+ if(!bx){
+  bx=document.createElement('button');bx.id='gateBack';bx.type='button';bx.setAttribute('aria-label','رجوع');
+  bx.textContent='✕';
+  bx.style.cssText='margin-inline-start:auto;width:34px;height:34px;border-radius:10px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:15px;line-height:1;cursor:pointer;flex:0 0 auto;padding:0';
+  var hd=g.querySelector('.ghead');if(hd)hd.appendChild(bx);
+  bx.onclick=function(){g.classList.remove('open');document.documentElement.style.overflow='';try{if(window.renderGrid)renderGrid();}catch(e){}};
+ }
+ bx.style.display=back?'block':'none';
  g.classList.add('open');
 }
 function closeGate(){const g=document.getElementById('gate');if(g)g.classList.remove('open');}
@@ -3400,6 +3444,8 @@ var CSS=''
 +'background:linear-gradient(135deg,#F0471C,#B12704);box-shadow:0 14px 32px rgba(226,58,22,.32)}'
 +'#gvlg .b2{width:100%;margin-top:10px;padding:15px;border:0;border-radius:16px;font-family:inherit;font-size:15px;font-weight:800;'
 +'color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;gap:8px}'
++'#gvlg .b3{width:100%;margin-top:10px;padding:15px;border:1.5px solid rgba(255,255,255,.38);border-radius:16px;background:rgba(255,255,255,.06);color:#fff;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}'
++'#gvlg .b3:active{background:rgba(255,255,255,.16)}'
 +'#gvlg .b2 svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round}'
 +'#gvlg .err{min-height:18px;margin-top:10px;font-size:12.5px;font-weight:800;color:#FFB59B}'
 +'#gvlg .hint{margin-top:16px;font-size:11.5px;font-weight:700;color:rgba(255,255,255,.45);line-height:1.8}'
@@ -3423,13 +3469,14 @@ function build(){
  +'<input id="gvlgPass2" class="hide" type="password" placeholder="تأكيد الباسورد" autocomplete="new-password">'
  +'<button class="b1" id="gvlgGo">دخول</button>'
  +'<button class="b2 hide" id="gvlgBio">'+FPI+'<span>افتح بالبصمة</span></button>'
+ +'<button class="b3" id="gvlgSignup">تسجيل حساب جديد</button>'
  +'<div class="err" id="gvlgErr"></div>'
  +'<div class="hint" id="gvlgHint">لو نسيت الباسورد، اكتب لباسورد جديد من شاشة التسجيل بنفس رقمك.</div>'
- +'<div class="hint" id="gvlgSignup" style="margin-top:10px">مالكش حساب؟ <b id="gvlgSign" style="color:#F0471C;text-decoration:underline;cursor:pointer;font-size:13px">تسجيل حساب جديد</b></div></div>';
+ +'</div>';
  document.body.appendChild(d);
  el('gvlgGo').onclick=submit;
  el('gvlgBio').onclick=bio;
- var sg=el('gvlgSign');if(sg)sg.onclick=function(){var d=el('gvlg');if(d)d.classList.remove('on');document.documentElement.style.overflow='';try{openGate();}catch(e){}};
+ var sg=el('gvlgSignup');if(sg)sg.onclick=function(){var d=el('gvlg');if(d)d.classList.remove('on');document.documentElement.style.overflow='';try{openGate(true);}catch(e){}};
  el('gvlgPass').addEventListener('keydown',function(e){if(e.key==='Enter')submit();});
  el('gvlgPass2').addEventListener('keydown',function(e){if(e.key==='Enter')submit();});
 }
@@ -3439,7 +3486,11 @@ function show(mode){
  var a=acct(),c=cust();
  var title=el('gvlgTitle'),sub=el('gvlgSub'),u=el('gvlgUser'),p1=el('gvlgPass'),p2=el('gvlgPass2'),go=el('gvlgGo'),bioB=el('gvlgBio'),hint=el('gvlgHint');
  err('');p1.value='';p2.value='';
- if(MODE==='login'){
+ if(MODE==='bio'){
+  title.textContent='افتح ببصمتك';sub.textContent='دوس على زرار البصمة، أو اكتب الباسورد لو البصمة مش شغالة';
+  u.classList.remove('hide');u.value=(a&&a.u)||'';p2.classList.add('hide');go.textContent='دخول';
+  hint.textContent='حسابك محفوظ على الجهاز — البصمة بتحمي فتحه.';
+ }else if(MODE==='login'){
   title.textContent='تسجيل الدخول';sub.textContent='اكتب اسم المستخدم والباسورد بتوع حسابك';
   u.classList.remove('hide');u.value=(a&&a.u)||'';p2.classList.add('hide');go.textContent='دخول';
   hint.textContent='الباسورد محفوظ مشفر على الجهاز — مفيش حد يفتح حسابك من غير ما يعرفه.';
@@ -3469,19 +3520,19 @@ function show(mode){
  var d=el('gvlg');d.classList.add('on');
  document.documentElement.style.overflow='hidden';
  fpPaint();
- if(MODE==='login'&&hasPk()){
+ if((MODE==='login'||MODE==='bio')&&hasPk()){
   setTimeout(function(){try{var g=el('gvlg');if(g&&g.classList.contains('on')&&MODE==='login')bio();}catch(e){}},900);
  }
 }
 function hide(){
- sessOn();
+ sessOn();gvLastUnlock=Date.now();
  var d=el('gvlg');if(d)d.classList.remove('on');fpPend=0;clearTimeout(fpTimer);fpPaint();
  document.documentElement.style.overflow='';
  try{if(window.syncChip)syncChip();if(window.renderGrid)renderGrid();}catch(e){}
 }
 function submit(){
  var a=acct(),u=el('gvlgUser').value,p1=el('gvlgPass').value,p2=el('gvlgPass2').value;err('');
- if(MODE==='login'){
+ if(MODE==='login'||MODE==='bio'){
   if(!u||!p1){err('اكتب اسم المستخدم والباسورد');return;}
   checkAccount(u,p1).then(function(ok){if(ok){hide();toast('أهلاً بيك ✓');}else err('اسم المستخدم أو الباسورد غلط');});
   return;
@@ -3516,7 +3567,12 @@ function gate(){
    if(!c)return;
    if(c.status==='pending')return;   // لسه مستني موافقة — شاشة الانتظار هي اللي بتظهر
   }
-  if(sess())return;   // v53: الجلسة شغالة — مفيش طرد بعد refresh أو تحديث السو
+  if(sess()){
+   // v54: الموبايل — الجلسة محفوظة والبصمة تتطلب مع كل فتح؛ اللابتوب — باسورد كل مرة
+   if(gvPhone()){ if(hasPk()&&(Date.now()-gvLastUnlock>20000))show('bio'); }
+   else{ show('login'); }
+   return;
+  }
   show(acct()?'login':'setpass');
  }catch(e){}
 }
@@ -3531,8 +3587,23 @@ function fpPaint(){var fb=el('fpBtn');if(!fb)return;var on=hasPk();fb.classList.
 var fpPend=0,fpTimer=null;
 function fpInit(){
  var qb=el('qBtn');if(!qb||el('fpBtn'))return;
+ // صف أيقونات واحد: البحث، تسجيل حساب جديد، البصمة، تثبيت التطبيق
+ var row=qb.parentNode;
+ var grp=document.getElementById('hdricons');
+ if(!grp){
+  grp=document.createElement('div');grp.id='hdricons';
+  var th=document.getElementById('themeBtn');
+  if(th&&th.parentNode===row)row.insertBefore(grp,th);else row.appendChild(grp);
+  grp.appendChild(qb);
+ }
  var fb=document.createElement('button');fb.id='fpBtn';fb.type='button';fb.innerHTML=FPI;
- qb.parentNode.insertBefore(fb,qb);
+ grp.appendChild(fb);
+ var ib=document.createElement('button');ib.id='instBtn';ib.type='button';
+ ib.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v9.5"/><path d="M8 9.6l4 4 4-4"/><path d="M4.5 16.8v2.7h15v-2.7"/></svg>';
+ ib.setAttribute('aria-label','تثبيت التطبيق على الموبايل');ib.setAttribute('title','تثبيت التطبيق على الموبايل');
+ ib.onclick=function(){try{window.gvInstallRun&&window.gvInstallRun();}catch(e){}};
+ grp.appendChild(ib);
+ try{window.gvInstall&&window.gvInstall.paint();}catch(e){}
  fb.onclick=function(){
   if(hasPk()){
    if(!fpPend){
