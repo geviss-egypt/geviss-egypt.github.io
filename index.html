@@ -615,6 +615,8 @@ body.dark .waconf .wc-share,body.dark .waconf .wc-skip{background:#232837!import
 /* إخفاء السعر */
 .price.lockp .pval{font-size:15px;color:#9a9a9e}
 .price.lockp .unit{color:#8a8a8e;font-weight:700}
+.price.loadp .pval{color:#9a9a9e;font-weight:700}
+.price.na.prretry{cursor:pointer;text-decoration:underline}
 /* الشحن */
 .shipbox{background:#fafafa;border:1.5px solid #ececef;border-radius:12px;padding:10px;margin-bottom:10px}
 .shiplbl{font-size:12px;font-weight:800;color:#231f20;margin-bottom:6px}
@@ -844,7 +846,7 @@ body.dark #gvacc .ab.danger{background:#121c30;color:#ff9a8a;border-color:#4a253
 <header>
 <div class="hrow2">
 <div class="avatar"><img class="logo" src="img/geviss-web-logo.png" alt="GEVISS"></div>
-<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 62</div></div></div>
+<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 63</div></div></div>
 <button id="qBtn" type="button" aria-label="بحث" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
@@ -853,7 +855,7 @@ body.dark #gvacc .ab.danger{background:#121c30;color:#ff9a8a;border-color:#4a253
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 62</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 63</div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -869,7 +871,7 @@ body.dark #gvacc .ab.danger{background:#121c30;color:#ff9a8a;border-color:#4a253
 <div class="mrow"><input id="trIn" placeholder="الصق لينك تتبع الطلب هنا"><button id="trGo">تتبّع</button></div>
 <button class="mb" id="moreOrders">سجل الطلبات</button>
 <button class="mb" id="admLink" type="button" style="display:flex;align-items:center;justify-content:center;gap:8px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>الإدارة</span></button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 62</div>
+<div class="mver" id="mver">جيفز مصر — الإصدار 63</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -938,7 +940,7 @@ body.dark #gvacc .ab.danger{background:#121c30;color:#ff9a8a;border-color:#4a253
 </div>
 </div></div>
 <script>
-const ITEMS=[{"name":"دراع فتح للخارج جيفز","code":"","img":"img/mks.png","imgUnc":true,"carton":5,"p":500},{"name":"كالون سلندر عريض جيفز","code":"","img":"img/cyl.png","imgUnc":true,"carton":"40","p":172.6},{"name":"كالون سلندر رفيع جيفز G.16.25","code":"","img":"img/cyl.png","imgUnc":true,"carton":"40","p":172.6},{"name":"زاما 2 ضلفه جيفز","code":"CKK 01","img":"img/ckk.png","imgUnc":false,"carton":"500","p":16.35},{"name":"سبلونة جرار 160 سم جيفز","code":"ISP M1600 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":20,"p":129.57},{"name":"سبلونة مفصلى 160 سم جيفز","code":"ISP - M1600","img":"img/ispm.png","imgUnc":false,"carton":20,"p":127.68},{"name":"سبلونة جرار 120 سم جيفز","code":"ISP M1200 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":20,"p":98},{"name":"سبلونة مفصلى 120 سم جيفز","code":"ISP - M1200","img":"img/ispm.png","imgUnc":false,"carton":20,"p":96.96},{"name":"سبلونة جرار 140 سم جيفز","code":"ISP M1400 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":20,"p":110.55},{"name":"سبلونة مفصلى 140 سم جيفز","code":"ISP - M1400","img":"img/ispm.png","imgUnc":false,"carton":20,"p":108.45},{"name":"سبلونة مفصلى 100 سم جيفز","code":"ISP - M1000","img":"img/ispm.png","imgUnc":false,"carton":20,"p":86.32},{"name":"سبلونة جرار 100 سم جيفز","code":"ISP M1000 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":20,"p":87.77},{"name":"سبلونة جرار 80 سم جيفز","code":"ISP M800 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":"20","p":73.35},{"name":"سبلونة مفصلى 60 سم جيفز","code":"ISP - M600","img":"img/ispm.png","imgUnc":false,"carton":"20","p":62.7},{"name":"سبلونة جرار 60 سم جيفز","code":"ISP M600 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":"20","p":63.31},{"name":"سبلونة مفصلى 30 سم جيفز","code":"ISP - M300","img":"img/ispm.png","imgUnc":false,"carton":20,"p":47.45},{"name":"سبلونة مفصلى 180 سم جيفز","code":"ISP - M1800","img":"img/ispm.png","imgUnc":false,"carton":20,"p":138.55},{"name":"سبلونة جرار 180 سم جيفز","code":"ISP M1800 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":20,"p":139.4},{"name":"سبلونة مفصلى 40 سم جيفز","code":"ISP - M400","img":"img/ispm.png","imgUnc":false,"carton":"20","p":54.35},{"name":"سبلونة جرار 40 سم جيفز","code":"ISP M400 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":20,"p":55.16},{"name":"مفصله بلاستيك بيج","code":"PME 90.08","img":"img/pmebeige.png","imgUnc":true,"carton":"150","p":23.6},{"name":"مفصله بلاستيك ابيض","code":"PME 90.01","img":"img/pme.png","imgUnc":false,"carton":"150","p":23.6},{"name":"سكاك جرار صاج جيفز","code":"ISK 01","img":"img/isk.png","imgUnc":true,"carton":"1500","p":4.45},{"name":"مقص 35- 60 جيفز","code":"MKS 404 - 00","img":"img/mks.png","imgUnc":false,"carton":"10","p":132.7},{"name":"مقص 40- 65 جيفز","code":"MKS 404 - 01","img":"img/mks.png","imgUnc":false,"carton":"10","p":135},{"name":"مقص 60- 85 جيفز","code":"MKS 404 - 02","img":"img/mks.png","imgUnc":false,"carton":"10","p":169.65},{"name":"مفصلي قلاب 45-70 جيفز","code":"ISP 202 - 1","img":"img/isp202.png","imgUnc":false,"carton":10,"p":100.16},{"name":"مفصلي قلاب 57-80 جيفز","code":"ISP 202 - 1.5","img":"img/isp202.png","imgUnc":false,"carton":10,"p":105},{"name":"مفصلي قلاب 70-120 جيفز","code":"ISP 202 - 2","img":"img/isp202.png","imgUnc":false,"carton":10,"p":130.28},{"name":"مفصلي قلاب 80-130 جيفز","code":"ISP 202 - 2.5","img":"img/isp202.png","imgUnc":false,"carton":10,"p":132},{"name":"مفصلي قلاب 90-140 جيفز","code":"ISP 202 - 3","img":"img/isp202.png","imgUnc":false,"carton":10,"p":140},{"name":"مفصلي قلاب 120-170 جيفز","code":"ISP 202 - 4","img":"img/isp202.png","imgUnc":false,"carton":10,"p":180},{"name":"مفصلي قلاب 170-220 جيفز","code":"ISP 202 - 5","img":"img/isp202.png","imgUnc":false,"carton":10,"p":226.98},{"name":"مفصلي قلاب 195-245 جيفز","code":"ISP 202 - 6","img":"img/isp202.png","imgUnc":false,"carton":10,"p":240},{"name":"زاويه مفصلي قلاب جيفز","code":"KDH 303","img":"img/kdh.png","imgUnc":false,"carton":"50","p":91.41},{"name":"كالون اشاره رفيع جيفز","code":"G.16.25WC.15","img":"img/wc25.png","imgUnc":true,"carton":"40","p":162.8},{"name":"كالون اشاره عريض جيفز","code":"G.16.35WC.15","img":"img/wc35.png","imgUnc":true,"carton":"40","p":162.8},{"name":"كالون بلاستيك 35/90","code":"P.16.35WC.PD","img":"img/pdp.png","imgUnc":false,"carton":40,"p":90},{"name":"سكاك ترباس جيفز","code":"SK-S01","img":"img/sks.png","imgUnc":true,"carton":100,"p":16.35},{"name":"وش تسكيك كالون كبير جيفز","code":"KIK 02-S","img":"img/kik.png","imgUnc":false,"carton":250,"p":25},{"name":"عجل سنجل جيفز","code":"G.STS.IPLY","img":"img/single.png","imgUnc":false,"carton":"50","p":150},{"name":"عجل دبل جيفز","code":"G.BCS.PRN","img":"img/double.png","imgUnc":false,"carton":25,"p":200},{"name":"زاما سبلونة جرار جيفز","code":"ISK 01","img":"img/isk.png","imgUnc":true,"carton":"500","p":null,"off":1},{"name":"سبلونة مفصلى 80 سم جيفز","code":"ISP - M800","img":"img/ispm.png","imgUnc":false,"carton":"20","p":72.3},{"name":"سبلونه فتح للخارج 160 سم جيفز","code":"ISP   Z1600 / 22","img":"img/ispz.png","imgUnc":false,"carton":20,"p":198},{"name":"سبلونه فتح للخارج 40 سم جيفز","code":"ISP   Z400 / 22","img":"img/ispz.png","imgUnc":false,"carton":20,"p":104.5},{"name":"سبلونه فتح للخارج 60 سم جيفز","code":"ISP   Z600 / 22","img":"img/ispz.png","imgUnc":false,"carton":20,"p":114.75},{"name":"زاما 1 ضلفه","code":"KK 360 - 13/ P.6000","img":"img/kk360.png","imgUnc":false,"carton":1000,"p":6.25},{"name":"شبلونه مفصله بلاستيك جيفز الكبيره","code":"PME TMP","img":"img/tmp.png","imgUnc":true,"carton":20,"p":635},{"name":"مقص 85- 110","code":"MKS 404 - 03","img":"img/mks.png","imgUnc":false,"carton":10,"p":235},{"name":"مقص 110- 135","code":"MKS 404 - 04","img":"img/mks.png","imgUnc":false,"carton":10,"p":255},{"name":"ترباس دبل تلت 1 ضلفه","code":"AKH 101","img":"img/akh.png","imgUnc":false,"carton":"50","p":42},{"name":"سكاك ترباس دبل تلت 1 ضلفه","code":"AKK 200 - 13","img":"img/akk.png","imgUnc":false,"carton":"100","p":26},{"name":"مفصله حلق علويه بجناح","code":"KSM 730","img":"img/ksm.png","imgUnc":false,"carton":"100","p":39},{"name":"مفصله ضلفه علويه","code":"KNM 737 - 13","img":"img/knm.png","imgUnc":true,"carton":"100","p":39},{"name":"مفصله حلق سفليه بدليل","code":"SM 606 - 1","img":"img/sm606.png","imgUnc":true,"carton":"100","p":45},{"name":"مفصله ضلفه سفليه بدليل","code":"HM 90-6","img":"img/hm90.png","imgUnc":true,"carton":"100","p":45},{"name":"غطاء مفصلي قلاب ابيض","code":"KPT 800 - 1","img":"img/kpt.png","imgUnc":false,"carton":"100","p":34},{"name":"غطاء مفصلي قلاب بيج","code":"KPT 800 - 9","img":"img/kpt.png","imgUnc":false,"carton":"100","p":34},{"name":"ترباس بوكلير بيد طويله","code":"SRG-PU2","img":"img/srg_long.png","imgUnc":false,"carton":100,"p":47.75},{"name":"ترباس بوكلير بيد قصيره","code":"SRG-PK1","img":"img/srg_short.png","imgUnc":false,"carton":100,"p":38},{"name":"دراع قلاب صغير","code":"VMK 404","img":"img/vmk.png","imgUnc":false,"carton":"100","p":48.3},{"name":"دراع قلاب وسط","code":"VMK 504","img":"img/vmk.png","imgUnc":false,"carton":100,"p":53}];
+const ITEMS=[{"name":"دراع فتح للخارج جيفز","code":"","img":"img/mks.png","imgUnc":true,"carton":5,"p":null},{"name":"كالون سلندر عريض جيفز","code":"","img":"img/cyl.png","imgUnc":true,"carton":"40","p":null},{"name":"كالون سلندر رفيع جيفز G.16.25","code":"","img":"img/cyl.png","imgUnc":true,"carton":"40","p":null},{"name":"زاما 2 ضلفه جيفز","code":"CKK 01","img":"img/ckk.png","imgUnc":false,"carton":"500","p":null},{"name":"سبلونة جرار 160 سم جيفز","code":"ISP M1600 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":20,"p":null},{"name":"سبلونة مفصلى 160 سم جيفز","code":"ISP - M1600","img":"img/ispm.png","imgUnc":false,"carton":20,"p":null},{"name":"سبلونة جرار 120 سم جيفز","code":"ISP M1200 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":20,"p":null},{"name":"سبلونة مفصلى 120 سم جيفز","code":"ISP - M1200","img":"img/ispm.png","imgUnc":false,"carton":20,"p":null},{"name":"سبلونة جرار 140 سم جيفز","code":"ISP M1400 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":20,"p":null},{"name":"سبلونة مفصلى 140 سم جيفز","code":"ISP - M1400","img":"img/ispm.png","imgUnc":false,"carton":20,"p":null},{"name":"سبلونة مفصلى 100 سم جيفز","code":"ISP - M1000","img":"img/ispm.png","imgUnc":false,"carton":20,"p":null},{"name":"سبلونة جرار 100 سم جيفز","code":"ISP M1000 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":20,"p":null},{"name":"سبلونة جرار 80 سم جيفز","code":"ISP M800 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":"20","p":null},{"name":"سبلونة مفصلى 60 سم جيفز","code":"ISP - M600","img":"img/ispm.png","imgUnc":false,"carton":"20","p":null},{"name":"سبلونة جرار 60 سم جيفز","code":"ISP M600 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":"20","p":null},{"name":"سبلونة مفصلى 30 سم جيفز","code":"ISP - M300","img":"img/ispm.png","imgUnc":false,"carton":20,"p":null},{"name":"سبلونة مفصلى 180 سم جيفز","code":"ISP - M1800","img":"img/ispm.png","imgUnc":false,"carton":20,"p":null},{"name":"سبلونة جرار 180 سم جيفز","code":"ISP M1800 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":20,"p":null},{"name":"سبلونة مفصلى 40 سم جيفز","code":"ISP - M400","img":"img/ispm.png","imgUnc":false,"carton":"20","p":null},{"name":"سبلونة جرار 40 سم جيفز","code":"ISP M400 - SUR / 15","img":"img/ispsur.png","imgUnc":false,"carton":20,"p":null},{"name":"مفصله بلاستيك بيج","code":"PME 90.08","img":"img/pmebeige.png","imgUnc":true,"carton":"150","p":null},{"name":"مفصله بلاستيك ابيض","code":"PME 90.01","img":"img/pme.png","imgUnc":false,"carton":"150","p":null},{"name":"سكاك جرار صاج جيفز","code":"ISK 01","img":"img/isk.png","imgUnc":true,"carton":"1500","p":null},{"name":"مقص 35- 60 جيفز","code":"MKS 404 - 00","img":"img/mks.png","imgUnc":false,"carton":"10","p":null},{"name":"مقص 40- 65 جيفز","code":"MKS 404 - 01","img":"img/mks.png","imgUnc":false,"carton":"10","p":null},{"name":"مقص 60- 85 جيفز","code":"MKS 404 - 02","img":"img/mks.png","imgUnc":false,"carton":"10","p":null},{"name":"مفصلي قلاب 45-70 جيفز","code":"ISP 202 - 1","img":"img/isp202.png","imgUnc":false,"carton":10,"p":null},{"name":"مفصلي قلاب 57-80 جيفز","code":"ISP 202 - 1.5","img":"img/isp202.png","imgUnc":false,"carton":10,"p":null},{"name":"مفصلي قلاب 70-120 جيفز","code":"ISP 202 - 2","img":"img/isp202.png","imgUnc":false,"carton":10,"p":null},{"name":"مفصلي قلاب 80-130 جيفز","code":"ISP 202 - 2.5","img":"img/isp202.png","imgUnc":false,"carton":10,"p":null},{"name":"مفصلي قلاب 90-140 جيفز","code":"ISP 202 - 3","img":"img/isp202.png","imgUnc":false,"carton":10,"p":null},{"name":"مفصلي قلاب 120-170 جيفز","code":"ISP 202 - 4","img":"img/isp202.png","imgUnc":false,"carton":10,"p":null},{"name":"مفصلي قلاب 170-220 جيفز","code":"ISP 202 - 5","img":"img/isp202.png","imgUnc":false,"carton":10,"p":null},{"name":"مفصلي قلاب 195-245 جيفز","code":"ISP 202 - 6","img":"img/isp202.png","imgUnc":false,"carton":10,"p":null},{"name":"زاويه مفصلي قلاب جيفز","code":"KDH 303","img":"img/kdh.png","imgUnc":false,"carton":"50","p":null},{"name":"كالون اشاره رفيع جيفز","code":"G.16.25WC.15","img":"img/wc25.png","imgUnc":true,"carton":"40","p":null},{"name":"كالون اشاره عريض جيفز","code":"G.16.35WC.15","img":"img/wc35.png","imgUnc":true,"carton":"40","p":null},{"name":"كالون بلاستيك 35/90","code":"P.16.35WC.PD","img":"img/pdp.png","imgUnc":false,"carton":40,"p":null},{"name":"سكاك ترباس جيفز","code":"SK-S01","img":"img/sks.png","imgUnc":true,"carton":100,"p":null},{"name":"وش تسكيك كالون كبير جيفز","code":"KIK 02-S","img":"img/kik.png","imgUnc":false,"carton":250,"p":null},{"name":"عجل سنجل جيفز","code":"G.STS.IPLY","img":"img/single.png","imgUnc":false,"carton":"50","p":null},{"name":"عجل دبل جيفز","code":"G.BCS.PRN","img":"img/double.png","imgUnc":false,"carton":25,"p":null},{"name":"زاما سبلونة جرار جيفز","code":"ISK 01","img":"img/isk.png","imgUnc":true,"carton":"500","p":null,"off":1},{"name":"سبلونة مفصلى 80 سم جيفز","code":"ISP - M800","img":"img/ispm.png","imgUnc":false,"carton":"20","p":null},{"name":"سبلونه فتح للخارج 160 سم جيفز","code":"ISP   Z1600 / 22","img":"img/ispz.png","imgUnc":false,"carton":20,"p":null},{"name":"سبلونه فتح للخارج 40 سم جيفز","code":"ISP   Z400 / 22","img":"img/ispz.png","imgUnc":false,"carton":20,"p":null},{"name":"سبلونه فتح للخارج 60 سم جيفز","code":"ISP   Z600 / 22","img":"img/ispz.png","imgUnc":false,"carton":20,"p":null},{"name":"زاما 1 ضلفه","code":"KK 360 - 13/ P.6000","img":"img/kk360.png","imgUnc":false,"carton":1000,"p":null},{"name":"شبلونه مفصله بلاستيك جيفز الكبيره","code":"PME TMP","img":"img/tmp.png","imgUnc":true,"carton":20,"p":null},{"name":"مقص 85- 110","code":"MKS 404 - 03","img":"img/mks.png","imgUnc":false,"carton":10,"p":null},{"name":"مقص 110- 135","code":"MKS 404 - 04","img":"img/mks.png","imgUnc":false,"carton":10,"p":null},{"name":"ترباس دبل تلت 1 ضلفه","code":"AKH 101","img":"img/akh.png","imgUnc":false,"carton":"50","p":null},{"name":"سكاك ترباس دبل تلت 1 ضلفه","code":"AKK 200 - 13","img":"img/akk.png","imgUnc":false,"carton":"100","p":null},{"name":"مفصله حلق علويه بجناح","code":"KSM 730","img":"img/ksm.png","imgUnc":false,"carton":"100","p":null},{"name":"مفصله ضلفه علويه","code":"KNM 737 - 13","img":"img/knm.png","imgUnc":true,"carton":"100","p":null},{"name":"مفصله حلق سفليه بدليل","code":"SM 606 - 1","img":"img/sm606.png","imgUnc":true,"carton":"100","p":null},{"name":"مفصله ضلفه سفليه بدليل","code":"HM 90-6","img":"img/hm90.png","imgUnc":true,"carton":"100","p":null},{"name":"غطاء مفصلي قلاب ابيض","code":"KPT 800 - 1","img":"img/kpt.png","imgUnc":false,"carton":"100","p":null},{"name":"غطاء مفصلي قلاب بيج","code":"KPT 800 - 9","img":"img/kpt.png","imgUnc":false,"carton":"100","p":null},{"name":"ترباس بوكلير بيد طويله","code":"SRG-PU2","img":"img/srg_long.png","imgUnc":false,"carton":100,"p":null},{"name":"ترباس بوكلير بيد قصيره","code":"SRG-PK1","img":"img/srg_short.png","imgUnc":false,"carton":100,"p":null},{"name":"دراع قلاب صغير","code":"VMK 404","img":"img/vmk.png","imgUnc":false,"carton":"100","p":null},{"name":"دراع قلاب وسط","code":"VMK 504","img":"img/vmk.png","imgUnc":false,"carton":100,"p":null}];
 // ================= v35: الإعدادات (كل الأرقام في مكان واحد) =================
 const CONFIG={
  rewardsOn:true,          // مفتاح واحد: false = الخصومات والجوائز مقفولة ومفيش أي أرقام في الشاشة | true = بترجع تظهر بالأرقام اللي تحت
@@ -952,11 +954,17 @@ const CONFIG={
  pickupNote:'استلام من وكيل أو موزع — بدون ذكر أسماء'
 };
 let CUST=null;try{CUST=JSON.parse(localStorage.getItem('gv_cust')||'null');}catch(e){CUST=null;}
-function setCust(c){CUST=c;try{localStorage.setItem('gv_cust',JSON.stringify(c));}catch(e){}}
+function setCust(c){CUST=c;try{localStorage.setItem('gv_cust',JSON.stringify(c));}catch(e){}
+ try{if(canSeePrices()&&!priceReady())loadPrices();}catch(e){}}
 function isAdminDevice(){try{return localStorage.getItem('gv_admin')==='1';}catch(e){return false;}}
 function syncChip(){const rc=document.getElementById('regChip');if(rc)rc.textContent=custVerified()?'حسابي':'سجّل';}
 function setAdminDevice(v){try{v?localStorage.setItem('gv_admin','1'):localStorage.removeItem('gv_admin');}catch(e){}}
-function custVerified(){if(isAdminDevice())return true;if(!CUST)return false;if(CONFIG.verifyMode==='off')return true;return CUST.status==='verified';}
+function normSt(s){s=String(s||'').toLowerCase();if(s==='accepted')return 'verified';return s;}
+function custStatus(){return CUST?normSt(CUST.status):'';}
+function custVerified(){if(isAdminDevice())return true;if(!CUST)return false;if(CONFIG.verifyMode==='off')return true;return custStatus()==='verified';}
+// v63: الأسعار بتفتح للمسجل والمنتظر — المرفوض بس هو اللي مقفول
+function canSeePrices(){if(isAdminDevice())return true;if(!CUST)return false;if(CONFIG.verifyMode==='off')return true;return custStatus()!=='rejected';}
+function custRejected(){return !!CUST&&custStatus()==='rejected';}
 function isVisitorMode(){try{return localStorage.getItem('gv_visitor')==='1'&&sessionStorage.getItem('gv_vis')==='1';}catch(e){return false;}}
 function setVisitorMode(v){try{if(v){localStorage.setItem('gv_visitor','1');sessionStorage.setItem('gv_vis','1');}else{localStorage.removeItem('gv_visitor');sessionStorage.removeItem('gv_vis');}}catch(e){}}
 async function sendCustomerRequest(c){
@@ -1062,7 +1070,9 @@ let discPct=Number(localStorage.getItem('gv_disc')||0);
 const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
 function save(){localStorage.setItem('gv_cart',JSON.stringify(cart));localStorage.setItem('gv_disc',discPct);localStorage.setItem('gv_units',JSON.stringify(unitSel));renderBar();}
 function priceTxt(it,u){
- if(!custVerified())return '<div class="price lockp"><span class="pval">'+LOCK_SVG+'</span><span class="unit">سجّل لتشوف السعر</span></div>';
+ if(!canSeePrices())return custRejected()?'<div class="price na">حسابك موقوف — كلّم الإدارة</div>':'<div class="price lockp"><span class="pval">'+LOCK_SVG+'</span><span class="unit">سجّل لتشوف السعر</span></div>';
+ if(PRICE_STATE==='error')return '<div class="price na prretry">الأسعار مش متاحة — اضغط للتحديث</div>';
+ if(!priceReady())return '<div class="price loadp"><span class="pval">…</span><span class="unit">جاري تحميل الأسعار</span></div>';
  if(it.p==null)return'<div class="price na">السعر غير متاح</div>';
  const up=uprice(it,u);
  const lbl=u==='c'?'سعر الجمهور / كرتونة':'سعر الجمهور / '+unitName(it);
@@ -1254,7 +1264,9 @@ function familyHTML(ids){
   h+='<div class="irc">'+esc(it.code||'')+'</div>';
  }
  var chips;
- if(!custVerified()){chips='<span class="irpl">سجّل لتشوف السعر</span>';}
+ if(!canSeePrices()){chips='<span class="irpl">'+(custRejected()?'حسابك موقوف — كلّم الإدارة':'سجّل لتشوف السعر')+'</span>';}
+ else if(PRICE_STATE==='error'){chips='<button class="irpl prretry" style="border:0;font-family:inherit">الأسعار مش متاحة — اضغط تحديث</button>';}
+ else if(!priceReady()){chips='<span class="irpl">جاري تحميل الأسعار…</span>';}
  else if(it.p==null){chips='<span class="irp na">السعر غير متاح</span>';}
  else{
   chips='<button class="iuch'+(u==='p'?' on':'')+'" data-u="p" data-i="'+sel+'">'+pu+' <b>'+fmt(it.p)+'</b> ج</button>';
@@ -1520,7 +1532,7 @@ function totals(){
  RW_APPLIED=false;discPct=tierPct;
  if(cnt&&rwReady()&&rpc>0){discPct=rpc;RW_APPLIED=true;}
  const d=r2(sum*discPct/100);
- return{cnt,pcs,sum:r2(sum),ctn,disc:d,net:r2(sum-d),rw:RW_APPLIED};
+ return{cnt,pcs,sum:r2(sum),ctn,disc:d,net:r2(sum-d),rw:RW_APPLIED,known:priceReady()};
 }
 function renderBar(){
  const t=totals();
@@ -1558,11 +1570,13 @@ function renderCartPage(g){
   g.appendChild(row);
  }
  const tot=document.createElement('div');tot.className='carttot';
+ const M=v=>t.known?fmt(v)+' ج':'—';
  tot.innerHTML=`<div class="ct-h">ملخص الطلب</div><div class="tr"><span>عدد الأصناف</span><span>${t.cnt}</span></div>
   <div class="tr"><span>إجمالي القطع</span><span>${t.pcs}</span></div>
-  <div class="tr"><span>الإجمالي قبل الخصم</span><span>${fmt(t.sum)} ج</span></div>
-  ${RW_APPLIED&&discPct>0?`<div class="tr"><span>خصم المكافأة ${discPct}%</span><span>− ${fmt(t.disc)} ج</span></div>`:''}
-  <div class="tr f"><span>الصافي</span><span>${fmt(t.net)} ج</span></div>
+  <div class="tr"><span>الإجمالي قبل الخصم</span><span>${M(t.sum)}</span></div>
+  ${RW_APPLIED&&discPct>0?`<div class="tr"><span>خصم المكافأة ${discPct}%</span><span>− ${M(t.disc)}</span></div>`:''}
+  <div class="tr f"><span>الصافي</span><span>${M(t.net)}</span></div>
+  ${t.known?'':'<div class="setnote" style="margin:8px 0 0;color:#B12704;font-weight:700">الأسعار لسه بتحمل من السيرفر — الإجمالي هيظهر أول ما تحمل.</div>'}
   <div class="setnote" style="margin:8px 0 0">${RW_APPLIED?'خصم المكافأة '+discPct+'% اتطبق على الطلب ده — بعد إتمامه العداد يبدأ من جديد.':'السعر النهائي = سعر القطعة × الكمية. الخصم الوحيد هو خصم النقاط لما توصل '+fmt(Number(CONFIG.pointsDiscount||5000))+' نقطة.'}</div>`;
  g.appendChild(tot);
  const acts=document.createElement('div');acts.className='cartacts';
@@ -1572,6 +1586,7 @@ function renderCartPage(g){
  links.innerHTML='<button class="linkbtn" id="contShop">‹ متابعة التسوق</button><button class="linkbtn" id="emptyCart">تفريغ السلة</button>';
  g.appendChild(links);
  document.getElementById('goCheck').onclick=openCheckout;
+ try{if(!priceReady()){const _g=document.getElementById('goCheck');_g.disabled=true;_g.style.opacity='.55';}}catch(e){}
  document.getElementById('contShop').onclick=()=>{view={page:'cat',g:null,s:null};renderGrid();window.scrollTo(0,0);};
  document.getElementById('emptyCart').onclick=()=>{if(!confirm('تفريغ السلة؟'))return;for(const k in cart)delete cart[k];discPct=0;save();renderGrid();};
 }
@@ -1640,13 +1655,14 @@ document.getElementById('grid').addEventListener('change',e=>{
 document.getElementById('q').addEventListener('input',renderGrid);
 
 function renderTotals(){
- const t=totals();
+ const t=totals();const M=v=>t.known?fmt(v)+' ج':'—';
  document.getElementById('tPcs').textContent=t.pcs;
- document.getElementById('tSum').textContent=fmt(t.sum)+' ج';
- document.getElementById('tDisc').textContent=fmt(t.disc)+' ج';
- document.getElementById('tNet').textContent=fmt(t.net)+' ج';
+ document.getElementById('tSum').textContent=M(t.sum);
+ document.getElementById('tDisc').textContent=M(t.disc);
+ document.getElementById('tNet').textContent=M(t.net);
 }
 function openCheckout(){
+ if(!priceReady()){toast(PRICE_STATE==='error'?'الأسعار مش متاحة — اضغط تحديث الأول':'الأسعار لسه بتحمل — استنى لحظة');return;}
  const L=document.getElementById('lines');L.innerHTML='';
  for(const k in cart){const e=cart[k];if(!e||!e.q)continue;const it=ITEMS[k];
   const up=uprice(it,e.u);
@@ -2013,6 +2029,8 @@ function showSent(rec,ok){
 }
 async function sendOrder(){
  if(window._sending)return;
+ if(!priceReady()){alert(PRICE_STATE==='error'?'الأسعار مش متاحة دلوقتي — اضغط تحديث وجرّب تاني':'الأسعار لسه بتحمل — استنى لحظة وجرّب تاني');return;}
+ for(const _k in cart){const _e=cart[_k];if(_e&&_e.q&&ITEMS[_k]&&ITEMS[_k].p==null){alert('فيه صنف سعره مش متاح دلوقتي — شيله من السلة الأول');return;}}
  const miss=validateCust();if(miss){alert('من فضلك أكمل بيانات صاحب الطلب:\n'+miss);return;}
  const rec=buildOrderRecord();if(!rec)return;
  window._sending=true;
@@ -2021,7 +2039,7 @@ async function sendOrder(){
  saveOrderRecord(rec);
  if(rec.rw){rwUse(rec.net||0);}
  const ok=await pushOrder(rec);
- window._sending=false;btn.textContent=oldTxt;btn.disabled=false;
+ window._sending=false;btn.textContent=oldTxt;btn.disabled=!priceReady();
  for(const k in cart)delete cart[k];discPct=0;save();
  document.getElementById('modal').classList.remove('open');
  document.getElementById('step2').style.display='none';document.getElementById('step1').style.display='flex';
@@ -2031,44 +2049,65 @@ async function sendOrder(){
 }
 document.getElementById('share').onclick=async()=>{await sendOrder();};
 
-// ===== Supabase price store =====
+// ===== v63: الأسعار من السيرفر بس — مفيش أي سعر مدمج في الكود =====
 const SUPA_URL='https://zeaatjgjlgwydzrxfmzn.supabase.co';
 const SUPA_ANON='sb_publishable_czUddzL4LyA5bbP74jizlw_vcEH-f-R';
 const ADMIN_EMAIL='admin@geviss-egypt.github.io';
 let adminTok=null;
+// idle = لسه، loading = بتحمل، ready = جاهزة، error = فشلت
+let PRICE_STATE='idle',PRICE_TS=null,PRICE_TRIES=0;
 function r2(x){return Math.round((Number(x)||0)*100)/100;}
+function priceReady(){return PRICE_STATE==='ready';}
 function applyPrices(map){let n=0;ITEMS.forEach(it=>{if(map&&Object.prototype.hasOwnProperty.call(map,it.name)){it.p=map[it.name];n++;}});return n;}
-async function fetchPrices(){
+function refreshPriceUI(){
+ try{if(typeof renderGrid==='function')renderGrid();}catch(e){}
+ try{if(typeof renderBar==='function')renderBar();}catch(e){}
+ try{showPriceNote(PRICE_TS);}catch(e){}
+ try{const b=document.getElementById('aSave');if(b){const off=!priceReady();b.disabled=off;b.style.opacity=off?'.5':'1';b.style.pointerEvents=off?'none':'auto';}}catch(e){}
+ try{const s=document.getElementById('share');if(s&&!window._sending){const off=!priceReady()||!canSeePrices();s.disabled=off;s.style.opacity=off?'.55':'1';}}catch(e){}
+ try{const g=document.getElementById('goCheck');if(g){const off=!priceReady();g.disabled=off;g.style.opacity=off?'.55':'1';}}catch(e){}
+}
+async function loadPrices(){
+ if(PRICE_STATE==='loading')return false;
+ if(!canSeePrices()){PRICE_STATE='idle';refreshPriceUI();return false;}
+ PRICE_STATE='loading';PRICE_TRIES++;refreshPriceUI();
+ var pr=null,ts=null;
  try{
   var a=null,c=null;
   try{a=JSON.parse(localStorage.getItem('gv_acct')||'null');}catch(e){}
   try{c=JSON.parse(localStorage.getItem('gv_cust')||'null');}catch(e){}
-  var pr=null,ts=null;
   if(a&&a.u&&a.h){
    try{
     const r=await fetch(SUPA_URL+'/rest/v1/rpc/price_list',{method:'POST',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+SUPA_ANON,'Content-Type':'application/json'},body:JSON.stringify({p_phone:(c&&c.phone)||'',p_user:a.u,p_hash:a.h})});
-    if(r.ok){const j=await r.json();if(j&&j.prices){pr=j.prices;ts=j.updated_at||null;}}
+    if(r.ok){const j=await r.json();if(j&&j.prices&&Object.keys(j.prices).length){pr=j.prices;ts=j.updated_at||null;}}
    }catch(e){}
   }
-  if(!pr){
+  if(!pr&&adminTok){
    try{
-    const r2=await fetch(SUPA_URL+'/rest/v1/price_store?id=eq.1&select=payload,updated_at',{headers:{apikey:SUPA_ANON,Authorization:'Bearer '+(adminTok||SUPA_ANON)}});
+    const r2=await fetch(SUPA_URL+'/rest/v1/price_store?id=eq.1&select=payload,updated_at',{headers:{apikey:SUPA_ANON,Authorization:'Bearer '+adminTok}});
     if(r2.ok){const rows=await r2.json();if(rows&&rows[0]&&rows[0].payload&&rows[0].payload.prices){pr=rows[0].payload.prices;ts=rows[0].updated_at;}}
    }catch(e){}
   }
-  if(!pr)return false;
-  localStorage.setItem('gv_prices',JSON.stringify({prices:pr,updated_at:ts||new Date().toISOString()}));
-  applyPrices(pr);renderGrid();renderBar();showPriceNote(ts);
-  return true;
- }catch(e){return false;}
+ }catch(e){}
+ if(pr){PRICE_TS=ts||null;applyPrices(pr);PRICE_STATE='ready';}
+ else{PRICE_STATE='error';}
+ refreshPriceUI();
+ return PRICE_STATE==='ready';
 }
 function showPriceNote(ts){
  const el=document.getElementById('pfoot');if(!el)return;
+ if(PRICE_STATE==='error'){el.textContent='الأسعار مش متاحة دلوقتي — اضغط «تحديث» عشان نحاول تاني';return;}
+ if(PRICE_STATE==='loading'){el.textContent='جاري تحميل الأسعار من السيرفر…';return;}
+ if(PRICE_STATE!=='ready'){el.textContent='';return;}
  if(ts){const d=new Date(ts);el.textContent='آخر تحديث للأسعار: '+d.toLocaleDateString('ar-EG-u-nu-latn')+' '+d.toLocaleTimeString('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit'})+' — الأسعار: سعر الجمهور من قائمة الأسعار الرسمية';}
 }
+document.addEventListener('click',function(e){
+ var t=e.target&&e.target.closest?e.target.closest('.prretry, #prRetry'):null;
+ if(t){e.preventDefault();e.stopPropagation();loadPrices();}
+},true);
 (function(){
- try{const c=JSON.parse(localStorage.getItem('gv_prices')||'null');if(c&&c.prices){applyPrices(c.prices);showPriceNote(c.updated_at);}}catch(e){}
- fetchPrices();
+ try{localStorage.removeItem('gv_prices');}catch(e){}   // v63: مفيش أسعار محفوظة على الجهاز — كل حاجة من السيرفر
+ if(canSeePrices())loadPrices();else refreshPriceUI();
 })();
 
 // ===== customer info =====
@@ -2161,6 +2200,7 @@ document.getElementById('aEnter').onclick=async()=>{
   const r=await fetch(SUPA_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:SUPA_ANON,'Content-Type':'application/json'},body:JSON.stringify({email:ADMIN_EMAIL,password:pw})});
   if(!r.ok){err.textContent='كلمة السر غير صحيحة';return;}
   const j=await r.json();adminTok=j.access_token;setAdminDevice(true);try{amodal.style.bottom='';}catch(e){}
+  try{loadPrices();}catch(e){}
   try{closeGate();syncChip();renderGrid();}catch(e){}
   err.textContent='';document.getElementById('aLock').style.display='none';
   const p=document.getElementById('aPanel');p.style.display='flex';setAMode('dash');
@@ -2185,14 +2225,15 @@ function renderAdmin(){
 }
 document.getElementById('aQ').addEventListener('input',()=>{if(aMode==='orders')renderOrdersAdmin();else renderAdmin();});
 document.getElementById('aSave').onclick=async()=>{
- const msg=document.getElementById('aMsg');msg.textContent='جارٍ الحفظ…';
+ const msg=document.getElementById('aMsg');
+ if(!priceReady()){msg.textContent='الأسعار مش متحمّلة من السيرفر — اضغط «تحديث» الأول. مفيش حفظ قبل ما القراءة تنجح';return;}
+ msg.textContent='جارٍ الحفظ…';
  const map={};ITEMS.forEach(it=>{if(it.off)return;map[it.name]=pending.hasOwnProperty(it.name)?pending[it.name]:it.p;});
  try{
   const r=await fetch(SUPA_URL+'/rest/v1/price_store?id=eq.1',{method:'PATCH',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+adminTok,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({payload:{prices:map},updated_at:new Date().toISOString()})});
   if(!r.ok){msg.textContent='فشل الحفظ — سجل دخول تاني';return;}
   ITEMS.forEach(it=>{if(pending.hasOwnProperty(it.name)){it.p=pending[it.name];delete pending[it.name];}});
   for(const k in pending)delete pending[k];
-  localStorage.setItem('gv_prices',JSON.stringify({prices:map,updated_at:new Date().toISOString()}));
   renderGrid();renderBar();renderAdmin();showPriceNote(new Date().toISOString());
   msg.textContent='تم حفظ الأسعار وهتظهر لكل المستخدمين ✓';
  }catch(e){msg.textContent='مشكلة في الاتصال';}
@@ -2201,10 +2242,10 @@ async function refreshPricesAdmin(){
  const m=document.getElementById('aMsg');if(!m)return;
  try{
   m.textContent='جارٍ تحديث الأسعار من السيرفر…';
-  const ok=await fetchPrices();
+  const ok=await loadPrices();
   renderAdmin();
-  m.textContent=ok?'الأسعار محدّثة من السيرفر ✓':'مش قادر أقرا الأسعار من السيرفر — متحفظش قبل ما القراءة تنجح عشان ماتمسحش أسعار جديدة';
- }catch(e){m.textContent='مش قادر أقرا الأسعار من السيرفر — متحفظش قبل ما القراءة تنجح عشان ماتمسحش أسعار جديدة';}
+  m.textContent=ok?'الأسعار محدّثة من السيرفر ✓':'مش قادر أقرا الأسعار من السيرفر — الحفظ مقفول لحد ما القراءة تنجح';
+ }catch(e){m.textContent='مش قادر أقرا الأسعار من السيرفر — الحفظ مقفول لحد ما القراءة تنجح';}
 }
 let aMode='dash';
 function setAMode(m){aMode=m;
@@ -2848,7 +2889,7 @@ renderGrid();renderBar();
 /* v55: تحديث إجباري — لو على السيرفر إصدار أحدث من اللي شغال، نمسح الكاش ونعيد التحميل مرة واحدة */
 (function(){
  if(!('serviceWorker' in navigator))return;
- var BUILD=62, FLAG='gv_updated_'+BUILD, reloaded=false;
+ var BUILD=63, FLAG='gv_updated_'+BUILD, reloaded=false;
  navigator.serviceWorker.addEventListener('controllerchange',function(){
   if(reloaded)return;reloaded=true;
   try{sessionStorage.removeItem(FLAG);}catch(e){}
@@ -3044,7 +3085,7 @@ function openGate(back){
   var hd=g.querySelector('.ghead');if(hd)hd.appendChild(bx);
   bx.onclick=function(){g.classList.remove('open');document.documentElement.style.overflow='';try{if(window.renderGrid)renderGrid();}catch(e){}};
  }
- bx.style.display=back?'block':'none';
+ bx.style.display=(back||pend)?'block':'none';
  g.classList.add('open');
 }
 function closeGate(){const g=document.getElementById('gate');if(g)g.classList.remove('open');}
@@ -3158,12 +3199,26 @@ document.getElementById('gGo').onclick=doRegister;
 document.getElementById('gVisitor').onclick=()=>{setVisitorMode(true);closeGate();toast('بتتصفح كزائر — الأسعار مخفية');renderGrid();};
 document.getElementById('gVisitor2').onclick=()=>{setVisitorMode(true);closeGate();renderGrid();};
 let pendTimer=null;
+// v63: شريط حالة للحساب المنتظر أو الموقوف — من غير ما نقفل الشاشة على الأسعار
+function pendBanner(kind){
+ try{
+  var old=document.getElementById('gvPendBar');if(old)old.remove();
+  var rej=(kind==='rej');
+  var d=document.createElement('div');d.id='gvPendBar';
+  d.style.cssText='position:sticky;top:0;z-index:900;background:'+(rej?'#fdecea':'#fff7e6')+';border-bottom:1px solid '+(rej?'#f5c2c0':'#f0d9a8')+';color:'+(rej?'#8a1f11':'#7a4a00')+';font-size:12.5px;font-weight:700;padding:9px 12px;display:flex;gap:8px;align-items:center;justify-content:space-between;line-height:1.6';
+  d.innerHTML='<span>'+(rej?'حسابك موقوف دلوقتي — كلّم الإدارة عشان يتفتح تاني.':'حسابك لسه منتظر موافقة الإدارة — الأسعار ظاهرة لك، والطلب مقفول لحد ما نوافق.')+'</span><button id="gvPendBtn" style="border:0;background:'+(rej?'#B12704':'#B12704')+';color:#fff;border-radius:10px;padding:7px 10px;font-family:inherit;font-size:12px;font-weight:800;flex:0 0 auto">التفاصيل</button>';
+  var host=document.getElementById('grid')?document.getElementById('grid').parentNode:document.body;
+  host.insertBefore(d,host.firstChild);
+  var b=document.getElementById('gvPendBtn');if(b)b.onclick=function(){openGate(true);};
+ }catch(e){}
+}
+function pendBannerOff(){try{var d=document.getElementById('gvPendBar');if(d)d.remove();}catch(e){}}
 function startPendPoll(){
  if(pendTimer)return;
  pendTimer=setInterval(async()=>{
   if(!CUST||CUST.status!=='pending'){clearInterval(pendTimer);pendTimer=null;return;}
   const st=await checkCustomerStatus(CUST.phone);
-  if(st==='accepted'){clearInterval(pendTimer);pendTimer=null;setCust(Object.assign({},CUST,{status:'verified'}));closeGate();syncChip();renderGrid();fetchPoints();try{window.showBioBar&&window.showBioBar();}catch(e){}toast('تم التأكيد — الأسعار اتفتحت ✓');}
+  if(st==='accepted'){clearInterval(pendTimer);pendTimer=null;setCust(Object.assign({},CUST,{status:'verified'}));closeGate();syncChip();renderGrid();fetchPoints();try{pendBannerOff();}catch(e){}try{window.showBioBar&&window.showBioBar();}catch(e){}toast('تم التأكيد — الأسعار اتفتحت ✓');}
  },45000);
 }
 document.getElementById('gPhone').addEventListener('keydown',e=>{if(e.key==='Enter')doRegister();});
@@ -3173,8 +3228,9 @@ function gv34Init(){
  if(!CUST){if(!isVisitorMode()&&!isAdminDevice()){try{closeGate();}catch(e){}}}   // مفيش عميل: شاشة الدخول هي اللي تظهر (مش التسجيل)
  else{
   if(CUST.name){const gn=document.getElementById('greetName');if(gn)gn.textContent=gvGN('أهلاً '+CUST.name);}
-  if(CUST.status==='pending'&&!isVisitorMode())openGate();
-  if(CUST.status==='pending'){startPendPoll();checkCustomerStatus(CUST.phone).then(st=>{if(st==='accepted'){setCust(Object.assign({},CUST,{status:'verified'}));closeGate();syncChip();renderGrid();fetchPoints();try{window.showBioBar&&window.showBioBar();}catch(e){}}});}
+  if(CUST.status==='pending'&&!isVisitorMode())pendBanner('pend');   // v63: المنتظر يشوف الأسعار — شريط تنبيه بدل ما نقفل الشاشة
+  if(custRejected())pendBanner('rej');
+  if(CUST.status==='pending'){startPendPoll();checkCustomerStatus(CUST.phone).then(st=>{if(st==='accepted'){setCust(Object.assign({},CUST,{status:'verified'}));closeGate();syncChip();renderGrid();fetchPoints();try{pendBannerOff();}catch(e){}try{window.showBioBar&&window.showBioBar();}catch(e){}}});}
   if(custVerified())fetchPoints();
  }
  // زر تسجيل صغير في الهيدر
