@@ -846,7 +846,7 @@ body.dark #gvacc .ab.danger{background:#121c30;color:#ff9a8a;border-color:#4a253
 <header>
 <div class="hrow2">
 <div class="avatar"><img class="logo" src="img/geviss-web-logo.png" alt="GEVISS"></div>
-<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 66</div></div></div>
+<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 67</div></div></div>
 <button id="qBtn" type="button" aria-label="بحث" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
@@ -855,7 +855,7 @@ body.dark #gvacc .ab.danger{background:#121c30;color:#ff9a8a;border-color:#4a253
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 66</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 67</div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -871,7 +871,7 @@ body.dark #gvacc .ab.danger{background:#121c30;color:#ff9a8a;border-color:#4a253
 <div class="mrow"><input id="trIn" placeholder="الصق لينك تتبع الطلب هنا"><button id="trGo">تتبّع</button></div>
 <button class="mb" id="moreOrders">سجل الطلبات</button>
 <button class="mb" id="admLink" type="button" style="display:flex;align-items:center;justify-content:center;gap:8px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>الإدارة</span></button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 66</div>
+<div class="mver" id="mver">جيفز مصر — الإصدار 67</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -1110,7 +1110,7 @@ const ST_RECV='تم استلام الطلب',ST_WORK='تحت التنفيذ',ST_
 const ORD_STATUSES=[ST_RECV,ST_WORK,ST_READY,ST_DONE];
 const ST_STEPS=['اتبعت',ST_RECV,ST_WORK,ST_READY,ST_DONE];
 function loadOrders(){try{return JSON.parse(localStorage.getItem('gv_orders')||'[]');}catch(e){return[];}}
-function saveOrders(o){localStorage.setItem('gv_orders',JSON.stringify(o));}
+function saveOrders(o){try{localStorage.setItem('gv_orders',JSON.stringify(o));return true;}catch(e){try{console.warn('gv_orders save failed',e);}catch(_){}return false;}}
 function normStatus(st){const s=String(st||'').trim();
  if(s===ST_RECV||s===ST_WORK||s===ST_READY||s===ST_DONE||s===ST_CANCEL)return s;
  if(s==='جديد')return ST_RECV;if(s==='مؤكد')return ST_WORK;if(s==='مسلّم'||s==='مسلم')return ST_DONE;
@@ -1150,7 +1150,7 @@ function migrateV6(){
  });
  saveOrders(keep);
 }
-function saveOrderRecord(rec){const ords=loadOrders();const i=ords.findIndex(x=>x.id===rec.id);if(i>=0)ords[i]=rec;else ords.push(rec);saveOrders(ords);}
+function saveOrderRecord(rec){const ords=loadOrders();const i=ords.findIndex(x=>x.id===rec.id);if(i>=0)ords[i]=rec;else ords.push(rec);return saveOrders(ords);}
 async function refreshMyOrders(){
  try{await syncPendingOrders();}catch(e){}
  const ords=loadOrders();
@@ -1700,15 +1700,18 @@ function buildOrderRecord(){
 }
 async function pushOrder(o){
  if(!o||!o.uid)return false;
+ var ctl=null,to=null;
  try{
-  const r=await fetch(SUPA_URL+'/rest/v1/orders',{method:'POST',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+SUPA_ANON,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({id:o.uid,status:normStatus(o.status),payload:o})});
-  if(r.ok||r.status===409){o.synced=true;saveOrderRecord(o);return true;}
+  ctl=new AbortController();to=setTimeout(function(){try{ctl.abort();}catch(e){}},18000);
+  const r=await fetch(SUPA_URL+'/rest/v1/orders',{method:'POST',signal:ctl.signal,headers:{apikey:SUPA_ANON,Authorization:'Bearer '+SUPA_ANON,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({id:o.uid,status:normStatus(o.status),payload:o})});
+  if(r.ok||r.status===409){o.synced=true;o.conflict=false;saveOrderRecord(o);return true;}
  }catch(e){}
+ finally{try{clearTimeout(to);}catch(e){}}
  return false;
 }
 async function syncPendingOrders(){
  const ords=loadOrders();let n=0;
- for(const o of ords){if(!o.synced&&o.uid){if(await pushOrder(o))n++;}}
+ for(const o of ords){if(!o.synced&&o.uid&&!o.conflict){if(await pushOrder(o))n++;}}
  return n;
 }
 // ================= صورة الطلب (PNG) و PDF للمشاركة =================
@@ -2036,10 +2039,14 @@ async function sendOrder(){
  window._sending=true;
  const btn=document.getElementById('share');const oldTxt=btn.textContent;
  btn.textContent='جارٍ إرسال الطلب…';btn.disabled=true;
- saveOrderRecord(rec);
+ let saved=true;
+ try{saved=(saveOrderRecord(rec)!==false);}catch(e){saved=false;}
  if(rec.rw){rwUse(rec.net||0);}
- const ok=await pushOrder(rec);
- window._sending=false;btn.textContent=oldTxt;btn.disabled=!priceReady();
+ let ok=false;
+ try{ok=await pushOrder(rec);}
+ catch(e){ok=false;}
+ finally{window._sending=false;btn.textContent=oldTxt;btn.disabled=!priceReady();}
+ if(!saved){try{toast('مش قادر أحفظ الطلب على الجهاز — فضّي مساحة وحاول تاني');}catch(e){}}
  for(const k in cart)delete cart[k];discPct=0;save();
  document.getElementById('modal').classList.remove('open');
  document.getElementById('step2').style.display='none';document.getElementById('step1').style.display='flex';
@@ -2926,7 +2933,7 @@ renderGrid();renderBar();
 /* v55: تحديث إجباري — لو على السيرفر إصدار أحدث من اللي شغال، نمسح الكاش ونعيد التحميل مرة واحدة */
 (function(){
  if(!('serviceWorker' in navigator))return;
- var BUILD=66, FLAG='gv_updated_'+BUILD, reloaded=false;
+ var BUILD=67, FLAG='gv_updated_'+BUILD, reloaded=false;
  navigator.serviceWorker.addEventListener('controllerchange',function(){
   if(reloaded)return;reloaded=true;
   try{sessionStorage.removeItem(FLAG);}catch(e){}
