@@ -812,6 +812,42 @@ body.dark #gvacc .ar span{color:#a9b6cf}
 body.dark #gvacc .ab{background:#18223c;color:#e8ecf5}
 body.dark #gvacc .ab.danger{background:#121c30;color:#ff9a8a;border-color:#4a2530}
 </style>
+<style id="v69sel">
+/* v69: القوائم المنسدلة بنفس أسلوب صفوف الأقسام: سهم في دايرة متحرك + نبض خفيف */
+#gate select.gf,.setf select{-webkit-appearance:none!important;appearance:none!important;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'><circle cx='13' cy='13' r='13' fill='%23b32f0e'/><path d='M8 11l5 5 5-5' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>")!important;background-repeat:no-repeat!important;background-position:12px 50%!important;background-size:26px 26px!important;padding-left:48px!important;border:1.5px solid #f3c8b7!important;animation:selcue 2.6s ease-in-out infinite,selnudge 2.6s ease-in-out infinite}
+@keyframes selcue{0%,100%{box-shadow:0 0 0 0 rgba(177,39,4,.18)}55%{box-shadow:0 0 0 4px rgba(177,39,4,0)}}
+@keyframes selnudge{0%,60%,100%{background-position:12px 50%}70%{background-position:12px calc(50% + 3px)}82%{background-position:12px 50%}}
+@media (prefers-reduced-motion:reduce){#gate select.gf,.setf select{animation:none}}
+</style>
+<style id="v70pend">
+/* v70: شاشة الانتظار — كل سطر في سطره وبارتفاعه التلقائي، من غير أي تراكب */
+#gate #gatePend{display:none}
+#gate #gatePend>*{position:static!important;float:none!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;white-space:normal!important;overflow-wrap:anywhere;word-break:normal;box-sizing:border-box;max-width:100%}
+#gate #gatePend .gpulse{display:flex!important;justify-content:center;flex-wrap:wrap;line-height:1.6;margin:2px 0 12px}
+#gate #gatePend .gsub,#gate #gatePend .gnote{display:block!important;line-height:1.9!important;margin:0 0 10px!important;text-align:center}
+#gate #gatePend h2{display:block;line-height:1.5!important;margin:0 0 8px!important;text-align:center}
+#gate #gatePend .gvbtn{display:block;width:100%;line-height:1.5;margin-top:10px!important}
+</style>
+<style id="v70more">
+/* v70: ترتيب شاشة «المزيد» — نفس النصوص والوظائف، الشكل والمسافات بس */
+#moreov .msheet{gap:12px!important;padding-top:16px!important}
+#moreov .msheet .mt{font-size:12.5px;font-weight:800;margin:0;line-height:1.6;min-height:18px;display:flex;align-items:center;justify-content:flex-start}
+#moreov .msheet>.mb,#moreov .msheet>#gvAcctBox>.mb{display:flex!important;align-items:center;justify-content:center;width:100%!important;box-sizing:border-box;min-height:48px;padding:12px 16px!important;margin:0!important;text-align:center;line-height:1.5;border-radius:12px}
+#moreov .msheet>#gvAcctBox{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0;padding:0}
+#moreov .msheet>#gvAcctBox>.mt,#moreov .msheet>#gvAcctBox>#gvAcctLine,#moreov .msheet>#gvAcctBox>#gvBioRow{grid-column:1/-1}
+#moreov .msheet>#gvAcctBox>#gvAcctLine{margin:0!important;padding:2px 0}
+/* التلاتة في سطر واحد: عرض متساوي، ارتفاع واحد، ونص سطرين بالكتير */
+#moreov .msheet>#gvAcctBox>#gvChgU,#moreov .msheet>#gvAcctBox>#gvChg,#moreov .msheet>#gvAcctBox>#gvOut{display:flex!important;align-items:center;justify-content:center;width:auto!important;min-width:0;min-height:58px;box-sizing:border-box;padding:7px 6px!important;margin:0!important;font-size:13px;line-height:1.35;text-align:center;white-space:normal;overflow-wrap:anywhere;border-radius:12px}
+/* سجل الطلبات + الإدارة في صف واحد بعمودين متساويين، بنفس ارتفاع زراير الحساب */
+#moreov .msheet{display:grid!important;grid-template-columns:1fr 1fr;gap:12px!important;align-content:start}
+#moreov .msheet>.mh,#moreov .msheet>#installBtn,#moreov .msheet>.mt,#moreov .msheet>.mrow,#moreov .msheet>#gvAcctBox,#moreov .msheet>.mver{grid-column:1/-1}
+#moreov .msheet>#moreOrders,#moreov .msheet>#admLink{min-height:58px;margin:0!important;padding:12px 8px!important}
+#moreov .msheet .mrow{display:flex;gap:8px;align-items:stretch;margin:0}
+#moreov .msheet .mrow input{height:48px;box-sizing:border-box;margin:0}
+#moreov .msheet .mrow button{flex:0 0 92px;width:92px;height:48px;min-height:48px;padding:0!important;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+#moreov .msheet #gvOut{background:#fdecea!important;color:#9c2b1e!important;border:1px solid #f1c9c2!important}
+body.dark #moreov .msheet #gvOut{background:#2b1a1a!important;color:#ffb3a7!important;border-color:#4a2a26!important}
+</style>
 </head>
 <body>
 <div id="gate">
@@ -846,7 +882,7 @@ body.dark #gvacc .ab.danger{background:#121c30;color:#ff9a8a;border-color:#4a253
 <header>
 <div class="hrow2">
 <div class="avatar"><img class="logo" src="img/geviss-web-logo.png" alt="GEVISS"></div>
-<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 67</div></div></div>
+<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 70</div></div></div>
 <button id="qBtn" type="button" aria-label="بحث" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
@@ -855,7 +891,7 @@ body.dark #gvacc .ab.danger{background:#121c30;color:#ff9a8a;border-color:#4a253
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 67</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 70</div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -871,7 +907,7 @@ body.dark #gvacc .ab.danger{background:#121c30;color:#ff9a8a;border-color:#4a253
 <div class="mrow"><input id="trIn" placeholder="الصق لينك تتبع الطلب هنا"><button id="trGo">تتبّع</button></div>
 <button class="mb" id="moreOrders">سجل الطلبات</button>
 <button class="mb" id="admLink" type="button" style="display:flex;align-items:center;justify-content:center;gap:8px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>الإدارة</span></button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 67</div>
+<div class="mver" id="mver">جيفز مصر — الإصدار 70</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -949,6 +985,7 @@ const CONFIG={
  // الجايزة المخفية: مفيش لها رقم ولا نسبة ولا نص في التطبيق — صندوق على المسار وبس
  verifyMode:'blocklist',   // 'blocklist' = يمنع أرقام الموزعين بس | 'existing' = لازم الرقم عنده طلب قديم | 'off' = مفيش تحقق
  requireApproval:true,     // كل تسجيل جديد بيقف على الموافقة لحد ما الإدارة توافق
+ keepLogin:true,           // v68: العميل يسجل دخول مرة واحدة ويفضل داخول بعد قفل التطبيق/فتحه وتحديث النسخة. false = يطلب دخول كل مرة على اللابتوب/الديسكتوب
  freeShipping:true,
  pickup:true,
  pickupNote:'استلام من وكيل أو موزع — بدون ذكر أسماء'
@@ -1042,9 +1079,10 @@ const CHEST_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 const CARTON_SVG='<svg viewBox="0 0 24 24" fill="none" style="width:100%;height:auto"><path d="M3.2 8.2 12 4l8.8 4.2v8.6L12 21 3.2 16.8z" fill="#e8a33d" stroke="#b97f22" stroke-width="1.2" stroke-linejoin="round"/><path d="M3.2 8.2 12 12.4l8.8-4.2" stroke="#b97f22" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 12.4V21" stroke="#b97f22" stroke-width="1.2"/><path d="M7.6 6.1 16.4 10.3" stroke="#b97f22" stroke-width="1.2"/></svg>';
 var gvLastUnlock=0;
 function gvPhone(){try{return /Android|iPhone|iPad|iPod|Mobile|Windows Phone|Opera Mini/i.test(navigator.userAgent);}catch(e){return false;}}
-function sess(){try{return sessionStorage.getItem('gv_sess')==='1';}catch(e){return false;}}
-function sessOn(){try{sessionStorage.setItem('gv_sess','1');sessionStorage.setItem('gv_unl','1');}catch(e){}}
-function sessOff(){try{sessionStorage.removeItem('gv_sess');sessionStorage.removeItem('gv_unl');}catch(e){}}
+// v68: الجلسة بتتحفظ على الجهاز (localStorage) مش في التاب، عشان تفضل بعد قفل التطبيق وتحديث النسخة
+function sess(){try{if(localStorage.getItem('gv_sess')==='1')return true;if(sessionStorage.getItem('gv_sess')==='1'){try{localStorage.setItem('gv_sess','1');}catch(e){}return true;}return false;}catch(e){return false;}}
+function sessOn(){try{localStorage.setItem('gv_sess','1');}catch(e){}try{sessionStorage.setItem('gv_sess','1');sessionStorage.setItem('gv_unl','1');}catch(e){}}
+function sessOff(){try{localStorage.removeItem('gv_sess');}catch(e){}try{sessionStorage.removeItem('gv_sess');sessionStorage.removeItem('gv_unl');}catch(e){}}
 function gvGN(txt){try{var gn=document.getElementById('greetName');if(!gn)return txt;var t=String(txt==null?'':txt);if(innerWidth<=400&&/^أهلاً/.test(t)){var r0=t.replace(/^أهلاً[،,]?\s*/,'').trim();if(r0&&r0!=='بيك')t=r0;}gn.textContent=t;return t;}catch(e){return txt;}}
 function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 const cart=JSON.parse(localStorage.getItem('gv_cart')||'{}');
@@ -1293,7 +1331,7 @@ function famBlock(list){
  });
  return out;
 }
-const accOpen=new Set([0]);
+const accOpen=new Set(); // v69: كل الأقسام مقفولة عند الفتح
 function accWrap(){
  const w=document.createElement('div');w.className='accw';w.style.gridColumn='1/-1';
  let h='<div class="accq">هتطلب إيه النهاردة؟<span>كل الأقسام في صفحة واحدة</span></div>';
@@ -2716,6 +2754,29 @@ async function waPoll(){
  finally{waPolling=false;}
 }
 setInterval(waPoll,45000);
+// v70: إشعار تسجيل جديد للأدمن — نص عام من غير اسم ولا رقم العميل
+let waCustPolling=false;
+async function waPollCust(){
+ if(waCustPolling||!adminTok||aBusy)return;
+ waCustPolling=true;
+ try{
+  const r=await fetch(SUPA_URL+'/rest/v1/customers?select=phone,status,created_at&status=eq.pending&order=created_at.desc&limit=100',{headers:{apikey:SUPA_ANON,Authorization:'Bearer '+adminTok}});
+  if(!r.ok)return;
+  const rows=await r.json();if(!Array.isArray(rows))return;
+  let seen=null;try{seen=JSON.parse(localStorage.getItem('gv_cust_seen')||'null');}catch(e){}
+  const ids=rows.map(x=>String(x.phone));
+  if(!Array.isArray(seen)){try{localStorage.setItem('gv_cust_seen',JSON.stringify(ids));}catch(e){}return;}
+  const fresh=ids.filter(x=>seen.indexOf(x)<0);
+  if(fresh.length){
+   try{localStorage.setItem('gv_cust_seen',JSON.stringify(ids));}catch(e){}
+   const txt=fresh.length===1?'👤 عميل جديد محتاج موافقة':'👤 '+fresh.length+' عملاء جدد محتاجين موافقة';
+   waBeep();waSysNotif('🔔 جيفز مصر — تسجيل جديد',txt);aToast(txt);
+  }
+ }catch(e){}
+ finally{waCustPolling=false;}
+}
+setInterval(waPollCust,45000);
+setTimeout(waPollCust,6000);
 async function patchOrder(id,body){
  try{const r=await fetch(SUPA_URL+'/rest/v1/orders?id=eq.'+id,{method:'PATCH',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+adminTok,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(body)});return r.ok;}catch(e){return false;}
 }
@@ -2933,7 +2994,7 @@ renderGrid();renderBar();
 /* v55: تحديث إجباري — لو على السيرفر إصدار أحدث من اللي شغال، نمسح الكاش ونعيد التحميل مرة واحدة */
 (function(){
  if(!('serviceWorker' in navigator))return;
- var BUILD=67, FLAG='gv_updated_'+BUILD, reloaded=false;
+ var BUILD=70, FLAG='gv_updated_'+BUILD, reloaded=false;
  navigator.serviceWorker.addEventListener('controllerchange',function(){
   if(reloaded)return;reloaded=true;
   try{sessionStorage.removeItem(FLAG);}catch(e){}
@@ -3078,15 +3139,33 @@ function setNav(){
 }
 const SUN='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5c542" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
 const MOON='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#33475b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>';
-function applyTheme(d){
+function applyTheme(d,persist){
  document.body.classList.toggle('dark',d);
  const b=document.getElementById('themeBtn');if(b)b.innerHTML=d?SUN:MOON;
  const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',d?'#0b1220':'#ffffff');
- try{localStorage.setItem('gv_theme',d?'dark':'light');}catch(e){}
+ if(persist!==false){try{localStorage.setItem('gv_theme',d?'dark':'light');}catch(e){}}
+}
+// v68: الوضع من اللينك — ?theme=dark | ?theme=light (بيتطبّق على التاب ده ومابيغيّرش اختيار العميل المحفوظ)
+function gvThemeParam(){
+ try{
+  var q=new URLSearchParams(location.search).get('theme');
+  if(!q)q=new URLSearchParams(String(location.hash||'').replace(/^#/,'')).get('theme');
+  q=String(q||'').trim().toLowerCase();
+  return (q==='dark'||q==='light')?q:'';
+ }catch(e){return '';}
 }
 (function(){
- applyTheme(localStorage.getItem('gv_theme')==='dark');
+ var _tp=gvThemeParam();
+ if(_tp)applyTheme(_tp==='dark',false);
+ else applyTheme(localStorage.getItem('gv_theme')==='dark');
  document.getElementById('themeBtn').onclick=()=>applyTheme(!document.body.classList.contains('dark'));
+ window.addEventListener('message',function(ev){
+  try{
+   var d=ev&&ev.data,v=(typeof d==='string')?d:(d&&(d.theme||d.value||d.mode))||'';
+   v=String(v||'').trim().toLowerCase();
+   if(v==='dark'||v==='light')applyTheme(v==='dark',false);
+  }catch(e){}
+ });
  const go=p=>{document.getElementById('q').value='';view=p;renderGrid();window.scrollTo(0,0);};
  const mo=document.getElementById('moreov');
  document.querySelectorAll('#nav [data-n]').forEach(b=>{
@@ -3201,7 +3280,7 @@ function fillCities(gov){
 
 async function doRegister(){
  const nm=(document.getElementById('gName').value||'').trim();
- const ph=arDigits(document.getElementById('gPhone').value||'').replace(/[^0-9]/g,'');
+ const ph=normPhone(document.getElementById('gPhone').value||'');   // v70: تطبيع (201xxxxxxxxx و+20 و٠١…) قبل التحقق والإرسال
  const gv=(document.getElementById('gGov').value||'').trim();
  const _cs=document.getElementById('gCity');
  const _ct0=_cs?(_cs.value||'').trim():'';
@@ -3210,7 +3289,7 @@ async function doRegister(){
  const st=(document.getElementById('gStreet').value||'').trim();
  gateErr('');gateOk('');
  if(nm.length<2){gateErr('اكتب اسم المحل أو الاسم');return;}
- if(ph.length<9){gateErr('اكتب رقم موبايل صحيح');return;}
+ if(!/^01[0-9]{9}$/.test(ph)){gateErr('اكتب رقم موبايل مصري صحيح (01xxxxxxxxx)');return;}
  if(!gv){gateErr('اختار المحافظة');return;}
  if(ct.length<2){gateErr('اختار المدينة أو المركز');return;}
  if(st.length<2){gateErr('اكتب العنوان (الشارع أو علامة مميزة)');return;}
@@ -3233,7 +3312,10 @@ if(CONFIG.requireApproval){status='pending';try{if((await checkCustomerStatus(ph
  try{sessOn();}catch(e){}
  try{const ca=document.getElementById('cAddr');if(ca&&!ca.value.trim())ca.value=[gv,ct,ar,st].filter(Boolean).join(' - ');}catch(e){}
  const rc=document.getElementById('regChip');if(rc)rc.textContent='حسابي';
- if(status==='pending'){const _rc={name:nm,phone:ph,gov:gv,city:ct,area:ar,street:st};const _ok=await pushCustomerRequest(_rc);openGate();if(!_ok){gvPendFail(true);toast('التسجيل مش وصل للسيرفر — جرّب تاني');}return;}
+ if(status==='pending'){const _rc={name:nm,phone:ph,gov:gv,city:ct,area:ar,street:st};let _ok=await pushCustomerRequest(_rc);
+  // v70: السيرفر بيرد 200 حتى لو رفض الرقم بصمت — نتأكد إن الصف اتسجل فعلًا
+  if(_ok){try{const _st=await checkCustomerStatus(ph);if(_st==='null'){_ok=false;try{localStorage.setItem('gv_reg_pending',JSON.stringify(_rc));}catch(e){}}}catch(e){}}
+  openGate();if(!_ok){gvPendFail(true);toast('التسجيل مش وصل للسيرفر — جرّب تاني');}return;}
  setVisitorMode(false);
  const gn=document.getElementById('greetName');if(gn)gn.textContent=gvGN('أهلاً '+nm);
  closeGate();toast('تم التسجيل — الأسعار اتفتحت ✓');
@@ -3257,6 +3339,24 @@ function pendBanner(kind){
  }catch(e){}
 }
 function pendBannerOff(){try{var d=document.getElementById('gvPendBar');if(d)d.remove();}catch(e){}}
+// v70: تسجيل pending رقمه محفوظ بصيغة غلط (زي 201091879999) — يتطبّع ويتبعت تاني لوحده
+(function(){
+ setTimeout(async function(){
+  try{
+   if(!CUST||CUST.status!=='pending')return;
+   const np=normPhone(CUST.phone||'');
+   if(!/^01[0-9]{9}$/.test(np))return;
+   const fixed=(np!==CUST.phone);
+   const st=await checkCustomerStatus(np);
+   if(st!=='null'&&st!==''&&!fixed)return;
+   if(st!=='null'&&st!==''&&fixed){setCust(Object.assign({},CUST,{phone:np}));return;}
+   if(st==='')return;
+   const rec={name:CUST.name||'',phone:np,gov:CUST.gov||'',city:CUST.city||'',area:CUST.area||'',street:CUST.street||''};
+   const ok=await pushCustomerRequest(rec);
+   if(ok){const st2=await checkCustomerStatus(np);if(st2!=='null'&&st2!==''){if(fixed)setCust(Object.assign({},CUST,{phone:np}));try{toast('تم إرسال تسجيلك للإدارة ✓');}catch(e){}}}
+  }catch(e){}
+ },4000);
+})();
 function startPendPoll(){
  if(pendTimer)return;
  pendTimer=setInterval(async()=>{
@@ -3630,7 +3730,7 @@ function retryAuthSync(){
   var url=SUPA_URL, key=SUPA_ANON;
   if(!url||!key)return Promise.resolve(false);
   return fetch(url+'/rest/v1/rpc/customer_auth_set',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},
-   body:JSON.stringify({p_phone:String(phone),p_user:rec.u,p_salt:rec.s,p_hash:rec.h})}).then(function(r){return r.ok;}).catch(function(){return false;});
+   body:JSON.stringify({p_phone:normPhone(String(phone)),p_user:rec.u,p_salt:rec.s,p_hash:rec.h})}).then(function(r){return r.ok;}).catch(function(){return false;});
  }catch(e){return Promise.resolve(false);}
 }
 function syncAuth(rec,u,p){
@@ -3852,9 +3952,9 @@ function gate(){
    show('login');
    return;
   }
-  // ===== لابتوب/ديسكتوب: قفل في كل فتح، مفيش جلسة محفوظة ولا بصمة =====
-  sessOff();
-  if(acct()){show('login');return;}
+  // ===== لابتوب/ديسكتوب =====
+  if(!CONFIG.keepLogin){sessOff();if(acct()){show('login');return;}}
+  else if(sess()){if(hasPk()&&!gvUnlockedThisTab()&&(Date.now()-gvLastUnlock>20000))show('bio');return;}
   show('login');                                          // جهاز جديد: شاشة دخول + «تسجيل حساب جديد» تحتها
  }catch(e){}
 }
@@ -3959,9 +4059,7 @@ function wire(){
  if(!sheet||el('gvAcctBox'))return;
  var ver=sheet.querySelector('#mver');
  var box=document.createElement('div');box.id='gvAcctBox';
- box.innerHTML='<div class="mt">الأمان</div>'
-  +'<button class="mb" id="gvBioRow">الدخول بالبصمة</button>'
-  +'<div class="mt">الحساب</div>'
+ box.innerHTML='<div class="mt">الحساب</div>'
   +'<div id="gvAcctLine" style="font-size:12px;font-weight:800;color:#231f20;text-align:center;margin:2px 0 8px"></div>'
   +'<button class="mb" id="gvChgU">تغيير اسم المستخدم</button>'
   +'<button class="mb" id="gvChg">تغيير باسورد الحساب</button>'
@@ -3971,7 +4069,7 @@ function wire(){
  el('gvChgU').onclick=function(){show('changeuser');};
  el('gvOut').onclick=function(){sessOff();show('login');};
  var bioPend=0,bioTimer=null;
- el('gvBioRow').onclick=function(){
+ var gbRow=el('gvBioRow'); if(gbRow)gbRow.onclick=function(){
   var b=el('gvBioRow');
   if(hasPk()){
    if(!bioPend){
