@@ -1,4 +1,4 @@
-const C='geviss-v72';
+const C='geviss-v73';
 const A=['./','index.html','manifest.json','logo.png','icon-180.png','icon-192.png','icon-512.png',
 'icon-192-maskable.png','icon-512-maskable.png',
 'fonts/cairo-arabic-400-normal.woff2','fonts/cairo-arabic-700-normal.woff2','fonts/cairo-arabic-800-normal.woff2',
@@ -18,5 +18,5 @@ self.addEventListener('fetch',e=>{
   e.respondWith(fetch(e.request,{cache:'reload'}).then(n=>{const cp=n.clone();caches.open(C).then(c=>c.put('./',cp));return n;}).catch(()=>caches.match('./')));
   return;
  }
- e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(n=>{if(url.origin===location.origin){const cp=n.clone();caches.open(C).then(c=>c.put(e.request,cp));}return n;}).catch(()=>r)));
+ e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(n=>{if(url.origin===location.origin){const cp=n.clone();caches.open(C).then(c=>c.put(e.request,cp));}return n;}).catch(()=>new Response('',{status:504,statusText:'Offline'}))));
 });
