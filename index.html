@@ -133,8 +133,11 @@ header .sub{font-size:11px;color:#cfcfcf;font-weight:400}
 #amodal .sheet>h2{background:#231f20;color:#fff;border:0;display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 12px}
 #aX{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:50%;width:32px;height:32px;font-size:16px;cursor:pointer}
 #aPanel{overflow:hidden}
-#aTabs{overflow-x:auto;padding-bottom:8px}
-#aTabs button{white-space:nowrap;flex:1 0 auto;padding:9px 12px}
+#aTabs{overflow:visible;padding-bottom:8px}
+#aTabs button{white-space:nowrap;padding:9px 6px}
+#aTabs{display:grid !important;grid-template-columns:repeat(3,1fr);gap:6px !important}
+#aTabs #aRef{flex:none !important;width:auto}
+#aRegN:not(:empty){display:inline-block;min-width:18px;padding:1px 6px;margin-inline-start:4px;border-radius:9px;background:#d93025;color:#fff;font-size:11px;line-height:16px;font-weight:800}
 .dgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:8px 0}
 .dcard{background:#fff;border-radius:12px;padding:12px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
 .dcard b{display:block;font-size:22px;font-weight:800;color:#231f20}
@@ -882,7 +885,7 @@ body.dark #moreov .msheet #gvOut{background:#2b1a1a!important;color:#ffb3a7!impo
 <header>
 <div class="hrow2">
 <div class="avatar"><img class="logo" src="img/geviss-web-logo.png" alt="GEVISS"></div>
-<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 70</div></div></div>
+<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 71</div></div></div>
 <button id="qBtn" type="button" aria-label="بحث" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
@@ -891,7 +894,7 @@ body.dark #moreov .msheet #gvOut{background:#2b1a1a!important;color:#ffb3a7!impo
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 70</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 71</div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -907,7 +910,7 @@ body.dark #moreov .msheet #gvOut{background:#2b1a1a!important;color:#ffb3a7!impo
 <div class="mrow"><input id="trIn" placeholder="الصق لينك تتبع الطلب هنا"><button id="trGo">تتبّع</button></div>
 <button class="mb" id="moreOrders">سجل الطلبات</button>
 <button class="mb" id="admLink" type="button" style="display:flex;align-items:center;justify-content:center;gap:8px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>الإدارة</span></button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 70</div>
+<div class="mver" id="mver">جيفز مصر — الإصدار 71</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -2249,7 +2252,7 @@ document.getElementById('aEnter').onclick=async()=>{
   try{loadPrices();}catch(e){}
   try{closeGate();syncChip();renderGrid();}catch(e){}
   err.textContent='';document.getElementById('aLock').style.display='none';
-  const p=document.getElementById('aPanel');p.style.display='flex';setAMode('dash');
+  const p=document.getElementById('aPanel');p.style.display='flex';setAMode('dash');try{setTimeout(waPollCust,800);}catch(e){}
  }catch(e){err.textContent='مشكلة في الاتصال — حاول تاني';}
 };
 document.getElementById('aPass').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('aEnter').click();});
@@ -2344,12 +2347,12 @@ async function fetchRegAdmin(){
  const L=document.getElementById('aList');L.innerHTML='<div style="padding:10px;color:#8a8a8e">جارٍ التحميل…</div>';
  let rows=null,err='';
  try{
-  const r=await fetch(SUPA_URL+'/rest/v1/customers?select=phone,name,city,status,created_at&order=created_at.desc&limit=100',{headers:{apikey:SUPA_ANON,Authorization:'Bearer '+adminTok}});
-  if(r.ok)rows=await r.json();else err='جدول العملاء مش موجود على السيرفر لسه — نفّذ ملف supabase-customers.sql الأول.';
+  const r=await fetch(SUPA_URL+'/rest/v1/customers?select=*&order=created_at.desc&limit=200',{headers:{apikey:SUPA_ANON,Authorization:'Bearer '+adminTok}});
+  if(r.ok)rows=await r.json();else if(r.status===401||r.status===403)err='انتهت جلسة الإدارة — اقفل الإدارة وادخل تاني.';else err='تعذّر تحميل التسجيلات (HTTP '+r.status+').';
  }catch(e){err='مشكلة في الاتصال';}
  L.innerHTML='';
  if(err){const d=document.createElement('div');d.style.cssText='padding:12px 10px;color:#B12704;font-weight:700;font-size:12.5px';d.textContent=err;L.appendChild(d);return;}
- if(!rows){return;}
+ if(!Array.isArray(rows)){return;}
  rows=rows.slice().sort(function(a,b){var r=function(x){return x.status==='pending'?0:(x.status==='rejected'?1:2)};return r(a)-r(b);});
  const pend=rows.filter(x=>x.status==='pending');
  const n=document.getElementById('aRegN');if(n)n.textContent=pend.length?('('+pend.length+')'):'';
@@ -2765,6 +2768,7 @@ async function waPollCust(){
   const rows=await r.json();if(!Array.isArray(rows))return;
   let seen=null;try{seen=JSON.parse(localStorage.getItem('gv_cust_seen')||'null');}catch(e){}
   const ids=rows.map(x=>String(x.phone));
+   try{const bn=document.getElementById('aRegN');if(bn)bn.textContent=rows.length?('('+rows.length+')'):'';}catch(e){}
   if(!Array.isArray(seen)){try{localStorage.setItem('gv_cust_seen',JSON.stringify(ids));}catch(e){}return;}
   const fresh=ids.filter(x=>seen.indexOf(x)<0);
   if(fresh.length){
@@ -2994,7 +2998,7 @@ renderGrid();renderBar();
 /* v55: تحديث إجباري — لو على السيرفر إصدار أحدث من اللي شغال، نمسح الكاش ونعيد التحميل مرة واحدة */
 (function(){
  if(!('serviceWorker' in navigator))return;
- var BUILD=70, FLAG='gv_updated_'+BUILD, reloaded=false;
+ var BUILD=71, FLAG='gv_updated_'+BUILD, reloaded=false;
  navigator.serviceWorker.addEventListener('controllerchange',function(){
   if(reloaded)return;reloaded=true;
   try{sessionStorage.removeItem(FLAG);}catch(e){}
