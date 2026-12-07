@@ -885,7 +885,7 @@ body.dark #moreov .msheet #gvOut{background:#2b1a1a!important;color:#ffb3a7!impo
 <header>
 <div class="hrow2">
 <div class="avatar"><img class="logo" src="img/geviss-web-logo.png" alt="GEVISS"></div>
-<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 74</div></div></div>
+<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 75</div></div></div>
 <button id="qBtn" type="button" aria-label="بحث" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
@@ -894,7 +894,7 @@ body.dark #moreov .msheet #gvOut{background:#2b1a1a!important;color:#ffb3a7!impo
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 74</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 75</div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -910,7 +910,7 @@ body.dark #moreov .msheet #gvOut{background:#2b1a1a!important;color:#ffb3a7!impo
 <div class="mrow"><input id="trIn" placeholder="الصق لينك تتبع الطلب هنا"><button id="trGo">تتبّع</button></div>
 <button class="mb" id="moreOrders">سجل الطلبات</button>
 <button class="mb" id="admLink" type="button" style="display:flex;align-items:center;justify-content:center;gap:8px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>الإدارة</span></button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 74</div>
+<div class="mver" id="mver">جيفز مصر — الإصدار 75</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -2384,6 +2384,15 @@ async function fetchRegAdmin(){
  rows=rows.slice().sort(function(a,b){var r=function(x){return x.status==='pending'?0:(x.status==='rejected'?1:2)};return r(a)-r(b);});
  const pend=rows.filter(x=>x.status==='pending');
  const n=document.getElementById('aRegN');if(n)n.textContent=pend.length?('('+pend.length+')'):'';
+ // v75: علامة «الرقم ده عليه طلبات قبل كده» — نداء واحد لكل القايمة، ولو فشل مفيش علامة (مفيش اعتماد تلقائي)
+ let hasOrders=new Set();
+ try{
+  const phs=rows.map(x=>String((x&&x.phone)||'')).filter(Boolean);
+  if(phs.length){
+   const r2=await fetch(SUPA_URL+'/rest/v1/rpc/phones_with_orders',{method:'POST',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+adminTok,'Content-Type':'application/json'},body:JSON.stringify({p_phones:phs})});
+   if(r2.ok){const arr=await r2.json();if(Array.isArray(arr))hasOrders=new Set(arr.map(s=>String(s).replace(/[^0-9]/g,'').slice(-9)));}
+  }
+ }catch(e){}
  if(!rows.length){const d=document.createElement('div');d.style.cssText='padding:12px 10px;color:#8a8a8e';d.textContent='مفيش تسجيلات لسه';L.appendChild(d);return;}
  rows.forEach(x=>{
   const d=document.createElement('div');
@@ -2395,6 +2404,7 @@ async function fetchRegAdmin(){
   d.innerHTML='<div style="display:flex;justify-content:space-between;gap:6px"><b>'+(x.name||'—')+'</b><span style="color:'+col+';font-weight:800">'+st+'</span></div>'+
    '<div style="color:#6f6f76;margin-top:2px">'+((x.phone||'')+' · '+dt)+'</div>'+
    '<div style="color:#231f20;margin-top:2px;font-weight:600">'+((ad||'—'))+'</div>'+
+   (hasOrders.has(String(x.phone||'').replace(/[^0-9]/g,'').slice(-9))?'<div style="display:inline-block;margin-top:5px;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;border-radius:7px;padding:3px 8px;font-weight:800;font-size:11px">الرقم ده عليه طلبات قبل كده</div>':'')+
    '';
   // v47: أربع أيقونات على كل تسجيل — موافق / معلق / مرفوض (بيتحذف فورًا) / حذف (بسؤال واحد)
   const bar=document.createElement('div');bar.style.cssText='display:flex;gap:5px;margin-top:7px';
@@ -3026,7 +3036,7 @@ renderGrid();renderBar();
 /* v55: تحديث إجباري — لو على السيرفر إصدار أحدث من اللي شغال، نمسح الكاش ونعيد التحميل مرة واحدة */
 (function(){
  if(!('serviceWorker' in navigator))return;
- var BUILD=74, FLAG='gv_updated_'+BUILD, reloaded=false;
+ var BUILD=75, FLAG='gv_updated_'+BUILD, reloaded=false;
  navigator.serviceWorker.addEventListener('controllerchange',function(){
   if(reloaded)return;reloaded=true;
   try{sessionStorage.removeItem(FLAG);}catch(e){}
