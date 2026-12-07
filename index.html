@@ -878,14 +878,14 @@ body.dark #moreov .msheet #gvOut{background:#2b1a1a!important;color:#ffb3a7!impo
    <div class="gsub">وصلنا بياناتك وهي متسجلة عند الإدارة. أول ما يتم التأكيد الأسعار هتفتح لوحدها.</div>
    <div class="gnote" id="gPendNote"></div>
    <div class="gsub" style="margin-top:8px">الشاشة دي هتتحدث لوحدها أول ما يتم التأكيد.</div>
-   <button class="gvbtn" id="gVisitor2">تصفح كزائر لحد ما يتم التأكيد</button>
+   <button class="gvbtn" id="gVisitor2">ابدأ تتصفح — الأسعار ظاهرة</button>
   </div>
  </div>
 </div>
 <header>
 <div class="hrow2">
 <div class="avatar"><img class="logo" src="img/geviss-web-logo.png" alt="GEVISS"></div>
-<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 72</div></div></div>
+<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 73</div></div></div>
 <button id="qBtn" type="button" aria-label="بحث" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
@@ -894,7 +894,7 @@ body.dark #moreov .msheet #gvOut{background:#2b1a1a!important;color:#ffb3a7!impo
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 72</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 73</div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -910,13 +910,13 @@ body.dark #moreov .msheet #gvOut{background:#2b1a1a!important;color:#ffb3a7!impo
 <div class="mrow"><input id="trIn" placeholder="الصق لينك تتبع الطلب هنا"><button id="trGo">تتبّع</button></div>
 <button class="mb" id="moreOrders">سجل الطلبات</button>
 <button class="mb" id="admLink" type="button" style="display:flex;align-items:center;justify-content:center;gap:8px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>الإدارة</span></button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 72</div>
+<div class="mver" id="mver">جيفز مصر — الإصدار 73</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
 <h2>بيانات التوصيل</h2>
 <div class="cinfo">
-<div class="lbl">لازم تسجل بياناتك الأول علشان يتبعت الطلب</div>
+<div class="lbl">بيانات التوصيل — عدّلها لو محتاج</div>
 <input id="cName" type="text" placeholder="الاسم *" autocomplete="name">
 <input id="cPhone" type="tel" placeholder="رقم التليفون *" inputmode="tel" autocomplete="tel">
 <input id="cAddr" type="text" placeholder="العنوان *" class="full" autocomplete="street-address">
@@ -1465,7 +1465,7 @@ function renderOrdersList(g,onlyPend){
   d.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><div style="font-weight:800;font-size:13px;color:#8a8a8e">طلب #${orderNo(o)}</div><div style="display:flex;align-items:center;gap:6px">${statusChip(o.status,o.legacy)}<button data-del="${o.id}" title="حذف من سجلي" style="border:0;background:#f1f1f2;color:#8a8a8e;border-radius:8px;padding:3px 9px;font-size:13px;font-weight:800;font-family:inherit;cursor:pointer">✕</button></div></div>
    <div class="name" style="height:auto;font-size:15px">${esc(o.cust&&o.cust.name||'بدون اسم')}</div>
    <div class="code">${dt.toLocaleDateString('ar-EG-u-nu-latn')} ${dt.toLocaleTimeString('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit'})}</div>
-   <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><div class="carton">${o.lines.length} صنف — ${o.pcs} قطعة${o.shared?'':' — لسه ما اتبعتش للإدارة'}${o.synced||o.legacy?'':' — مش متزامن'}</div><div class="price" style="white-space:nowrap">${fmt(o.net)} ج</div></div>
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><div class="carton">${o.lines.length} صنف — ${o.pcs} قطعة${o.synced||o.legacy?'':' — لسه ما اتبعتش للإدارة'}</div><div class="price" style="white-space:nowrap">${fmt(o.net)} ج</div></div>
    ${o.legacy?'<div class="code" style="color:#b45309;font-weight:800">طلب قديم — مش متسجل على السيرفر، مفيش متابعة لحالته</div>':stepperHTML(o.status)}`;
   d.onclick=()=>{view={page:'od',id:o.id};renderGrid();window.scrollTo(0,0);};
   const db=d.querySelector('[data-del]');
@@ -1474,20 +1474,26 @@ function renderOrdersList(g,onlyPend){
  });
  if(onlyPend){if(list.length){const sb=document.createElement('button');sb.className='sendall';sb.textContent='إرسال الطلبات المعلّقة دلوقتي';sb.onclick=async()=>{sb.disabled=true;sb.textContent='جارٍ الإرسال…';const n=await syncPendingOrders();toast(n?('اتبعت '+n+' طلب'):'مفيش اتصال — جرّب تاني');renderGrid();renderBar();};g.insertBefore(sb,g.firstChild);}return;}
  const rc=document.createElement('div');rc.className='card';rc.style.gridColumn='1/-1';
- rc.innerHTML=`<div class="name" style="height:auto;font-size:14px">استرجع طلباتي برقم الموبايل</div>
-  <div class="code">لو غيّرت التليفون — اكتب نفس الرقم اللي طلبت بيه. بيرجّع الحالة والتاريخ وعدد الأصناف والإجمالي بس.</div>
-  <div style="display:flex;gap:6px;margin-top:6px"><input id="odPh" inputmode="tel" placeholder="01xxxxxxxxx" style="flex:1;padding:10px;border:1px solid #d4d4d8;border-radius:9px;font-family:inherit;font-size:15px"><button id="odPhGo" style="background:#231f20;color:#fff;border:0;border-radius:9px;padding:10px 14px;font-weight:800;font-family:inherit">استرجاع</button></div>
+ rc.innerHTML=`<div class="name" style="height:auto;font-size:14px">استرجع طلباتي بالرقم والاسم</div>
+  <div class="code" style="white-space:normal;line-height:1.7">اكتب الرقم والاسم المسجل — لازم يطابقوا. بيرجّع الحالة والتاريخ وعدد الأصناف والإجمالي بس.</div>
+  <div style="display:flex;gap:6px;margin-top:6px"><input id="odPh" inputmode="tel" placeholder="01xxxxxxxxx" style="flex:1;padding:10px;border:1px solid #d4d4d8;border-radius:9px;font-family:inherit;font-size:15px"></div>
+  <div style="display:flex;gap:6px;margin-top:6px"><input id="odNm" placeholder="الاسم المسجل" style="flex:1;padding:10px;border:1px solid #d4d4d8;border-radius:9px;font-family:inherit;font-size:15px"><button id="odPhGo" style="background:#231f20;color:#fff;border:0;border-radius:9px;padding:10px 14px;font-weight:800;font-family:inherit">استرجاع</button></div>
   <div id="odPhOut" style="margin-top:8px"></div>`;
  g.appendChild(rc);
  rc.querySelector('#odPhGo').onclick=async()=>{
   const ph=arDigits(rc.querySelector('#odPh').value||'').replace(/[^0-9]/g,'');
+  const nm=String(rc.querySelector('#odNm').value||'').replace(/\s+/g,' ').trim();
   const out=rc.querySelector('#odPhOut');
   if(ph.length<9){out.innerHTML='<div style="color:#DC2626;font-weight:800;font-size:12px">اكتب رقم صحيح</div>';return;}
+  if(nm.length<3){out.innerHTML='<div style="color:#DC2626;font-weight:800;font-size:12px">اكتب الاسم المسجل مع الرقم</div>';return;}
   out.innerHTML='<div class="code">جارٍ البحث…</div>';
   try{
-   const r=await fetch(SUPA_URL+'/rest/v1/rpc/order_status_by_phone',{method:'POST',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+SUPA_ANON,'Content-Type':'application/json'},body:JSON.stringify({p_phone:ph})});
+   const r=await fetch(SUPA_URL+'/rest/v1/rpc/order_status_by_phone_name',{method:'POST',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+SUPA_ANON,'Content-Type':'application/json'},body:JSON.stringify({p_phone:ph,p_name:nm})});
+   if(!r.ok){let je=null;try{je=await r.json();}catch(e){}
+    if(je&&je.code==='PGRST202'){out.innerHTML='<div style="color:#B45309;font-weight:800;font-size:12px">الاسترجاع بالرقم والاسم محتاج تفعيل على السيرفر — كلّم الإدارة.</div>';return;}
+    out.innerHTML='<div style="color:#DC2626;font-weight:800;font-size:12px">مش قادر أسترجع دلوقتي — جرّب تاني</div>';return;}
    const rows=await r.json();
-   if(!Array.isArray(rows)||!rows.length){out.innerHTML='<div class="code">مفيش طلبات على الرقم ده</div>';return;}
+   if(!Array.isArray(rows)||!rows.length){out.innerHTML='<div class="code">مفيش طلبات مطابقة للرقم والاسم دول</div>';return;}
    out.innerHTML=rows.map(x=>{const dt=new Date(x.created_at);return `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;border-top:1px dashed #e5e5e5;padding-top:6px;margin-top:6px"><div><div style="font-weight:800;font-size:13px">طلب #${x.id?orderNo({uid:x.id}):String(x.no).padStart(3,'0')}</div><div class="code">${dt.toLocaleDateString('ar-EG-u-nu-latn')} ${dt.toLocaleTimeString('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit'})} — ${x.lines} صنف</div></div><div style="text-align:left"><div class="price" style="white-space:nowrap">${x.net!=null?fmt(x.net)+' ج':''}</div>${statusChip(x.status)}</div></div>`;}).join('');
   }catch(e){out.innerHTML='<div style="color:#DC2626;font-weight:800;font-size:12px">مشكلة في الاتصال</div>';}
  };
@@ -1704,6 +1710,8 @@ function renderTotals(){
 }
 function openCheckout(){
  if(!priceReady()){toast(PRICE_STATE==='error'?'الأسعار مش متاحة — اضغط تحديث الأول':'الأسعار لسه بتحمل — استنى لحظة');return;}
+ // v73: العميل اللي بيسجل دخول على جهاز جديد الخانات بتفضل فاضية — نملّاها من حسابه
+ try{var _c=CUST||{};var _ad=[_c.gov,_c.city,_c.area,_c.street].filter(Boolean).join(' - ');var _m={cName:_c.name||'',cPhone:_c.phone||'',cAddr:_ad};var _f=formStore();Object.keys(_m).forEach(function(k){var el=document.getElementById(k);if(el&&!String(el.value||'').trim()&&_m[k]){el.value=_m[k];_f[k]=_m[k];}});try{localStorage.setItem(FORM_KEY,JSON.stringify(_f));}catch(e){}}catch(e){}
  const L=document.getElementById('lines');L.innerHTML='';
  for(const k in cart){const e=cart[k];if(!e||!e.q)continue;const it=ITEMS[k];
   const up=uprice(it,e.u);
@@ -2442,7 +2450,7 @@ function auditOrder(p){
  for(const l of ls){const it=ITEMS.find(x=>x.name===l.name);if(!it||it.p==null)return {bad:true,why:'صنف غير موجود أو بدون سعر'};
   const n=cartonUnits(it);sum+=uprice(it,l.u)*l.q;if(n>0)ctn+=l.u==='c'?l.q:l.q/n;}
  ctn=Math.round(ctn*100)/100;
- const net=sum;
+ const net=r2(sum-(Number(p.disc)||0));
  const got=Number(p.net)||0;
  return Math.abs(net-got)>1?{bad:true,why:'الصافي المفروض '+fmt(net)+' ج والمبعوت '+fmt(got)+' ج'}:{bad:false};
 }
@@ -3015,7 +3023,7 @@ renderGrid();renderBar();
 /* v55: تحديث إجباري — لو على السيرفر إصدار أحدث من اللي شغال، نمسح الكاش ونعيد التحميل مرة واحدة */
 (function(){
  if(!('serviceWorker' in navigator))return;
- var BUILD=72, FLAG='gv_updated_'+BUILD, reloaded=false;
+ var BUILD=73, FLAG='gv_updated_'+BUILD, reloaded=false;
  navigator.serviceWorker.addEventListener('controllerchange',function(){
   if(reloaded)return;reloaded=true;
   try{sessionStorage.removeItem(FLAG);}catch(e){}
@@ -3220,7 +3228,7 @@ function openGate(back){
  if(pend)startPendPoll();
  document.getElementById('gateForm').style.display=pend?'none':'block';
  document.getElementById('gatePend').style.display=pend?'block':'none';
- document.getElementById('gateNote').textContent=CONFIG.verifyMode==='existing'?'بنتحقق من الرقم إنه عميل مسجّل عندنا قبل ما الأسعار تفتح':'الأسعار بتفتح بعد التسجيل — وبنمنع أرقام الموزعين';
+ document.getElementById('gateNote').textContent=CONFIG.verifyMode==='existing'?'بنتحقق من الرقم إنه عميل مسجّل عندنا قبل ما الأسعار تفتح':'الأسعار بتفتح بعد التسجيل — وكل تسجيل بيتراجع من الإدارة';
  var bx=document.getElementById('gateBack');
  if(!bx){
   bx=document.createElement('button');bx.id='gateBack';bx.type='button';bx.setAttribute('aria-label','رجوع');
@@ -3344,7 +3352,7 @@ if(CONFIG.requireApproval){status='pending';try{if((await checkCustomerStatus(ph
 }
 document.getElementById('gGo').onclick=doRegister;
 document.getElementById('gVisitor').onclick=()=>{setVisitorMode(true);closeGate();toast('بتتصفح كزائر — الأسعار مخفية');renderGrid();};
-document.getElementById('gVisitor2').onclick=()=>{setVisitorMode(true);closeGate();renderGrid();};
+document.getElementById('gVisitor2').onclick=()=>{closeGate();try{pendBanner('pend');}catch(e){}renderGrid();};
 let pendTimer=null;
 // v63: شريط حالة للحساب المنتظر أو الموقوف — من غير ما نقفل الشاشة على الأسعار
 function pendBanner(kind){
@@ -3676,7 +3684,7 @@ setTimeout(entryInit,40);
 <script id="v45regjs">
 (function(){try{
  var f=document.getElementById('gateForm');
- if(f&&!f.querySelector('.gstep'))f.insertAdjacentHTML('afterbegin','<div class="gstep">تسجيل عميل جديد · خطوة 2 من 2</div>');
+ if(f&&!f.querySelector('.gstep'))f.insertAdjacentHTML('afterbegin','<div class="gstep">تسجيل عميل جديد</div>');
  var p=document.getElementById('gatePend');
  if(p&&!p.querySelector('.gpnd')){
    p.insertAdjacentHTML('afterbegin','<div class="gpnd"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>');
