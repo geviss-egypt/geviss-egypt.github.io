@@ -3752,7 +3752,7 @@ function toast(m){try{window.toast&&window.toast(m);}catch(e){}}
 function hex(b){var u=new Uint8Array(b),s='';for(var i=0;i<u.length;i++)s+=('0'+u[i].toString(16)).slice(-2);return s;}
 function sha(s){try{return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(hex);}catch(e){return Promise.resolve('');}}
 function salt(){var a=new Uint8Array(16);crypto.getRandomValues(a);return hex(a.buffer);}
-function makeAccount(u,p){var s=salt();return sha(s+':'+p).then(function(h){var rec={u:String(u||'').trim(),s:s,h:h,ts:Date.now()};setv(ACCT,JSON.stringify(rec));return rec;});}
+function makeAccount(u,p){var s=salt();return sha(s+':'+p).then(function(h){var rec={u:String(u||'').trim(),s:s,h:h};setv(ACCT,JSON.stringify(rec));return rec;});}
 function retryAuthSync(){
   try{
    if(!localStorage.getItem('gv_auth_pending'))return Promise.resolve(true);
@@ -3923,7 +3923,10 @@ function submit(){
    if(ok){
     hide();toast('أهلاً بيك ✓');
     var a0=acct();
-    if(a0&&a0.h){syncAuth(a0,u,p1).then(function(s){if(s){try{localStorage.removeItem('gv_relogin');}catch(e){}try{loadPrices();}catch(e){}}});}
+    // الباسورد بيتبعت للسيرفر بس لما الجهاز يكون محتاج يتظبط معاه، مش في كل دخول
+    var needSync=false;try{needSync=localStorage.getItem('gv_relogin')==='1'||localStorage.getItem('gv_auth_pending')==='1';}catch(e){}
+    if(a0&&a0.h&&needSync){syncAuth(a0,u,p1).then(function(s){if(s){try{localStorage.removeItem('gv_relogin');}catch(e){}try{loadPrices();}catch(e){}}});}
+    else{try{loadPrices();}catch(e){}}
     return;
    }
    if(isAdmin()){err('اسم المستخدم أو الباسورد غلط');return;}
