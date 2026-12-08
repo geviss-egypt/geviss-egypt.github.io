@@ -3357,7 +3357,9 @@ if(CONFIG.requireApproval){status='pending';try{if((await checkCustomerStatus(ph
  if(status==='pending'){const _rc={name:nm,phone:ph,gov:gv,city:ct,area:ar,street:st};let _ok=await pushCustomerRequest(_rc);
   // v70: السيرفر بيرد 200 حتى لو رفض الرقم بصمت — نتأكد إن الصف اتسجل فعلًا
   if(_ok){try{const _st=await checkCustomerStatus(ph);if(_st==='null'){_ok=false;try{localStorage.setItem('gv_reg_pending',JSON.stringify(_rc));}catch(e){}}}catch(e){}}
+  if(_ok){try{document.getElementById('gPass').value='';}catch(e){}}   // الباسورد نفسه مش محفوظ على الجهاز، ومش لازم يفضل في الخانة
   openGate();if(!_ok){gvPendFail(true);toast('التسجيل مش وصل للسيرفر — جرّب تاني');}return;}
+ try{document.getElementById('gPass').value='';}catch(e){}
  setVisitorMode(false);
  const gn=document.getElementById('greetName');if(gn)gn.textContent=gvGN('أهلاً '+nm);
  closeGate();toast('تم التسجيل — الأسعار اتفتحت ✓');
@@ -3911,6 +3913,7 @@ function gvMarkUnlocked(){try{sessionStorage.setItem('gv_unl','1');}catch(e){}}
 function hide(){
  sessOn();gvLastUnlock=Date.now();
  var d=el('gvlg');if(d)d.classList.remove('on');fpPend=0;clearTimeout(fpTimer);fpPaint();
+ try{el('gvlgPass').value='';el('gvlgPass2').value='';}catch(e){}   // الباسورد مبقاش موجود في الخانة بعد الدخول
  try{closeGate();}catch(e){}
  document.documentElement.style.overflow='';
  try{if(window.syncChip)syncChip();if(window.renderGrid)renderGrid();}catch(e){}
