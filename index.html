@@ -2670,9 +2670,6 @@ async function priceListPages(){
     y+=bl.h;
    }
   }
-  if(logo){const wmW=W*0.70,sc=wmW/logo.width,wmH=logo.height*sc;
-   ctx.save();ctx.globalAlpha=0.06;ctx.globalCompositeOperation='multiply';
-   ctx.drawImage(logo,(W-wmW)/2,(H-wmH)/2-20,wmW,wmH);ctx.restore();}
   T('Geviss Egypt  |  '+(pi+1)+' / '+pages.length,W/2,H-34,{al:'center',f:FN('normal',22),c:'#9a9a9e'});
   out.push(cv);
  }
