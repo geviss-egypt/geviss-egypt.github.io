@@ -3003,6 +3003,35 @@ try{(function(){setTimeout(function(){try{
   ['modal','moreov'].forEach(function(id){var e=document.getElementById(id);if(e&&!e.querySelector('.busy'))e.classList.remove('open');});
   document.documentElement.style.overflow='';
 }catch(e){}},1200);})();}catch(e){}
+/* v87: نسخة من السلة والطلب اللي تحت الإنشاء في IndexedDB */
+const GV_IDB87='geviss-local', GV_STORE87='kv';
+function gvIdb87Open(){return new Promise(function(res,rej){try{var r=indexedDB.open(GV_IDB87,1);r.onupgradeneeded=function(){var db=r.result;if(!db.objectStoreNames.contains(GV_STORE87))db.createObjectStore(GV_STORE87);};r.onsuccess=function(){res(r.result);};r.onerror=function(){rej(r.error);};}catch(e){rej(e);}});}
+async function gvIdb87Put(k,v){var db=await gvIdb87Open();return new Promise(function(res,rej){try{var tx=db.transaction(GV_STORE87,'readwrite',{durability:'strict'});tx.objectStore(GV_STORE87).put(v,k);tx.oncomplete=function(){res(true);};tx.onerror=function(){rej(tx.error);};}catch(e){rej(e);}});}
+async function gvIdb87Get(k){var db=await gvIdb87Open();return new Promise(function(res,rej){try{var rq=db.transaction(GV_STORE87,'readonly').objectStore(GV_STORE87).get(k);rq.onsuccess=function(){res(rq.result);};rq.onerror=function(){rej(rq.error);};}catch(e){rej(e);}});}
+function gvMirror87(){
+ try{
+  var bundle=JSON.stringify({cart:(typeof cart!=='object'?{}:cart),form:(function(){try{return JSON.parse(localStorage.getItem('gv_form')||'null');}catch(e){return null;}})(),at:Date.now()});
+  if(bundle.length>2) gvIdb87Put('gv_draft',bundle).catch(function(){});
+ }catch(e){}
+}
+async function gvRestore87(){
+ try{
+  var raw=await gvIdb87Get('gv_draft'); if(!raw)return;
+  var b=JSON.parse(raw); if(!b)return;
+  var hasCart=b.cart&&Object.keys(b.cart).length;
+  var localCart={}; try{localCart=JSON.parse(localStorage.getItem('gv_cart')||'{}')||{};}catch(e){}
+  if(!hasCart)return;
+  if(Object.keys(localCart).length)return;   // فيه سلة موجودة — مش بنلمسها
+  if(!confirm('لقينا سلة محفوظة على الجهاز من مرة سابقة ('+Object.keys(b.cart).length+' صنف). تحب نرجّعها؟'))return;
+  try{ localStorage.setItem('gv_cart',JSON.stringify(b.cart)); }catch(e){}
+  if(b.form){ try{ localStorage.setItem('gv_form',JSON.stringify(b.form)); }catch(e){} }
+  location.reload();
+ }catch(e){}
+}
+setTimeout(gvRestore87,2500);
+setInterval(gvMirror87,4000);
+window.addEventListener('pagehide',gvMirror87);
+document.addEventListener('visibilitychange',function(){if(document.hidden)gvMirror87();});
 /* v86: منع السحب للتحديث وانت بتدخل بيانات + حفظ فوري لما التطبيق يروح للخلفية */
 /* v83: طلب حفظ دائم للبيانات على الجهاز. تنبيه التثبيت على الشاشة الرئيسية موجود أصلاً في التطبيق. */
 try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function(){}); }catch(e){}
