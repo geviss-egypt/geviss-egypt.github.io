@@ -1730,9 +1730,24 @@ async function pushOrder(o){
  if(!o||!o.uid)return false;
  var ctl=null,to=null;
  try{
-  ctl=new AbortController();to=setTimeout(function(){try{ctl.abort();}catch(e){}},18000);
-  const r=await fetch(SUPA_URL+'/rest/v1/orders',{method:'POST',signal:ctl.signal,headers:{apikey:SUPA_ANON,Authorization:'Bearer '+SUPA_ANON,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({id:o.uid,status:normStatus(o.status),payload:o})});
-  if(r.ok||r.status===409){o.synced=true;o.conflict=false;saveOrderRecord(o);return true;}
+  /* v85: الشبكة الضعيفة — keepalive عشان الطلب يكمّل لو الصفحة اتقفلت،
+     وإعادة محاولة متدرجة. رقم الطلب (uid) هو المفتاح، والسيرفر بيرد 409 لو موجود،
+     فإعادة المحاولة مستحيل تعمل طلب مكرر. */
+  var body85=JSON.stringify({id:o.uid,status:normStatus(o.status),payload:o});
+  var opt85={method:'POST',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+SUPA_ANON,'Content-Type':'application/json',Prefer:'return=minimal'},body:body85};
+  if(body85.length<60000)opt85.keepalive=true;
+  var waits85=[0,1200,3000], lastR85=null;
+  for(var a85=0;a85<waits85.length;a85++){
+   if(waits85[a85])await new Promise(function(z){setTimeout(z,waits85[a85]);});
+   ctl=new AbortController();to=setTimeout(function(){try{ctl.abort();}catch(e){}},18000);
+   try{
+    var r=await fetch(SUPA_URL+'/rest/v1/orders',Object.assign({signal:ctl.signal},opt85));
+    lastR85=r;
+    if(r.ok||r.status===409){o.synced=true;o.conflict=false;saveOrderRecord(o);return true;}
+    if(r.status>=400&&r.status<500)break;
+   }catch(e){}
+   finally{try{clearTimeout(to);}catch(e){}}
+  }
  }catch(e){}
  finally{try{clearTimeout(to);}catch(e){}}
  return false;
