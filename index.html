@@ -6,8 +6,8 @@
 <script>window.__bip=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__bip=e;});</script>
 <meta name="theme-color" content="#231f20">
 <title>جيفز مصر | الطلبات</title>
-<link rel="manifest" href="manifest.json?v=20261212">
-<link rel="apple-touch-icon" href="icon-180.png?v=20261212">
+<link rel="manifest" href="manifest.json?v=20261214">
+<link rel="apple-touch-icon" href="icon-180.png?v=20261214">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -885,7 +885,7 @@ body.dark #moreov .msheet #gvOut{background:#2b1a1a!important;color:#ffb3a7!impo
 <header>
 <div class="hrow2">
 <div class="avatar"><img class="logo" src="img/geviss-web-logo.png" alt="GEVISS"></div>
-<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 80</div></div></div>
+<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 81</div></div></div>
 <button id="qBtn" type="button" aria-label="بحث" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
@@ -894,7 +894,7 @@ body.dark #moreov .msheet #gvOut{background:#2b1a1a!important;color:#ffb3a7!impo
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 80</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 81</div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -910,7 +910,7 @@ body.dark #moreov .msheet #gvOut{background:#2b1a1a!important;color:#ffb3a7!impo
 <div class="mrow"><input id="trIn" placeholder="الصق لينك تتبع الطلب هنا"><button id="trGo">تتبّع</button></div>
 <button class="mb" id="moreOrders">سجل الطلبات</button>
 <button class="mb" id="admLink" type="button" style="display:flex;align-items:center;justify-content:center;gap:8px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>الإدارة</span></button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 80</div>
+<div class="mver" id="mver">جيفز مصر — الإصدار 81</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -4087,208 +4087,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 else setTimeout(boot,80);
 })();
 </script>
-
-<!-- ============================================================
-  أجواء الكريسماس — جيفز مصر (v76) — من وحدة v453 بتاعة تطبيق الأبواب
-  مكانها آخر <body> في index.html، ومفيش أي لمس لحسابات/أسعار/سلة/إرسال.
-
-  الإعدادات (دوّر على var CONFIG):
-     key            : gv_xmas450 — مفتاح الحفظ في localStorage (مختلف عن الأبواب)
-     homeSel        : '#grid.gcards' — شاشة الرئيسية بس (بابا نويل بيتعلق فيها لو فيه .hm4)
-     headerSel      : 'header' — الهيدر الثابت
-     hostSel        : '#xmasHost' — شريط الجارلاند اللي بيتعمل تحت الهيدر (مش موجود في جيفز، فبنعمله)
-     cardSel        : '#moreov .msheet' — كارت المفتاح جوه شاشة «المزيد»
-     navSel         : 'nav#nav' — شريط التنقل السفلي (بابا نويل يقف فوقه)
-     santaAnchor    : '.hm4' — مش موجود في جيفز، فبابا نويل ثابت فوق شريط التنقل في الرئيسية بس
-     endSel         : '#grid' + santaInFlow:true — بابا نويل بيقعد آخر المحتوى نفسه في كل الشاشات (سكرول) عشان مايغطيش أي زرار
-     flakes         : 34
-     allScreens     : true = الثلج وبابا نويل في كل الشاشات
-     until          : '2027-01-03T00:00:00' — بعد كده كل حاجة تختفي لوحدها
-  API: window.XMAS.isOn() / set(true|false) / expired() / refresh() / cfg
-  كلاس الإطفاء: html.xm-off (بيخفي الثلج والجارلاند وبابا نويل وكارت الإعدادات)
-  كل الطبقات pointer-events:none — مش بتعطل أي زرار أو خانة كتابة أو سكرول.
-============================================================ -->
-<script id="gvxmas">
-/* ===== أجواء الكريسماس — وحدة واحدة قابلة للنقل =====
-   نقلها لتطبيق تاني: غيّر CONFIG بس (مفتاح الحفظ / سيلكتور الرئيسية / الهيدر / مكان كارت الإعدادات).
-   عرض بس: مفيش أي لمس للحسابات أو الأسعار أو السلة أو الإرسال أو الـPDF. */
-(function(){
- if(window.__gvxmas)return; window.__gvxmas=true;
- var CONFIG={key:'gv_xmas450',homeSel:'#grid.gcards',headerSel:'header',hostSel:'#xmasHost',cardSel:'#moreov .msheet',santaAnchor:'.hm4',navSel:'nav#nav',endSel:'#grid',santaInFlow:true,flakes:34,santaLeft:14,santaBottomGap:10,allScreens:true,until:'2027-01-03T00:00:00'};
- var SANTA='<svg class="xm-santa" viewBox="0 0 96 132" aria-hidden="true"><defs><linearGradient id="xmRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F35D55"/><stop offset=".52" stop-color="#D62828"/><stop offset="1" stop-color="#A81B1B"/></linearGradient><linearGradient id="xmWhite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D7E0EC"/></linearGradient><linearGradient id="xmSkin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F9D6B8"/><stop offset="1" stop-color="#E8B592"/></linearGradient><radialGradient id="xmGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FF6B5E" stop-opacity=".3"/><stop offset=".72" stop-color="#FF6B5E" stop-opacity=".05"/><stop offset="1" stop-color="#FF6B5E" stop-opacity="0"/></radialGradient></defs><ellipse cx="48" cy="66" rx="47" ry="63" fill="url(#xmGlow)"/><ellipse cx="48" cy="125" rx="23" ry="4.2" fill="#000" opacity=".26"/><!-- legs + boots --><rect x="33" y="92" width="11" height="22" rx="5" fill="#B71F1F"/><rect x="52" y="92" width="11" height="22" rx="5" fill="#B71F1F"/><rect x="29" y="108" width="17" height="15" rx="5.5" fill="#1D1D22"/><rect x="50" y="108" width="17" height="15" rx="5.5" fill="#1D1D22"/><rect x="29" y="108" width="17" height="4.6" rx="2.3" fill="#31313A"/><rect x="50" y="108" width="17" height="4.6" rx="2.3" fill="#31313A"/><!-- coat --><path d="M48 50c-12.6 0-21.4 4.8-21.4 11.6l-3.8 34c0 4.8 10.6 7.8 25.2 7.8s25.2-3 25.2-7.8l-3.8-34C69.4 54.8 60.6 50 48 50z" fill="url(#xmRed)"/><!-- arms --><path d="M35 58 L20 38" stroke="url(#xmRed)" stroke-width="13" stroke-linecap="round" fill="none"/><path d="M61 58 L71 84" stroke="url(#xmRed)" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="20" cy="38" r="6.8" fill="url(#xmWhite)"/><circle cx="71" cy="85.5" r="6.4" fill="url(#xmWhite)"/><circle cx="14.6" cy="31.4" r="6.1" fill="url(#xmRed)"/><!-- belt --><rect x="25" y="78" width="46" height="11" rx="2" fill="#24242A"/><rect x="42" y="76.4" width="13" height="14.2" rx="2.6" fill="#3A2E0E" stroke="#FFD166" stroke-width="2.4"/><!-- hem trim --><path d="M23 96h50l.6 7.4c0 4.6-10.6 7.4-25.6 7.4S22.4 108 22.4 103.4z" fill="url(#xmWhite)"/><!-- gift --><rect x="56.5" y="91.5" width="19" height="16" rx="3" fill="#2F9E5B"/><rect x="64.4" y="91.5" width="3.2" height="16" fill="#FFD166"/><rect x="56.5" y="96.4" width="19" height="3.2" fill="#FFD166"/><path d="M65.5 91.5c-3.2-4.2-8-3.2-8-.6 0 2.4 4.3 2.4 8 .6zm1.4 0c3.2-4.2 8-3.2 8-.6 0 2.4-4.3 2.4-8 .6z" fill="#FFD166"/><!-- head --><circle cx="48" cy="34" r="13.6" fill="url(#xmSkin)"/><!-- beard --><path d="M48 40c-9.8 0-16.4 3.2-16.4 8.4 0 6.4 7.2 12.6 16.4 12.6s16.4-6.2 16.4-12.6c0-5.2-6.6-8.4-16.4-8.4z" fill="url(#xmWhite)"/><!-- moustache --><ellipse cx="42.8" cy="37.8" rx="5.4" ry="3.1" fill="#FFFFFF"/><ellipse cx="53.2" cy="37.8" rx="5.4" ry="3.1" fill="#FFFFFF"/><path d="M45.6 41.6c1.4 1.2 3.4 1.2 4.8 0" fill="none" stroke="#C97A66" stroke-width="1.1" stroke-linecap="round" opacity=".85"/><!-- nose + eyes + cheeks --><ellipse cx="48" cy="34.2" rx="3.7" ry="3.3" fill="#E68A76"/><circle cx="43.3" cy="30.2" r="1.75" fill="#2A2A2E"/><circle cx="52.7" cy="30.2" r="1.75" fill="#2A2A2E"/><ellipse cx="39.4" cy="35.4" rx="2.8" ry="1.9" fill="#E8A08C" opacity=".45"/><ellipse cx="56.6" cy="35.4" rx="2.8" ry="1.9" fill="#E8A08C" opacity=".45"/><!-- hat --><path d="M29.4 25.6c2-12.4 15.2-19.8 27-16.6 6 1.8 9.8 5.2 10 7.9.2 2.2-2.4 3.4-5.6 3.4-11.4.2-22.2 2.1-31.4 5.3z" fill="url(#xmRed)"/><rect x="27.8" y="21.8" width="39.4" height="9.2" rx="4.6" fill="url(#xmWhite)"/><circle cx="64.6" cy="9.6" r="5.9" fill="url(#xmWhite)"/></svg>';
- var TREE='<svg class="xm-tree" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l4.6 6.2h-2.7l4 5.4h-3l3.6 4.9H5.5L9.1 13.6h-3l4-5.4H7.4z" fill="#2F9E5B"/><rect x="10.6" y="18.2" width="2.8" height="3.4" rx="1" fill="#8A5A2B"/><circle cx="12" cy="2.4" r="1.5" fill="#FFD166"/></svg>';
- var ls=window.localStorage;
- function expired(){ var u=CONFIG.until; if(!u)return false; var t=new Date(u).getTime(); return isFinite(t)&&Date.now()>=t; }
- function isOn(){ if(expired())return false; try{ var v=ls.getItem(CONFIG.key); return v===null?true:v==='1'; }catch(e){ return true; } }
- function save(v){ try{ ls.setItem(CONFIG.key, v?'1':'0'); }catch(e){} }
-
- var snow=document.createElement('div');
- snow.className='xm-snow'; snow.setAttribute('aria-hidden','true');
- var parts='';
- for(var i=0;i<CONFIG.flakes;i++){
-  var r=Math.random();
-  var size = r<0.36 ? (2.4+Math.random()*1.8) : r<0.78 ? (4.4+Math.random()*2.4) : (7.5+Math.random()*2.5);
-  var left=(Math.random()*100).toFixed(1);
-  var dur=(7.5+Math.random()*10.5).toFixed(1);
-  var del=(Math.random()*18).toFixed(1);
-  var dx=Math.round((Math.random()*2-1)*70);
-  var op=(0.6+Math.random()*0.4).toFixed(2);
-  var cls=size>7.5?' class="big"':'';
-  parts+='<i'+cls+' style="left:'+left+'%;width:'+size.toFixed(1)+'px;height:'+size.toFixed(1)+'px;animation-duration:'+dur+'s;animation-delay:-'+del+'s;opacity:'+op+';--dx:'+dx+'px"></i>';
- }
- snow.innerHTML=parts;
- document.body.appendChild(snow);
- /* جيفز: شريط الجارلاند تحت الهيدر — بيتعمل مرة واحدة وبيفضل في كل الشاشات */
- (function(){try{if(document.getElementById('xmasHost'))return;var h=document.createElement('div');h.id='xmasHost';h.setAttribute('aria-hidden','true');var hd=document.querySelector(CONFIG.headerSel||'header');if(hd&&hd.parentNode){hd.parentNode.insertBefore(h,hd.nextSibling);}else{document.body.appendChild(h);}}catch(e){}})();
-
- var garland=document.createElement('div');
- garland.className='xm-garland'; garland.setAttribute('aria-hidden','true');
- (function(){
-  var wire='<svg class="xm-wire" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0,2 Q50,19 100,2" fill="none" stroke="rgba(28,86,48,.9)" stroke-width="1.1" vector-effect="non-scaling-stroke"/></svg>';
-  var cols=['#FF4D4D','#FFD166','#6FD08C','#5AB0FF'];
-  var bulbs='';
-  for(var k=0;k<9;k++){
-   var t=(k+0.5)/9, y=2+17*Math.sin(Math.PI*t), c=cols[k%4];
-   bulbs+='<i style="left:'+(t*100).toFixed(2)+'%;top:'+y.toFixed(1)+'px;background:'+c+';box-shadow:0 0 8px '+c+',0 0 2px #fff;animation-delay:-'+(k*0.37).toFixed(2)+'s"></i>';
-  }
-  garland.innerHTML=wire+bulbs;
- })();
-
- function mountGarland(){
-  var host=document.querySelector(CONFIG.hostSel);
-  if(!host)return;
-  if(garland.parentElement!==host) host.insertBefore(garland, host.firstChild);
- }
- function makeCard(){
-  var el=document.getElementById('xm-settings');
-  if(el)return el;
-  el=document.createElement('section');
-  el.id='xm-settings'; el.className='xm-set';
-  el.innerHTML='<div class="xm-set-h">'+TREE+'<span>زينة الكريسماس</span></div>'
-   +'<div class="xm-row"><div class="xm-row-t"><b>أجواء الكريسماس</b><span>ثلج وبابا نويل وجارلاند في كل الشاشات — تقدر تقفلها في أي وقت</span></div>'
-   +'<button type="button" class="xm-sw" role="switch" aria-checked="false" aria-label="أجواء الكريسماس"><i></i></button></div>';
-  el.querySelector('.xm-sw').addEventListener('click',function(){ save(!isOn()); paint(); });
-  return el;
- }
- function paint(){
-  document.documentElement.classList.toggle('xm-off',!isOn());
-  sync();
- }
- var raf=0;
- function sync(){
-  raf=0;
-  var on=isOn();
-  document.documentElement.classList.toggle('xm-off',!on);
-  mountGarland();
-  var home=document.querySelector(CONFIG.homeSel);
-  snow.classList.toggle('show', !!on && (CONFIG.allScreens || !!home));
-  var host=document.querySelector(CONFIG.cardSel||CONFIG.hostSel);
-  var card=document.getElementById('xm-settings');
-  if(host&&!expired()){ if(!card){ host.appendChild(makeCard()); } else if(card.parentElement!==host){ host.appendChild(card); } }
-  else if(card&&card.parentElement){ card.parentElement.removeChild(card); }
-  var sn=document.querySelector('.xm-santa');
-  if(!sn){ var wrap=document.createElement('div'); wrap.innerHTML=SANTA; sn=wrap.firstChild; }
-  var anchor=home?home.querySelector(CONFIG.santaAnchor||'.hm4'):null;
-  var rw_=document.getElementById('rwcard');
-  var endHost=CONFIG.endSel?document.querySelector(CONFIG.endSel):null;
-  if(sn){
-   if(rw_&&home&&getComputedStyle(rw_).display!=='none'){
-    /* بابا نويل في المساحة فوق كارت المكافآت وواقف على حده.
-       الكارت نفسه sticky، فمينفعش يبقى جواه (كان بيتقص مع السكرول) — بيتحط قبله في نفس الحاوية. */
-    var host_=rw_.parentNode;
-    if(sn.parentElement!==host_||sn.nextElementSibling!==rw_) host_.insertBefore(sn, rw_);
-    sn.style.position='relative'; sn.style.left='auto'; sn.style.top='auto';
-    sn.style.bottom='auto'; sn.style.right='auto';
-    sn.style.display='block';
-    sn.style.height='82px'; sn.style.width='60px';
-    sn.style.margin='0 auto -8px 8px';
-   }else if(home&&anchor){
-    if(sn.parentElement!==home) home.appendChild(sn);
-    if(getComputedStyle(home).position==='static') home.style.position='relative';
-    var ct=anchor, hr=home.getBoundingClientRect();
-    var cx=ct?ct.getBoundingClientRect():null;
-    sn.style.position='absolute';
-    sn.style.bottom='auto';
-    sn.style.left=(cx?Math.round(cx.left-hr.left+4):23)+'px';
-    sn.style.top=(cx?Math.round(cx.bottom-hr.top+14):96)+'px';
-   }else if(!endHost||!CONFIG.santaInFlow){
-    if(sn.parentElement!==document.body) document.body.appendChild(sn);
-    var nav=document.querySelector(CONFIG.navSel||'nav.tabs'), nb=nav?nav.getBoundingClientRect():null;
-    var bottom=(nb&&nb.height)?Math.round(window.innerHeight-nb.top)+(CONFIG.santaBottomGap||10):96;
-    sn.style.position='fixed'; sn.style.top='auto';
-    sn.style.left=(CONFIG.santaLeft||14)+'px'; sn.style.bottom=bottom+'px';
-   }else{
-    /* جيفز: بره الرئيسية بابا نويل بيقعد آخر المحتوى نفسه (بيتحرك مع السكرول) — مش ثابت فوق أي زرار أو خانة */
-    if(sn.parentElement!==endHost) endHost.appendChild(sn);
-    sn.style.position='static'; sn.style.left='auto'; sn.style.top='auto'; sn.style.bottom='auto';
-    sn.style.display='block'; sn.style.gridColumn='1/-1'; sn.style.justifySelf='center';
-    sn.style.margin='12px auto 2px';
-   }
-  }
-  var sw=document.querySelector('#xm-settings .xm-sw');
-  if(sw){ if(sw.classList.contains('on')!==on){ sw.classList.toggle('on',on); sw.setAttribute('aria-checked',on?'true':'false'); } }
- }
- function queue(){ if(!raf) raf=requestAnimationFrame(sync); }
- new MutationObserver(queue).observe(document.body,{childList:true,subtree:true});
- window.addEventListener('resize',queue);
- window.XMAS={isOn:isOn,set:function(v){ save(!!v); paint(); },refresh:function(){ sync(); },expired:expired,cfg:CONFIG};
- sync();
-})();
-</script>
-<style id="gvxmas">
-.xm-snow{position:fixed;inset:0;pointer-events:none;user-select:none;z-index:1;overflow:hidden;contain:strict;display:none}
-.xm-snow.show{display:block}
-html.xm-off .xm-snow{display:none!important}
-.xm-snow i{pointer-events:none;position:absolute;top:-12vh;display:block;border-radius:50%;background:#fff;box-shadow:0 0 5px rgba(255,255,255,.85),0 0 2px #fff;animation-name:xm-fall;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}
-.xm-snow i.big{filter:blur(.25px)}
-html[data-theme="light"] .xm-snow i{background:linear-gradient(#fff,#E6F1FE);box-shadow:0 0 0 .6px rgba(118,150,190,.6),0 1px 4px rgba(96,130,175,.55)}
-@keyframes xm-fall{0%{transform:translate3d(0,-12vh,0)}100%{transform:translate3d(var(--dx,0px),112vh,0)}}
-.xm-garland{position:relative;left:auto;right:auto;bottom:auto;width:100%;height:22px;margin:-18px 0 2px;pointer-events:none;user-select:none;z-index:2;display:block}
-html.xm-off .xm-garland{display:none!important}
-.xm-garland .xm-wire{position:absolute;inset:0;width:100%;height:22px;display:block}
-.xm-garland i{position:absolute;width:6px;height:6px;border-radius:50%;transform:translate(-50%,-50%);display:block;animation:xm-bulb 3.4s ease-in-out infinite alternate}
-@keyframes xm-bulb{from{opacity:.7}to{opacity:1}}
-.xm-santa{position:absolute;width:60px;height:82px;left:8px;top:0;pointer-events:none;z-index:5;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
-html.xm-off .xm-santa{display:none!important}
-.xm-set{position:relative;margin:14px 0 4px;background:var(--v5-card,#222226);border-radius:26px;padding:16px 18px;box-shadow:0 10px 26px -22px rgba(0,0,0,.7);overflow:hidden}
-.xm-set:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#D62828,#FFD166,#2F9E5B,#D62828)}
-html.xm-off .xm-set:before{opacity:.35}
-.xm-set-h{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:800;color:var(--v5-mut,#A9A9B0);margin:2px 0 10px}
-.xm-set-h .xm-tree{width:18px;height:18px;flex:0 0 auto}
-.xm-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.xm-row-t{display:flex;flex-direction:column;gap:4px;text-align:right}
-.xm-row-t b{font-size:15px;font-weight:800;color:var(--v5-ink,#F4F4F1)}
-.xm-row-t span{font-size:12px;color:var(--v5-mut,#A9A9B0);line-height:1.5}
-.xm-sw{flex:0 0 auto;width:56px;height:32px;border-radius:999px;border:0;background:#8E8E98;position:relative;cursor:pointer;transition:background .18s;padding:0;direction:ltr}
-.xm-sw i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .18s;display:block;right:auto}
-.xm-sw.on{background:#D62828}
-.xm-sw.on i{transform:translateX(24px)}
-html[data-theme="light"] .xm-sw{background:#D8D4CA}
-html[data-theme="light"] .xm-sw.on{background:#D62828}
-html[data-theme="light"] .xm-sw i{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.18)}
-html[data-theme="light"] .xm-set{background:#fff;box-shadow:0 1px 0 #E9E5DA}
-html[data-theme="light"] .xm-row-t b{color:#141416}
-html[data-theme="light"] .xm-row-t span{color:#6B6B72}
-@media (prefers-reduced-motion:reduce){.xm-snow{display:none!important}.xm-garland i{animation:none}}
-/* ===== جيفز: التظبيط على هوية التطبيق (فاتح/دارك) ومكان الشريط والكارت ===== */
-#xmasHost{position:relative;z-index:4;height:24px;pointer-events:none;overflow:visible}
-body:has(#gvlg.on) .xm-snow{z-index:100000}  /* جيفز: الثلج يبان فوق شاشة الدخول بس (pointer-events:none) */
-#xmasHost .xm-garland{margin:0 0 2px}
-html.xm-off #xmasHost{display:none!important}
-body.dark #xmasHost .xm-wire path{stroke:rgba(150,205,175,.75)}
-body:not(.dark) .xm-snow i{background:linear-gradient(#fff,#E6F1FE);box-shadow:0 0 0 .6px rgba(118,150,190,.6),0 1px 4px rgba(96,130,175,.55)}
-#moreov .msheet>.xm-set{grid-column:1/-1}
-#moreov .xm-set{background:#fff;border:1px solid #ececef;box-shadow:0 1px 0 #eee}
-body.dark #moreov .xm-set{background:#0f1117;border-color:#202632}
-#moreov .xm-set-h{color:#8a8a8e}
-body.dark #moreov .xm-set-h{color:#5b6b8f}
-#moreov .xm-row-t b{color:#231f20}
-body.dark #moreov .xm-row-t b{color:#e8ecf5}
-#moreov .xm-row-t span{color:#8a8a8e}
-body.dark #moreov .xm-row-t span{color:#5b6b8f}
-#moreov .xm-sw{background:#d8d4ca}
-#moreov .xm-sw.on{background:#d92323}
-</style>
 
 </body>
 </html>
