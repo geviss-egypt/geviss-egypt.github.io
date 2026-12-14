@@ -885,7 +885,7 @@ body.dark #moreov .msheet #gvOut{background:#2b1a1a!important;color:#ffb3a7!impo
 <header>
 <div class="hrow2">
 <div class="avatar"><img class="logo" src="img/geviss-web-logo.png" alt="GEVISS"></div>
-<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 81</div></div></div>
+<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 82</div></div></div>
 <button id="qBtn" type="button" aria-label="بحث" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
@@ -894,7 +894,7 @@ body.dark #moreov .msheet #gvOut{background:#2b1a1a!important;color:#ffb3a7!impo
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 81</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 82</div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -910,7 +910,7 @@ body.dark #moreov .msheet #gvOut{background:#2b1a1a!important;color:#ffb3a7!impo
 <div class="mrow"><input id="trIn" placeholder="الصق لينك تتبع الطلب هنا"><button id="trGo">تتبّع</button></div>
 <button class="mb" id="moreOrders">سجل الطلبات</button>
 <button class="mb" id="admLink" type="button" style="display:flex;align-items:center;justify-content:center;gap:8px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>الإدارة</span></button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 81</div>
+<div class="mver" id="mver">جيفز مصر — الإصدار 82</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -2504,21 +2504,10 @@ async function fetchOrdersAdmin(dash){
  }catch(e){L.innerHTML='<div style="text-align:center;color:#DC2626;padding:24px;font-weight:700">مشكلة في الاتصال</div>';return;}
  if(await autoArchiveDone()){fetchOrdersAdmin(dash);return;}
  if(my!==_fseq)return;
- await purgeOldArchive();
+ // Auto-purge disabled: keep archived orders in public.orders until a verified external archive exists.
  if(dash===true||aMode==='dash')renderDash();else renderOrdersAdmin();
 }
-async function purgeOldArchive(){
- /* delivered orders: deleted 24h after archive; other archived orders: 30 days */
- const now=Date.now();
- const dead=o=>{if(!o.archived_at)return false;const age=now-Date.parse(o.archived_at);return normStatus(o.status)===ST_DONE?age>=864e5:age>=30*864e5;};
- const old=aArchive.filter(dead);
- if(!old.length)return;
- try{
-  const ids=old.map(o=>o.id).join(',');
-  const r=await fetch(SUPA_URL+'/rest/v1/orders?id=in.('+ids+')',{method:'DELETE',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+adminTok,Prefer:'return=representation'}});
-  if(r.ok){const gone=await r.json();const g=new Set(gone.map(x=>x.id));aArchive=aArchive.filter(o=>!g.has(o.id));aToast('اتمسح '+gone.length+' طلب من الأرشيف');}
- }catch(e){}
-}
+// Automatic permanent deletion disabled by owner approval (2026-12-14).
 const AUTO_ARCH_MS=5*60*1000;
 async function autoArchiveDone(){
  let moved=0;
