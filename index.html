@@ -3003,8 +3003,16 @@ try{(function(){setTimeout(function(){try{
   ['modal','moreov'].forEach(function(id){var e=document.getElementById(id);if(e&&!e.querySelector('.busy'))e.classList.remove('open');});
   document.documentElement.style.overflow='';
 }catch(e){}},1200);})();}catch(e){}
+/* v86: منع السحب للتحديث وانت بتدخل بيانات + حفظ فوري لما التطبيق يروح للخلفية */
 /* v83: طلب حفظ دائم للبيانات على الجهاز. تنبيه التثبيت على الشاشة الرئيسية موجود أصلاً في التطبيق. */
 try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function(){}); }catch(e){}
+(function(){
+ try{var st=document.createElement('style');st.textContent='html,body{overscroll-behavior-y:none}';document.head.appendChild(st);}catch(e){}
+ function flush86(){try{if(typeof save==='function')save();}catch(e){}}
+ window.addEventListener('pagehide',flush86);
+ window.addEventListener('freeze',flush86);
+ document.addEventListener('visibilitychange',function(){if(document.hidden)flush86();});
+})();
 renderGrid();renderBar();
 // v78: السيرفس وركر بيتسجل عادي، وأي نسخة جديدة بتنزل لوحدها مع أول فتح — من غير أي إعادة تحميل للصفحة
 /* v55 كان هنا كود «تحديث إجباري»: لو رقم الكاش في sw.js أكبر من BUILD في الصفحة، بيعمل unregister للسيرفس وركر ويمسح الكاش ويعمل reload.
