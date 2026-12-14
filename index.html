@@ -3003,6 +3003,39 @@ try{(function(){setTimeout(function(){try{
   ['modal','moreov'].forEach(function(id){var e=document.getElementById(id);if(e&&!e.querySelector('.busy'))e.classList.remove('open');});
   document.documentElement.style.overflow='';
 }catch(e){}},1200);})();}catch(e){}
+/* v88: نسخة JSON من بيانات الجهاز (تصدير) + استرجاع بتأكيد قبل الاستبدال */
+const GV_KEYS88=['gv_cart','gv_form','gv_orders','gv_pend','gv_cust','gv_acct','gv_disc','gv_ship','gv_units','gv_theme','gv_pts','gv_rw','gv_removed','gv_cust_seen'];
+function gvBackupData88(){var o={};GV_KEYS88.forEach(function(k){try{var v=localStorage.getItem(k);if(v!==null)o[k]=v;}catch(e){}});return {app:'geviss',at:new Date().toISOString(),keys:o};}
+function gvExport88(){
+ try{
+  var d=gvBackupData88();var n=Object.keys(d.keys).length;
+  var url=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));
+  var a=document.createElement('a');a.href=url;
+  var dt=new Date(),p=function(x){return String(x).padStart(2,'0');};
+  a.download='geviss-backup-'+dt.getFullYear()+'-'+p(dt.getMonth()+1)+'-'+p(dt.getDate())+'.json';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){try{URL.revokeObjectURL(url);}catch(e){}},4000);
+  try{toast('نزّلنا نسخة فيها '+n+' قسم');}catch(e){}
+ }catch(e){try{alert('تعذّر تجهيز النسخة');}catch(_){}}
+}
+function gvRestore88(file){
+ try{
+  var r=new FileReader();
+  r.onload=function(){
+   var o=null;try{o=JSON.parse(r.result);}catch(e){}
+   if(!o||o.app!=='geviss'||!o.keys){alert('الملف ده مش نسخة من التطبيق');return;}
+   var keys=Object.keys(o.keys).filter(function(k){return GV_KEYS88.indexOf(k)>=0;});
+   if(!keys.length){alert('الملف مفيهوش بيانات');return;}
+   if(!confirm('هيتم استبدال بيانات الجهاز ببيانات النسخة ('+keys.length+' قسم): السلة، الطلبات المحفوظة، وبياناتك. متأكد؟'))return;
+   var before={};GV_KEYS88.forEach(function(k){try{var v=localStorage.getItem(k);if(v!==null)before[k]=v;}catch(e){}});
+   try{keys.forEach(function(k){localStorage.setItem(k,String(o.keys[k]));});}
+   catch(e){try{GV_KEYS88.forEach(function(k){if(before[k]===undefined)localStorage.removeItem(k);else localStorage.setItem(k,before[k]);});}catch(_){}alert('مساحة الجهاز مش كفاية؛ رجّعنا البيانات القديمة');return;}
+   alert('رجّعنا النسخة — بيعيد التحميل');
+   location.reload();
+  };
+  r.readAsText(file);
+ }catch(e){}
+}
 /* v87: نسخة من السلة والطلب اللي تحت الإنشاء في IndexedDB */
 const GV_IDB87='geviss-local', GV_STORE87='kv';
 function gvIdb87Open(){return new Promise(function(res,rej){try{var r=indexedDB.open(GV_IDB87,1);r.onupgradeneeded=function(){var db=r.result;if(!db.objectStoreNames.contains(GV_STORE87))db.createObjectStore(GV_STORE87);};r.onsuccess=function(){res(r.result);};r.onerror=function(){rej(r.error);};}catch(e){rej(e);}});}
@@ -3029,6 +3062,27 @@ async function gvRestore87(){
  }catch(e){}
 }
 setTimeout(gvRestore87,2500);
+/* v88: زرارين النسخة الاحتياطية جوه قايمة «المزيد» */
+(function(){
+ function ensureBtns88(){
+  try{
+   var host=document.getElementById('moreov');
+   if(!host||document.getElementById('gvBkRow88'))return;
+   var row=document.createElement('div');
+   row.id='gvBkRow88';
+   row.style.cssText='display:flex;gap:8px;margin:10px 12px;flex-wrap:wrap';
+   row.innerHTML='<button type="button" id="gvBkDown88" style="flex:1;min-width:120px;padding:9px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:transparent;color:inherit;font:inherit;cursor:pointer">نزّل نسخة من بياناتك</button>'
+    +'<button type="button" id="gvBkUp88" style="flex:1;min-width:120px;padding:9px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:transparent;color:inherit;font:inherit;cursor:pointer">استرجاع نسخة</button>'
+    +'<input type="file" id="gvBkFile88" accept="application/json,.json" style="display:none">';
+   host.appendChild(row);
+   document.getElementById('gvBkDown88').onclick=function(){gvExport88();};
+   document.getElementById('gvBkUp88').onclick=function(){var f=document.getElementById('gvBkFile88');if(f){f.value='';f.click();}};
+   document.getElementById('gvBkFile88').onchange=function(e){var f=e.target.files&&e.target.files[0];if(f)gvRestore88(f);};
+  }catch(e){}
+ }
+ setInterval(ensureBtns88,3000);
+ setTimeout(ensureBtns88,1200);
+})();
 setInterval(gvMirror87,4000);
 window.addEventListener('pagehide',gvMirror87);
 document.addEventListener('visibilitychange',function(){if(document.hidden)gvMirror87();});
