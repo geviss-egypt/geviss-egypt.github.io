@@ -885,7 +885,7 @@ body.dark #moreov .msheet #gvOut{background:#2b1a1a!important;color:#ffb3a7!impo
 <header>
 <div class="hrow2">
 <div class="avatar"><img class="logo" src="img/geviss-web-logo.png" alt="GEVISS"></div>
-<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 82</div></div></div>
+<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 89</div></div></div>
 <button id="qBtn" type="button" aria-label="بحث" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
@@ -894,7 +894,7 @@ body.dark #moreov .msheet #gvOut{background:#2b1a1a!important;color:#ffb3a7!impo
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 82</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 89</div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -910,7 +910,7 @@ body.dark #moreov .msheet #gvOut{background:#2b1a1a!important;color:#ffb3a7!impo
 <div class="mrow"><input id="trIn" placeholder="الصق لينك تتبع الطلب هنا"><button id="trGo">تتبّع</button></div>
 <button class="mb" id="moreOrders">سجل الطلبات</button>
 <button class="mb" id="admLink" type="button" style="display:flex;align-items:center;justify-content:center;gap:8px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>الإدارة</span></button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 82</div>
+<div class="mver" id="mver">جيفز مصر — الإصدار 89</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -2794,8 +2794,20 @@ setTimeout(waPollCust,6000);
 async function patchOrder(id,body){
  try{const r=await fetch(SUPA_URL+'/rest/v1/orders?id=eq.'+id,{method:'PATCH',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+adminTok,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(body)});return r.ok;}catch(e){return false;}
 }
+async function purgeOrders(ids,dry){
+ try{
+  const r=await fetch(SUPA_URL+'/rest/v1/rpc/purge_orders',{method:'POST',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+adminTok,'Content-Type':'application/json'},body:JSON.stringify({p_ids:ids,p_dry_run:!!dry})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)return {ok:false,err:(j&&(j.message||j.error_description))||('HTTP '+r.status)};
+  return j;
+ }catch(e){return {ok:false,err:(e&&e.message)||String(e)};}
+}
+// v89: أي حذف نهائي بيعدي على purge_orders — بتأرشف على السيرفر وتتأكد من التطابق الأول،
+// ولو الأرشفة فشلت أو الأعداد مش متطابقة بترجع خطأ ومفيش حذف خالص.
 async function deleteOrderHard(id){
- try{const r=await fetch(SUPA_URL+'/rest/v1/orders?id=eq.'+id,{method:'DELETE',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+adminTok,Prefer:'return=minimal'}});return r.ok;}catch(e){return false;}
+ const j=await purgeOrders([id],false);
+ if(!j.ok)aToast('مفيش حذف — الأرشفة فشلت: '+(j.err||''));
+ return !!j.ok;
 }
 function orderDetailsHTML(p){
  return (p.lines||[]).map(l=>`• ${esc(l.name)} × ${esc(l.label)}${l.total!=null?' = '+fmt(l.total)+' ج':''}`).join('<br>')
@@ -2814,13 +2826,13 @@ function renderOrdersAdmin(){
  const cl=cw.querySelector('#aClear');
  if(cl)cl.onclick=async()=>{
   const n=aArchive.length;if(!n){aToast('الأرشيف فاضي');return;}
-  if(!confirm('هيتمسح '+n+' طلب من الأرشيف نهائيًا — مش قابل للتراجع. متأكد؟'))return;
-  if(!confirm('تأكيد أخير: هيتحذف '+n+' طلب فعلًا ونهائيًا.'))return;
-  try{
-   const r=await fetch(SUPA_URL+'/rest/v1/orders?archived_at=not.is.null',{method:'DELETE',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+adminTok,Prefer:'return=representation'}});
-   if(!r.ok)throw new Error('HTTP '+r.status);
-   const gone=await r.json();aArchive=[];aToast('اتمسح '+gone.length+' طلب من الأرشيف');renderOrdersAdmin();
-  }catch(e){aToast('تعذّر المسح: '+(e.message||e));}
+  const ids=aArchive.map(o=>o.id);
+  const pre=await purgeOrders(ids,true);
+  if(!pre.ok){aToast('تعذّر فحص الأرشيف: '+(pre.err||''));return;}
+  if(!confirm('هيتم أرشفة '+n+' طلب على السيرفر الأول (نسخة دائمة)، وبعدها يتمسحوا من الجدول. متأكد؟'))return;
+  const j=await purgeOrders(ids,false);
+  if(j.ok){aArchive=[];aToast('اتأرشف '+j.archived+' واتمسح '+j.deleted);fetchOrdersAdmin();}
+  else aToast('مفيش مسح — الأرشفة فشلت: '+(j.err||''));
  };
  let list=[];
  if(aFilter==='arch')list=aArchive;
