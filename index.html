@@ -885,7 +885,7 @@ body.dark #moreov .msheet #gvOut{background:#2b1a1a!important;color:#ffb3a7!impo
 <header>
 <div class="hrow2">
 <div class="avatar"><img class="logo" src="img/geviss-web-logo.png" alt="GEVISS"></div>
-<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 89</div></div></div>
+<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 90</div></div></div>
 <button id="qBtn" type="button" aria-label="بحث" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
@@ -894,7 +894,7 @@ body.dark #moreov .msheet #gvOut{background:#2b1a1a!important;color:#ffb3a7!impo
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 89</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 90</div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -910,7 +910,7 @@ body.dark #moreov .msheet #gvOut{background:#2b1a1a!important;color:#ffb3a7!impo
 <div class="mrow"><input id="trIn" placeholder="الصق لينك تتبع الطلب هنا"><button id="trGo">تتبّع</button></div>
 <button class="mb" id="moreOrders">سجل الطلبات</button>
 <button class="mb" id="admLink" type="button" style="display:flex;align-items:center;justify-content:center;gap:8px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>الإدارة</span></button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 89</div>
+<div class="mver" id="mver">جيفز مصر — الإصدار 90</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -2141,7 +2141,14 @@ async function loadPrices(){
      };
      var _fixed=await _self();
      if(!_fixed){await new Promise(function(res){setTimeout(res,1000);});_fixed=await _self();}
-     try{if(_fixed)localStorage.removeItem('gv_relogin');else localStorage.setItem('gv_relogin','1');}catch(e){}
+     /* v90: 401 من السيرفر مبقاش بيطرد حد من الحساب — بنحاول نعيد تسجيل الجهاز بهدوء ونعيد المحاولة بعدين */
+     try{
+      if(_fixed){localStorage.removeItem('gv_relogin');localStorage.removeItem('gv_devsync');}
+      else{
+       localStorage.setItem('gv_devsync','1');
+       if((window.__devRetry||0)<3){window.__devRetry=(window.__devRetry||0)+1;setTimeout(function(){try{if(!document.hidden)loadPrices();}catch(e){}},60000);}
+      }
+     }catch(e){}
     }
    }catch(e){}
   }
@@ -2229,7 +2236,8 @@ lb.addEventListener('dblclick',()=>{lbScale=lbScale>1.2?1:2.5;lbX=0;lbY=0;lbAppl
 
 // ===== admin =====
 const amodal=document.getElementById('amodal');
-function openAdmin(){const _g=document.getElementById('gate'),_e=document.getElementById('entry');const _o=!!((_g&&_g.classList.contains('open'))||(_e&&_e.classList.contains('on')));amodal.style.bottom=_o?'0':'';amodal.classList.add('open');setTimeout(()=>{try{const g2=document.getElementById('gate'),e2=document.getElementById('entry');amodal.style.bottom=((g2&&g2.classList.contains('open'))||(e2&&e2.classList.contains('on')))?'0':'';}catch(e){}},60);document.getElementById('aLock').style.display='flex';document.getElementById('aPanel').style.display='none';document.getElementById('aErr').textContent='';document.getElementById('aPass').value='';}
+function openAdmin(){const _g=document.getElementById('gate'),_e=document.getElementById('entry');const _o=!!((_g&&_g.classList.contains('open'))||(_e&&_e.classList.contains('on')));amodal.style.bottom=_o?'0':'';amodal.classList.add('open');setTimeout(()=>{try{const g2=document.getElementById('gate'),e2=document.getElementById('entry');amodal.style.bottom=((g2&&g2.classList.contains('open'))||(e2&&e2.classList.contains('on')))?'0':'';}catch(e){}},60);document.getElementById('aLock').style.display='flex';document.getElementById('aPanel').style.display='none';document.getElementById('aErr').textContent='';document.getElementById('aPass').value='';
+ try{var _pn=Object.keys(pending).length;if(_pn)document.getElementById('aMsg').textContent='فيه '+_pn+' تعديل سعر محفوظ على الجهاز من مرة سابقة (مش متحفظ على السيرفر) — راجعه واضغط «حفظ الأسعار»';}catch(e){} }
 (function(){
  // v39: مدخل الإدارة — 5 دوسات سريعة أو ضغطة مطوّلة على أي لوجو أو رقم الإصدار
  let n=0,tm=null,ht=null,sx=0,sy=0;
@@ -2271,6 +2279,11 @@ document.getElementById('aEnter').onclick=async()=>{
 };
 document.getElementById('aPass').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('aEnter').click();});
 const pending={};
+/* v90: تعديلات الأسعار المعلّقة بتتحفظ على الجهاز — لو الصفحة اتقفلت أو اتحدثت في نص الرفع مش بتضيع */
+const PEND_LS='gv_pending_prices';
+function pendSave(){try{if(Object.keys(pending).length)localStorage.setItem(PEND_LS,JSON.stringify(pending));else localStorage.removeItem(PEND_LS);}catch(e){}}
+function pendLoad(){try{var o=JSON.parse(localStorage.getItem(PEND_LS)||'null');if(o&&typeof o==='object'){Object.keys(o).forEach(function(k){pending[k]=o[k];});}}catch(e){}}
+pendLoad();
 function renderAdmin(){
  const q=(document.getElementById('aQ').value||'').trim();
  const L=document.getElementById('aList');L.innerHTML='';
@@ -2285,6 +2298,7 @@ function renderAdmin(){
   inp.oninput=()=>{const v=inp.value.trim();pending[it.name]=v===''?null:Number(v);inp.classList.add('changed');};
   d.appendChild(inp);L.appendChild(d);
  });
+ try{pendSave();}catch(e){}
 }
 document.getElementById('aQ').addEventListener('input',()=>{if(aMode==='orders')renderOrdersAdmin();else renderAdmin();});
 document.getElementById('aSave').onclick=async()=>{
@@ -3134,21 +3148,22 @@ renderGrid();renderBar();
      el.querySelector('#updBtn84').onclick=function(){
       var a=document.activeElement;
       if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)){alert('انت بتكتب دلوقتي. خلّص وبعدين اضغط تحديث');return;}
-      var open=document.querySelector('.modal.open');
-      if(open){alert('فيه نافذة مفتوحة. اقفلها وبعدين اضغط تحديث');return;}
+      var open=document.querySelector('.modal.open')||document.getElementById('amodal');
+      if(open&&open.classList.contains('open')){alert('فيه نافذة مفتوحة. اقفلها وبعدين اضغط تحديث');return;}
       try{ if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'}); }catch(e){}
       location.reload();
      };
      el.querySelector('#updClose84').onclick=function(){el.style.display='none';};
     }catch(e){}
    }
+   var hadCtrl=!!navigator.serviceWorker.controller;
    try{
     reg.addEventListener('updatefound',function(){
      var nw=reg.installing; if(!nw)return;
      nw.addEventListener('statechange',function(){ if(nw.state==='installed'&&navigator.serviceWorker.controller)updBar(); });
     });
     if(reg.waiting&&navigator.serviceWorker.controller)updBar();
-    navigator.serviceWorker.addEventListener('controllerchange',function(){ try{if(!sessionStorage.getItem('gvReload84'))updBar();}catch(e){} });
+    navigator.serviceWorker.addEventListener('controllerchange',function(){ try{if(!hadCtrl)return;if(!sessionStorage.getItem('gvReload84'))updBar();}catch(e){} });
    }catch(e){}
   }).catch(function(){});
  }catch(e){}
@@ -4068,22 +4083,28 @@ function bio(){
 }
 function gate(){
  try{
-  try{if(localStorage.getItem('gv_relogin')==='1'&&acct()){sessOff();window.__gvDev=1;show('login');return;}}catch(e){}
+  /* v90: مفيش خروج إجباري من الحساب. علم الطرد القديم (gv_relogin) بيتشال، ومفيش sessOff من هنا خالص.
+     تأكيد الجهاز بقى بيظهر بس لو الجهاز مش معروف عند السيرفر ومفيش جلسة أصلاً. */
+  var _dev=false;
+  try{if(localStorage.getItem('gv_relogin')==='1')localStorage.removeItem('gv_relogin');_dev=localStorage.getItem('gv_devsync')==='1';}catch(e){}
+  try{var _am=document.getElementById('amodal');if(_am&&_am.classList.contains('open'))return;}catch(e){}
+  try{var _ovl=document.getElementById('gvlg');if(_ovl&&_ovl.classList.contains('on'))return;}catch(e){}
   var c=cust();
   if(gvPhone()){
    // ===== موبايل: الجلسة محفوظة داخل التاب، والقفل/الفتح من جديد يطلب بصمة =====
    if(c&&c.status==='pending')return;            // شاشة الانتظار
    if(sess()){
-    if(hasPk()&&!gvUnlockedThisTab()&&(Date.now()-gvLastUnlock>20000))show('bio');
+    if(hasPk()&&!gvUnlockedThisTab()&&(Date.now()-gvLastUnlock>600000))show('bio');
     return;
    }
+   if(_dev&&acct()){window.__gvDev=1;show('login');return;}
    if(hasPk()){show('bio');return;}
    show('login');
    return;
   }
   // ===== لابتوب/ديسكتوب =====
   if(!CONFIG.keepLogin){sessOff();if(acct()){show('login');return;}}
-  else if(sess()){if(hasPk()&&!gvUnlockedThisTab()&&(Date.now()-gvLastUnlock>20000))show('bio');return;}
+  else if(sess()){if(hasPk()&&!gvUnlockedThisTab()&&(Date.now()-gvLastUnlock>600000))show('bio');return;}
   show('login');                                          // جهاز جديد: شاشة دخول + «تسجيل حساب جديد» تحتها
  }catch(e){}
 }
