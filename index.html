@@ -2295,7 +2295,7 @@ function renderAdmin(){
   d.innerHTML=`<span class="anm">${it.name}</span><span class="acd">${it.code||''}</span>`;
   const inp=document.createElement('input');inp.type='number';inp.min='0';inp.step='0.01';inp.inputmode='decimal';
   inp.value=cur==null?'':cur;inp.placeholder='بدون';
-  inp.oninput=()=>{const v=inp.value.trim();pending[it.name]=v===''?null:Number(v);inp.classList.add('changed');};
+  inp.oninput=()=>{const v=inp.value.trim();pending[it.name]=v===''?null:Number(v);inp.classList.add('changed');try{pendSave();}catch(e){}};
   d.appendChild(inp);L.appendChild(d);
  });
  try{pendSave();}catch(e){}
