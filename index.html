@@ -2287,6 +2287,7 @@ pendLoad();
 function renderAdmin(){
  const q=(document.getElementById('aQ').value||'').trim();
  const L=document.getElementById('aList');L.innerHTML='';
+ try{var _pn=Object.keys(pending).length;if(_pn){var _b=document.createElement('div');_b.className='arow';_b.style.cssText='display:block;color:#B12704;font-weight:800;line-height:1.7';_b.textContent='فيه '+_pn+' تعديل سعر محفوظ على الجهاز من مرة سابقة — مش متحفظ على السيرفر. راجعه واضغط «حفظ الأسعار».';L.appendChild(_b);}}catch(e){}
  ITEMS.forEach((it,i)=>{
   if(it.off)return;
   if(q&&!it.name.includes(q)&&!(it.code||'').includes(q))return;
@@ -2335,7 +2336,6 @@ function setAMode(m){aMode=m;
  document.getElementById('aBar').style.display=m==='prices'?'flex':'none';
  document.getElementById('aMsg').textContent='';
  if(m==='prices'){renderAdmin();refreshPricesAdmin();
-  setTimeout(function(){try{var _pn=Object.keys(pending).length;if(_pn)document.getElementById('aMsg').textContent='فيه '+_pn+' تعديل سعر محفوظ على الجهاز من مرة سابقة (مش متحفظ على السيرفر) — راجعه واضغط «حفظ الأسعار»';}catch(e){}},1800);
  }
  else if(m==='orders')fetchOrdersAdmin();
  else if(m==='dash')fetchOrdersAdmin(true);
