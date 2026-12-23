@@ -2237,7 +2237,7 @@ lb.addEventListener('dblclick',()=>{lbScale=lbScale>1.2?1:2.5;lbX=0;lbY=0;lbAppl
 // ===== admin =====
 const amodal=document.getElementById('amodal');
 function openAdmin(){const _g=document.getElementById('gate'),_e=document.getElementById('entry');const _o=!!((_g&&_g.classList.contains('open'))||(_e&&_e.classList.contains('on')));amodal.style.bottom=_o?'0':'';amodal.classList.add('open');setTimeout(()=>{try{const g2=document.getElementById('gate'),e2=document.getElementById('entry');amodal.style.bottom=((g2&&g2.classList.contains('open'))||(e2&&e2.classList.contains('on')))?'0':'';}catch(e){}},60);document.getElementById('aLock').style.display='flex';document.getElementById('aPanel').style.display='none';document.getElementById('aErr').textContent='';document.getElementById('aPass').value='';
- setTimeout(function(){try{var _pn=Object.keys(pending).length;if(_pn)document.getElementById('aMsg').textContent='فيه '+_pn+' تعديل سعر محفوظ على الجهاز من مرة سابقة (مش متحفظ على السيرفر) — راجعه واضغط «حفظ الأسعار»';}catch(e){}},0); }
+ }
 (function(){
  // v39: مدخل الإدارة — 5 دوسات سريعة أو ضغطة مطوّلة على أي لوجو أو رقم الإصدار
  let n=0,tm=null,ht=null,sx=0,sy=0;
@@ -2334,7 +2334,9 @@ function setAMode(m){aMode=m;
  document.getElementById('aQ').placeholder=m==='orders'?'بحث بالاسم أو التليفون أو رقم الطلب…':'بحث…';
  document.getElementById('aBar').style.display=m==='prices'?'flex':'none';
  document.getElementById('aMsg').textContent='';
- if(m==='prices'){renderAdmin();refreshPricesAdmin();}
+ if(m==='prices'){renderAdmin();refreshPricesAdmin();
+  try{var _pn=Object.keys(pending).length;if(_pn)document.getElementById('aMsg').textContent='فيه '+_pn+' تعديل سعر محفوظ على الجهاز من مرة سابقة (مش متحفظ على السيرفر) — راجعه واضغط «حفظ الأسعار»';}catch(e){}
+ }
  else if(m==='orders')fetchOrdersAdmin();
  else if(m==='dash')fetchOrdersAdmin(true);
  else if(m==='reg')fetchRegAdmin();
