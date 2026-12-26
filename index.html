@@ -14,6 +14,11 @@
 <meta name="apple-mobile-web-app-title" content="جيفز مصر">
 <link rel="preload" href="fonts/cairo-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'LatinPDF';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/latin-400.woff') format('woff')}
+@font-face{font-family:'LatinPDF';font-style:normal;font-weight:700 900;font-display:swap;src:url('fonts/latin-700.woff') format('woff')}
+@font-face{font-family:'ArabicPDF';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/arabic-400.woff') format('woff')}
+@font-face{font-family:'ArabicPDF';font-style:normal;font-weight:700 900;font-display:swap;src:url('fonts/arabic-700.woff') format('woff')}
+
 @font-face{font-family:'Cairo';font-weight:400;font-display:swap;src:url(fonts/cairo-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:'Cairo';font-weight:700;font-display:swap;src:url(fonts/cairo-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:'Cairo';font-weight:800;font-display:swap;src:url(fonts/cairo-arabic-800-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
@@ -1759,7 +1764,7 @@ async function syncPendingOrders(){
  return n;
 }
 // ================= صورة الطلب (PNG) و PDF للمشاركة =================
-const AR_FONT='"Cairo", "Noto Naskh Arabic", "Droid Arabic Naskh", Tahoma, Arial, sans-serif';
+const AR_FONT='"LatinPDF", "ArabicPDF", Arial, Tahoma, sans-serif';   // v551: خطوط الـPDF المضمّنة
 function wrapAr(ctx,text,maxW){
  const words=String(text==null?'':text).replace(/\s+/g,' ').trim().split(' ').filter(Boolean);
  const out=[];let cur='';
@@ -2572,7 +2577,7 @@ function trimImg(im){
 }
 async function priceListPages(){
  const W=1240,H=1754,PAD=56,GAP=16,COLS=4,CW=Math.floor((W-2*PAD-GAP*(COLS-1))/COLS),IMGH=96;
- const FN=(w,sz)=>w+' '+sz+'px Cairo, Arial, Tahoma, "Noto Naskh Arabic", sans-serif';
+ const FN=(w,sz)=>w+' '+sz+'px "LatinPDF", "ArabicPDF", Arial, Tahoma, sans-serif';
  const RED='#B12704',INK='#141414',GREY='#4a4a4a',PGBG='#F7F4F1',CHIPBG='#F1E2D9',CHIPTX='#7E2410';
  try{await document.fonts.load('700 24px Cairo');await document.fonts.load('400 24px Cairo');await document.fonts.load('800 24px Cairo');}catch(e){}
  const logo=await loadImg('img/geviss-web-logo.png');
@@ -2705,7 +2710,7 @@ async function priceListPages(){
 }
 async function priceListSheetPages(){
  const W=1240,H=1754,PAD=44,GAP=26;
- const FN=(w,sz)=>w+' '+sz+'px Cairo, Arial, Tahoma, "Noto Naskh Arabic", sans-serif';
+ const FN=(w,sz)=>w+' '+sz+'px "LatinPDF", "ArabicPDF", Arial, Tahoma, sans-serif';
  try{await document.fonts.load('700 24px Cairo');await document.fonts.load('400 24px Cairo');await document.fonts.load('800 24px Cairo');}catch(e){}
  const RED='#B12704',INK='#141414',MID='#4b4b4b',LINE='#d9d9df',PGBG='#F7F4F1';
  const HALF=Math.round((W-2*PAD-GAP)/2);
