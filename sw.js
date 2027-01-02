@@ -1,4 +1,4 @@
-const C='geviss-v93';
+const C='geviss-v94';
 const A=['./','index.html','manifest.json?v=20261214','logo.png','icon-180.png?v=20261214','icon-192.png?v=20261214','icon-512.png?v=20261214',
 'icon-192-maskable.png?v=20261214','icon-512-maskable.png?v=20261214',
 'fonts/cairo-arabic-400-normal.woff2','fonts/cairo-arabic-700-normal.woff2','fonts/cairo-arabic-800-normal.woff2',
@@ -9,7 +9,7 @@ const A=['./','index.html','manifest.json?v=20261214','logo.png','icon-180.png?v
 'img/pmebeige.png','img/single.png','img/sks.png','img/sm606.png','img/srg_long.png','img/srg_short.png',
 'img/tmp.png','img/vmk.png','img/wc25.png','img/wc35.png','img/geviss-web-logo.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(A.map(u=>c.add(new Request(u,{cache:'no-cache'}))))));});
-self.addEventListener('message',e=>{if(e.data==='SKIP_WAITING')self.skipWaiting();});
+self.addEventListener('message',e=>{var d=e.data;if(d==='SKIP_WAITING'||(d&&d.type==='SKIP_WAITING'))self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>{try{self.clients.claim();}catch(e){}}));});
 self.addEventListener('fetch',e=>{
  if(e.request.method!=='GET')return;
