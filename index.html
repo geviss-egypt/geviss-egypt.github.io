@@ -890,7 +890,7 @@ body.dark #moreov .msheet #gvOut{background:#2b1a1a!important;color:#ffb3a7!impo
 <header>
 <div class="hrow2">
 <div class="avatar"><img class="logo" src="img/geviss-web-logo.png" alt="GEVISS"></div>
-<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 92</div></div></div>
+<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 93</div></div></div>
 <button id="qBtn" type="button" aria-label="بحث" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
@@ -899,7 +899,7 @@ body.dark #moreov .msheet #gvOut{background:#2b1a1a!important;color:#ffb3a7!impo
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 92</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 93</div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -915,7 +915,7 @@ body.dark #moreov .msheet #gvOut{background:#2b1a1a!important;color:#ffb3a7!impo
 <div class="mrow"><input id="trIn" placeholder="الصق لينك تتبع الطلب هنا"><button id="trGo">تتبّع</button></div>
 <button class="mb" id="moreOrders">سجل الطلبات</button>
 <button class="mb" id="admLink" type="button" style="display:flex;align-items:center;justify-content:center;gap:8px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>الإدارة</span></button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 92</div>
+<div class="mver" id="mver">جيفز مصر — الإصدار 93</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -1121,7 +1121,7 @@ const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
 function save(){localStorage.setItem('gv_cart',JSON.stringify(cart));localStorage.setItem('gv_disc',discPct);localStorage.setItem('gv_units',JSON.stringify(unitSel));renderBar();}
 function priceTxt(it,u){
  if(!canSeePrices())return custRejected()?'<div class="price na">حسابك موقوف — كلّم الإدارة</div>':'<div class="price lockp"><span class="pval">'+LOCK_SVG+'</span><span class="unit">سجّل لتشوف السعر</span></div>';
- if(PRICE_STATE==='error')return '<div class="price na prretry">الأسعار مش متاحة — اضغط للتحديث</div>';
+ if(PRICE_STATE==='error')return '<div class="price na prretry">'+priceErrMsg()+'</div>';
  if(!priceReady())return '<div class="price loadp"><span class="pval">…</span><span class="unit">جاري تحميل الأسعار</span></div>';
  if(it.p==null)return'<div class="price na">السعر غير متاح</div>';
  const up=uprice(it,u);
@@ -1314,7 +1314,7 @@ function familyHTML(ids){
  }
  var chips;
  if(!canSeePrices()){chips='<span class="irpl">'+(custRejected()?'حسابك موقوف — كلّم الإدارة':'سجّل لتشوف السعر')+'</span>';}
- else if(PRICE_STATE==='error'){chips='<button class="irpl prretry" style="border:0;font-family:inherit">الأسعار مش متاحة — اضغط تحديث</button>';}
+ else if(PRICE_STATE==='error'){chips='<button class="irpl prretry" style="border:0;font-family:inherit">'+priceErrMsg()+'</button>';}
  else if(!priceReady()){chips='<span class="irpl">جاري تحميل الأسعار…</span>';}
  else if(it.p==null){chips='<span class="irp na">السعر غير متاح</span>';}
  else{
@@ -1694,7 +1694,7 @@ function renderTotals(){
  document.getElementById('tNet').textContent=M(t.net);
 }
 function openCheckout(){
- if(!priceReady()){toast(PRICE_STATE==='error'?'الأسعار مش متاحة — اضغط تحديث الأول':'الأسعار لسه بتحمل — استنى لحظة');return;}
+ if(!priceReady()){toast(PRICE_STATE==='error'?(priceNeedsLogin()?'الأسعار محتاجة تسجيل دخول — اضغط على «الأسعار محتاجة تسجيل دخول»':'الأسعار مش متاحة — اضغط تحديث الأول'):'الأسعار لسه بتحمل — استنى لحظة');return;}
  // v73: العميل اللي بيسجل دخول على جهاز جديد الخانات بتفضل فاضية — نملّاها من حسابه
  try{var _c=CUST||{};var _ad=[_c.gov,_c.city,_c.area,_c.street].filter(Boolean).join(' - ');var _m={cName:_c.name||'',cPhone:_c.phone||'',cAddr:_ad};var _f=formStore();Object.keys(_m).forEach(function(k){var el=document.getElementById(k);if(el&&!String(el.value||'').trim()&&_m[k]){el.value=_m[k];_f[k]=_m[k];}});try{localStorage.setItem(FORM_KEY,JSON.stringify(_f));}catch(e){}}catch(e){}
  const L=document.getElementById('lines');L.innerHTML='';
@@ -2078,7 +2078,7 @@ function showSent(rec,ok){
 }
 async function sendOrder(){
  if(window._sending)return;
- if(!priceReady()){alert(PRICE_STATE==='error'?'الأسعار مش متاحة دلوقتي — اضغط تحديث وجرّب تاني':'الأسعار لسه بتحمل — استنى لحظة وجرّب تاني');return;}
+ if(!priceReady()){alert(PRICE_STATE==='error'?(priceNeedsLogin()?'الأسعار محتاجة تسجيل دخول تاني — اضغط على «الأسعار محتاجة تسجيل دخول» واكتب الباسورد مرة واحدة':'الأسعار مش متاحة دلوقتي — اضغط تحديث وجرّب تاني'):'الأسعار لسه بتحمل — استنى لحظة وجرّب تاني');return;}
  for(const _k in cart){const _e=cart[_k];if(_e&&_e.q&&ITEMS[_k]&&ITEMS[_k].p==null){alert('فيه صنف سعره مش متاح دلوقتي — شيله من السلة الأول');return;}}
  const miss=validateCust();if(miss){alert('من فضلك أكمل بيانات صاحب الطلب:\n'+miss);return;}
  const rec=buildOrderRecord();if(!rec)return;
@@ -2109,6 +2109,10 @@ const ADMIN_EMAIL='admin@geviss-egypt.github.io';
 let adminTok=null;
 // idle = لسه، loading = بتحمل، ready = جاهزة، error = فشلت
 let PRICE_STATE='idle',PRICE_TS=null,PRICE_TRIES=0;
+/* v93: سبب فشل الأسعار — 'auth' يعني التوكن على الجهاز مش مطابق للسيرفر ومحتاجين الباسورد مرة واحدة */
+let PRICE_NEED='';
+function priceNeedsLogin(){return PRICE_NEED==='auth';}
+function priceErrMsg(){return priceNeedsLogin()?'الأسعار محتاجة تسجيل دخول — اضغط هنا':'الأسعار مش متاحة — اضغط تحديث';}
 function r2(x){return Math.round((Number(x)||0)*100)/100;}
 function priceReady(){return PRICE_STATE==='ready';}
 function applyPrices(map){let n=0;ITEMS.forEach(it=>{if(map&&Object.prototype.hasOwnProperty.call(map,it.name)){it.p=map[it.name];n++;}});return n;}
@@ -2129,6 +2133,7 @@ async function loadPrices(){
   var a=null,c=null;
   try{a=JSON.parse(localStorage.getItem('gv_acct')||'null');}catch(e){}
   try{c=JSON.parse(localStorage.getItem('gv_cust')||'null');}catch(e){}
+  if(!(a&&a.u&&a.h)){PRICE_NEED='auth';}   /* v93: مفيش توكن على الجهاز — الباسورد مرة واحدة وهيرجع */
   if(a&&a.u&&a.h){
    try{
     const r=await fetch(SUPA_URL+'/rest/v1/rpc/price_list',{method:'POST',headers:{apikey:SUPA_ANON,Authorization:'Bearer '+SUPA_ANON,'Content-Type':'application/json'},body:JSON.stringify({p_phone:(c&&c.phone)||'',p_user:a.u,p_hash:a.h})});
@@ -2151,10 +2156,11 @@ async function loadPrices(){
      if(!_fixed){await new Promise(function(res){setTimeout(res,1000);});_fixed=await _self();}
      /* v90: 401 من السيرفر مبقاش بيطرد حد من الحساب — بنحاول نعيد تسجيل الجهاز بهدوء ونعيد المحاولة بعدين */
      try{
-      if(_fixed){localStorage.removeItem('gv_relogin');localStorage.removeItem('gv_devsync');}
+      if(_fixed){localStorage.removeItem('gv_relogin');localStorage.removeItem('gv_devsync');PRICE_NEED='';}
       else{
-       localStorage.setItem('gv_devsync','1');
-       if((window.__devRetry||0)<3){window.__devRetry=(window.__devRetry||0)+1;setTimeout(function(){try{if(!document.hidden)loadPrices();}catch(e){}},60000);}
+       /* v93: إعادة المحاولة من غير باسورد ملهاش فايدة — بنطلب الباسورد مرة واحدة بدل ما نفضل نلف */
+       PRICE_NEED='auth';
+       if((window.__devRetry||0)<3){window.__devRetry=(window.__devRetry||0)+1;setTimeout(function(){try{if(!document.hidden&&PRICE_NEED!=='auth')loadPrices();}catch(e){}},60000);}
       }
      }catch(e){}
     }
@@ -2167,22 +2173,80 @@ async function loadPrices(){
    }catch(e){}
   }
  }catch(e){}
- if(pr){PRICE_TS=ts||null;applyPrices(pr);PRICE_STATE='ready';}
+ if(pr){PRICE_TS=ts||null;applyPrices(pr);PRICE_STATE='ready';PRICE_NEED='';}
  else{PRICE_STATE='error';}
  refreshPriceUI();
  return PRICE_STATE==='ready';
 }
 function showPriceNote(ts){
  const el=document.getElementById('pfoot');if(!el)return;
- if(PRICE_STATE==='error'){el.textContent='الأسعار مش متاحة دلوقتي — اضغط «تحديث» عشان نحاول تاني';return;}
+ if(PRICE_STATE==='error'){el.textContent=priceNeedsLogin()?'الأسعار محتاجة تسجيل دخول تاني — اضغط هنا واكتب الباسورد مرة واحدة وهتفضل محفوظة على الجهاز':'الأسعار مش متاحة دلوقتي — اضغط «تحديث» عشان نحاول تاني';return;}
  if(PRICE_STATE==='loading'){el.textContent='جاري تحميل الأسعار من السيرفر…';return;}
  if(PRICE_STATE!=='ready'){el.textContent='';return;}
  if(ts){const d=new Date(ts);el.textContent='آخر تحديث للأسعار: '+d.toLocaleDateString('ar-EG-u-nu-latn')+' '+d.toLocaleTimeString('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit'})+' — الأسعار: سعر الجمهور من قائمة الأسعار الرسمية';}
 }
 document.addEventListener('click',function(e){
  var t=e.target&&e.target.closest?e.target.closest('.prretry, #prRetry'):null;
- if(t){e.preventDefault();e.stopPropagation();loadPrices();}
+ if(t){e.preventDefault();e.stopPropagation();if(priceNeedsLogin())openPriceSheet();else loadPrices();}
 },true);
+
+/* ===== v93: استرجاع الأسعار بالباسورد مرة واحدة ===== */
+async function reSyncPrices(user,pass){
+ try{
+  var u=String(user||'').trim(),p=String(pass||'');
+  if(!p)return false;
+  var a=null,c=null;
+  try{a=JSON.parse(localStorage.getItem('gv_acct')||'null');}catch(e){}
+  try{c=JSON.parse(localStorage.getItem('gv_cust')||'null');}catch(e){}
+  if(!u)u=(a&&a.u)||'';
+  if(!u||!c||!c.phone)return false;
+  var rec=null;
+  if(a&&a.h&&String(a.u||'').toLowerCase()===u.toLowerCase())rec=a;
+  if(!rec)rec=await window.gvAuth.makeAccount(u,p);
+  var ok=false;
+  if(rec&&rec.h){
+   ok=await window.gvAuth.syncAuth(rec,u,p);            /* بيتحقق من الباسورد على السيرفر ويحفظ المفتاح */
+   if(!ok)ok=await window.gvAuth.pushAuth(rec,c.phone);  /* لو السيرفر مش عارف الجهاز */
+  }
+  if(!ok)return false;
+  try{localStorage.removeItem('gv_auth_pending');localStorage.removeItem('gv_devsync');localStorage.removeItem('gv_relogin');}catch(e){}
+  PRICE_NEED='';window.__devRetry=0;
+  return await loadPrices();
+ }catch(e){return false;}
+}
+function priceSheet(){
+ var d=document.getElementById('gvprc');if(d)return d;
+ d=document.createElement('div');d.id='gvprc';
+ d.style.cssText='position:fixed;inset:0;z-index:99998;display:none;align-items:center;justify-content:center;background:rgba(20,12,10,.55);direction:rtl;font-family:Cairo,Arial,sans-serif;padding:18px';
+ d.innerHTML='<div style="background:#fff;border-radius:18px;padding:18px;width:100%;max-width:360px;box-shadow:0 20px 50px rgba(0,0,0,.3)">'
+  +'<div style="font-size:15px;font-weight:800;color:#231f20;margin-bottom:6px">الأسعار محتاجة تسجيل دخول تاني</div>'
+  +'<div style="font-size:12px;color:#7b7b80;line-height:1.75;margin-bottom:12px">اكتب الباسورد مرة واحدة بس. بعد كده الأسعار هتفتح على الجهاز ده وهتفضل محفوظة.</div>'
+  +'<input id="gvprcU" type="text" placeholder="اسم المستخدم" style="width:100%;padding:11px;border:1px solid #e6e6e9;border-radius:12px;font-family:inherit;font-size:14px;margin-bottom:8px;box-sizing:border-box">'
+  +'<input id="gvprcP" type="password" placeholder="الباسورد" style="width:100%;padding:11px;border:1px solid #e6e6e9;border-radius:12px;font-family:inherit;font-size:14px;box-sizing:border-box">'
+  +'<div id="gvprcE" style="min-height:16px;font-size:11.5px;font-weight:800;color:#B12704;margin:6px 0"></div>'
+  +'<button id="gvprcGo" style="width:100%;height:44px;border:0;border-radius:13px;background:#B12704;color:#fff;font-family:inherit;font-size:14px;font-weight:800">افتح الأسعار</button>'
+  +'<button id="gvprcX" style="width:100%;height:38px;margin-top:8px;border:0;background:transparent;color:#8a8a8e;font-family:inherit;font-size:12.5px;font-weight:700">بعدين</button>'
+  +'</div>';
+ document.body.appendChild(d);
+ document.getElementById('gvprcX').onclick=function(){d.style.display='none';};
+ document.getElementById('gvprcGo').onclick=async function(){
+  var b=this,uu=document.getElementById('gvprcU').value,pp=document.getElementById('gvprcP').value,er=document.getElementById('gvprcE');
+  er.textContent='';b.disabled=true;b.textContent='بنجرب…';
+  var ok=await reSyncPrices(uu,pp);
+  b.disabled=false;b.textContent='افتح الأسعار';
+  if(ok){document.getElementById('gvprcP').value='';d.style.display='none';try{toast('الأسعار اتفتحت ✓');}catch(e){}}
+  else{er.textContent='الباسورد مش مطابق، أو السيرفر مش راضي يربط الحساب. جرّب تاني أو كلّم الإدارة.';}
+ };
+ return d;
+}
+function openPriceSheet(){
+ var d=priceSheet();
+ var a=null;try{a=JSON.parse(localStorage.getItem('gv_acct')||'null');}catch(e){}
+ var u=document.getElementById('gvprcU');if(u)u.value=(a&&a.u)||'';
+ var er=document.getElementById('gvprcE');if(er)er.textContent='';
+ d.style.display='flex';
+ setTimeout(function(){var p=document.getElementById('gvprcP');if(p)p.focus();},150);
+}
 (function(){
  try{localStorage.removeItem('gv_prices');}catch(e){}   // v63: مفيش أسعار محفوظة على الجهاز — كل حاجة من السيرفر
  if(canSeePrices())loadPrices();else refreshPriceUI();
@@ -4003,8 +4067,16 @@ function retryAuthSync(){
   if(!rec||!rec.u||!rec.h||!phone)return Promise.resolve(false);
   var url=SUPA_URL, key=SUPA_ANON;
   if(!url||!key)return Promise.resolve(false);
+  /* v93: السيرفر بيطلب اسم المدينة واسم العميل عشان ينشئ صف الباسورد، وبيطلب الهاش القديم عشان يعدّل.
+     وكان التطبيق بيبعت ٤ باراميتر بس وبعدين بيشوف HTTP 200 ويفتكر إنه نجح — والصح إنه يقرا الرد نفسه. */
+  var _c=null;try{_c=JSON.parse(localStorage.getItem('gv_cust')||'null');}catch(e){}
+  var body={p_phone:normPhone(String(phone)),p_user:rec.u,p_salt:rec.s,p_hash:rec.h,
+            p_prev_hash:rec.prev||null,
+            p_name:(_c&&_c.name)||'',p_city:(_c&&_c.city)||''};
   return fetch(url+'/rest/v1/rpc/customer_auth_set',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},
-   body:JSON.stringify({p_phone:normPhone(String(phone)),p_user:rec.u,p_salt:rec.s,p_hash:rec.h})}).then(function(r){return r.ok;}).catch(function(){return false;});
+   body:JSON.stringify(body)})
+   .then(function(r){if(!r.ok)return false;return r.json().then(function(j){return j===true;}).catch(function(){return false;});})
+   .catch(function(){return false;});
  }catch(e){return Promise.resolve(false);}
 }
 function syncAuth(rec,u,p){
@@ -4174,8 +4246,11 @@ function submit(){
      };
      syncAuth(rec,u,p1).then(function(ok){
       if(ok){done();return;}
-      try{localStorage.removeItem(ACCT);}catch(e){}
-      err('مش قادر أوصّل حسابك بالسيرفر — جرّب تدخل تاني');
+      /* v93: ممنوع نمسح الحساب من الجهاز لما المزامنة تفشل — الحساب بيفضل، والأسعار بتطلب الباسورد مرة واحدة */
+      try{localStorage.setItem('gv_auth_pending','1');}catch(e){}
+      PRICE_NEED='auth';
+      done();
+      try{toast('دخلت، بس الأسعار محتاجة الباسورد مرة واحدة عشان تتزامن مع السيرفر');}catch(e){}
      });
     });
    }).catch(function(){err('مش قادر أوصل للسيرفر — جرّب تاني');});
@@ -4187,8 +4262,21 @@ function submit(){
   if(nu.length<3){err('اسم المستخدم 3 حروف على الأقل');return;}
   var a2=acct();
   if(!a2){err('مفيش حساب محفوظ على الجهاز');return;}
-  a2.u=nu;setv(ACCT,JSON.stringify(a2));
-  hide();toast('تم تغيير اسم المستخدم ✓');
+  var _oldH=a2.h;a2.u=nu;setv(ACCT,JSON.stringify(a2));
+  hide();
+  /* v93: الاسم لازم يتزامن مع السيرفر، وإلا الأسعار هتقف. بنبعت الهاش القديم كإثبات للسيرفر. */
+  var _c=cust();
+  if(_c&&_c.phone){
+   pushAuth({u:nu,s:a2.s,h:_oldH,prev:_oldH},_c.phone).then(function(ok){
+    if(ok){try{localStorage.removeItem('gv_auth_pending');}catch(e){}toast('تم تغيير اسم المستخدم ✓');}
+    else{
+     try{localStorage.setItem('gv_auth_pending','1');}catch(e){}
+     PRICE_NEED='auth';
+     toast('الاسم اتغير على الجهاز — محتاج الباسورد مرة واحدة عشان يتزامن مع السيرفر');
+     setTimeout(function(){try{openPriceSheet();}catch(e){}},400);
+    }
+   });
+  }else{toast('تم تغيير اسم المستخدم ✓');}
   return;
  }
  if(p1.length<6){err('الباسورد 6 حروف أو أرقام على الأقل');return;}
@@ -4200,9 +4288,10 @@ function submit(){
   hide();toast('تم ✓');
   if(c&&c.phone){
    pushAuth(rec,c.phone).then(function(ok){
-    if(ok){try{localStorage.removeItem('gv_auth_pending');}catch(e){}return;}
+    if(ok){try{localStorage.removeItem('gv_auth_pending');}catch(e){}PRICE_NEED='';return;}
     try{localStorage.setItem('gv_auth_pending','1');}catch(e){}
-    setTimeout(function(){toast('الحساب اتحفظ على الجهاز بس — مش قادر أوصله للسيرفر. هحاول تاني أول ما النت يرجع');},900);
+    PRICE_NEED='auth';
+    setTimeout(function(){toast('الحساب اتحفظ على الجهاز بس — الأسعار محتاجة الباسورد مرة واحدة عشان تتزامن');},900);
    });
   }
  });
@@ -4381,5 +4470,182 @@ else setTimeout(boot,80);
 })();
 </script>
 
+<script>
+// Card variant playground for Geviss item cards (client-side only, nothing uploaded)
+(function(){
+  window.__gvOrigFam = window.__gvOrigFam || window.familyHTML;
+
+  function szLbl(it){var m=(it.name||'').match(/[0-9\u0660-\u0669]+(\s*-\s*[0-9\u0660-\u0669]+)?/);return m?m[0].replace(/\s/g,''):'—';}
+  function esc2(s){return window.esc?window.esc(s):String(s==null?'':s);}
+
+  function chips(it,sel,u,cu,pu,cls){
+    if(!canSeePrices())return '<span class="irpl">'+(custRejected()?'حسابك موقوف — كلّم الإدارة':'سجّل لتشوف السعر')+'</span>';
+    if(PRICE_STATE==='error')return '<button class="irpl prretry" style="border:0;font-family:inherit">'+(window.priceErrMsg?priceErrMsg():'الأسعار مش متاحة — اضغط تحديث')+'</button>';
+    if(!priceReady())return '<span class="irpl">جاري تحميل الأسعار…</span>';
+    if(it.p==null)return '<span class="irp na">السعر غير متاح</span>';
+    var h='';
+    if(cls==='one'){
+      var other=(u==='p'?'c':'p');
+      var oP=other==='p'?it.p:(cu>1?it.p*cu:null);
+      var oLbl=other==='p'?pu:('كرتونة '+cu);
+      if(oP==null){h='<div class="pv"><b>'+fmt(it.p)+'<i>ج</i></b><span>'+pu+'</span></div>';}
+      else{
+        h='<button class="pv sw" data-u="'+other+'" data-i="'+sel+'">'
+         +'<b>'+fmt(u==='p'?it.p:it.p*cu)+'<i>ج</i></b><span>'+(u==='p'?pu:('كرتونة '+cu))+'</span>'
+         +'<em>'+oLbl+' · '+fmt(oP)+'</em></button>';
+      }
+      return h;
+    }
+    if(cls==='other'){
+      if(u==='p'){
+        if(cu<2)return '';
+        return '<button class="iuch" data-u="c" data-i="'+sel+'">كرتونة '+cu+' · <b>'+fmt(it.p*cu)+'</b> ج</button>';
+      }
+      return '<button class="iuch" data-u="p" data-i="'+sel+'">'+pu+' <b>'+fmt(it.p)+'</b> ج</button>';
+    }
+    h='<button class="iuch'+(u==='p'?' on':'')+'" data-u="p" data-i="'+sel+'">'+pu+' <b>'+fmt(it.p)+'</b> ج</button>';
+    if(cu>1)h+='<button class="iuch'+(u==='c'?' on':'')+'" data-u="c" data-i="'+sel+'">كرتونة '+cu+' · <b>'+fmt(it.p*cu)+'</b> ج</button>';
+    return h;
+  }
+
+  function sizes(ids,sel){
+    if(ids.length<2)return '';
+    return '<div class="isz">'+ids.map(function(id){var q=(cart[id]&&cart[id].q)||0;
+      return '<button class="iszc'+(id===sel?' on':'')+(q?' has':'')+'" data-sz="'+id+'">'+szLbl(ITEMS[id])+(q?'<i>'+q+'</i>':'')+'</button>';}).join('')+'</div>';
+  }
+  function stepper(sel,qv,cls){
+    return '<div class="istepper '+cls+'"><button data-a="+" data-i="'+sel+'" aria-label="زيادة">+</button>'
+      +'<input class="qin" id="q'+sel+'" data-i="'+sel+'" type="text" inputmode="numeric" value="'+qv+'" aria-label="الكمية">'
+      +'<button data-a="-" data-i="'+sel+'" aria-label="تقليل">−</button></div>';
+  }
+  function addBtn(sel,inCart,lbl,cls){
+    if(inCart){
+      var it=ITEMS[sel],u=unitOf(sel);
+      var up=it.p!=null?it.p*(u==='c'?cartonUnits(it):1):null;
+      var q=(cart[sel]&&cart[sel].q)||0;
+      if(cls==='cmp'){
+        var t=up!=null?(fmt(up*q)+' ج'):'في السلة';
+        return '<div class="iincart" id="itot'+sel+'">'+t+'</div>';
+      }
+      return '<div class="iincart" id="itot'+sel+'">'+gvRowTotal(sel)+'</div>';
+    }
+    return '<button class="iadd '+cls+'" id="iadd'+sel+'" data-add="'+sel+'">'+lbl+'</button><div class="iincart" id="itot'+sel+'" style="display:none"></div>';
+  }
+
+  var CSS = {
+    A: '#grid .irow{display:flex;align-items:center;gap:9px;padding:8px 11px;border-bottom:1px solid #f1f1f3}\n'
+      +'#grid .irow .irm{flex:1 1 auto;min-width:0}\n'
+      +'#grid .irow .irn{font-size:12.5px;font-weight:800;line-height:1.25}\n'
+      +'#grid .irow .irc{font-size:9.5px;margin-top:1px}\n'
+      +'#grid .irow .isz{margin-top:5px}\n'
+      +'#grid .irow .pv{flex:0 0 auto;min-width:86px;border:0;background:#fdf3ef;border-radius:10px;padding:4px 7px;font-family:inherit;text-align:center;line-height:1.2;display:flex;flex-direction:column;align-items:center;white-space:nowrap}\n'
+      +'#grid .irow .pv b{font-size:14.5px;font-weight:800;color:#B12704}\n'
+      +'#grid .irow .pv b i{font-style:normal;font-size:9px;font-weight:700;color:#B12704;margin-right:2px}\n'
+      +'#grid .irow .pv span{font-size:9px;font-weight:700;color:#8a8a8e}\n'
+      +'#grid .irow .pv em{font-style:normal;font-size:8px;font-weight:700;color:#b3b3b7;margin-top:2px}\n'
+      +'#grid .irow .pv.sw{box-shadow:inset 0 0 0 1px #f3d9cf}\n'
+      +'#grid .irow .istepper{flex:0 0 auto}\n'
+      +'#grid .irow .istepper button{width:26px;height:28px;font-size:15px}\n'
+      +'#grid .irow .istepper .qin{width:26px;height:28px;font-size:12.5px}\n'
+      +'#grid .irow .iadd{flex:0 0 auto;width:34px;height:34px;border-radius:11px;padding:0;font-size:20px;font-weight:700}\n'
+      +'#grid .irow .iincart{flex:0 0 auto;max-width:96px;font-size:10.5px;height:30px}\n',
+    B: '#grid .irow{display:block;padding:9px 12px;border-bottom:1px solid #f1f1f3}\n'
+      +'#grid .irow .irhead{display:flex;align-items:flex-start;gap:10px}\n'
+      +'#grid .irow .irm{flex:1 1 auto;min-width:0}\n'
+      +'#grid .irow .irn{font-size:13px;font-weight:800;line-height:1.3}\n'
+      +'#grid .irow .irc{font-size:9.5px;margin-top:2px}\n'
+      +'#grid .irow .isz{margin-top:6px}\n'
+      +'#grid .irow .pbig{flex:0 0 auto;text-align:left;line-height:1.1}\n'
+      +'#grid .irow .pbig b{font-size:17px;font-weight:800;color:#B12704}\n'
+      +'#grid .irow .pbig span{display:block;font-size:9px;font-weight:700;color:#8a8a8e;margin-top:1px}\n'
+      +'#grid .irow .irfoot{display:flex;align-items:center;gap:8px;margin-top:7px}\n'
+      +'#grid .irow .iu{display:flex;gap:5px;flex-wrap:wrap;flex:1 1 auto;margin:0}\n'
+      +'#grid .irow .iuch{padding:4px 7px;font-size:10px;border-radius:8px}\n'
+      +'#grid .irow .iuch b{font-size:11.5px}\n'
+      +'#grid .irow .istepper{flex:0 0 auto}\n'
+      +'#grid .irow .istepper button{width:27px;height:29px;font-size:15px}\n'
+      +'#grid .irow .istepper .qin{width:28px;height:29px;font-size:12.5px}\n'
+      +'#grid .irow .iadd{flex:0 0 auto;height:30px;padding:0 14px;border-radius:999px;font-size:11.5px}\n'
+      +'#grid .irow .iincart{flex:0 0 auto;height:30px;max-width:120px;font-size:11px}\n',
+    C: '#grid .irow{display:flex;align-items:center;gap:9px;padding:9px 11px;border-bottom:1px solid #f1f1f3}\n'
+      +'#grid .irow .irm{flex:1 1 auto;min-width:0}\n'
+      +'#grid .irow .irn{font-size:12.5px;font-weight:800;line-height:1.25}\n'
+      +'#grid .irow .irc{font-size:9.5px;margin-top:1px}\n'
+      +'#grid .irow .isz{margin-top:5px}\n'
+      +'#grid .irow .pcol{flex:0 0 auto;text-align:left;line-height:1.15;margin-left:2px}\n'
+      +'#grid .irow .pcol b{font-size:15px;font-weight:800;color:#231f20}\n'
+      +'#grid .irow .pcol b i{font-style:normal;font-size:9.5px;font-weight:700;color:#8a8a8e;margin-right:2px}\n'
+      +'#grid .irow .pcol span{display:block;font-size:8.5px;font-weight:700;color:#a8a8ac;margin-top:2px;white-space:nowrap}\n'
+      +'#grid .irow .pcol span b{font-size:10px;color:#6f6f74}\n'
+      +'#grid .irow .istepper{flex:0 0 auto}\n'
+      +'#grid .irow .istepper button{width:26px;height:28px;font-size:15px}\n'
+      +'#grid .irow .istepper .qin{width:26px;height:28px;font-size:12.5px}\n'
+      +'#grid .irow .iadd{flex:0 0 auto;width:32px;height:32px;border-radius:50%;padding:0;font-size:19px;font-weight:700;box-shadow:0 3px 10px rgba(177,39,4,.28)}\n'
+      +'#grid .irow .iincart{flex:0 0 auto;height:28px;max-width:100px;font-size:10.5px}\n'
+  };
+
+  function build(ids,v){
+    var first=ITEMS[ids[0]],k=famKey(first);
+    var sel=(ids.indexOf(gvFamSel[k])>=0)?gvFamSel[k]:ids[0];
+    var it=ITEMS[sel],u=unitOf(sel),cu=cartonUnits(it),pu=unitFull(it);
+    var inCart=!!(cart[sel]&&cart[sel].q),qv=inCart?cart[sel].q:(pend[sel]||1);
+    var name=esc2(famTitle(it)),code=esc2(it.code||'');
+    var h='<div class="irow ifam v'+v+'">';
+
+    if(v==='A'){
+      h+='<div class="irm"><div class="irn">'+name+'</div>'
+        +(code?'<div class="irc">'+code+'</div>':'')
+        +sizes(ids,sel)+'</div>';
+      h+=chips(it,sel,u,cu,pu,'one');
+      h+=stepper(sel,qv,'');
+      h+=addBtn(sel,inCart,'+','');
+      h+='</div>';
+      return h;
+    }
+    if(v==='B'){
+      h+='<div class="irhead"><div class="irm"><div class="irn">'+name+'</div>'
+        +(code?'<div class="irc">'+code+'</div>':'')+'</div>';
+      if(priceReady()&&canSeePrices()&&it.p!=null){
+        h+='<div class="pbig"><b>'+fmt(u==='c'?it.p*cu:it.p)+' ج</b><span>'+(u==='c'?('كرتونة '+cu):pu)+'</span></div>';
+      }
+      h+='</div>'+sizes(ids,sel);
+      h+='<div class="irfoot"><div class="iu">'+chips(it,sel,u,cu,pu,'other')+'</div>'
+        +stepper(sel,qv,'')+addBtn(sel,inCart,'أضف للسلة','')+'</div>';
+      h+='</div>';
+      return h;
+    }
+    // C
+    h+='<div class="irm"><div class="irn">'+name+'</div>'
+      +(code?'<div class="irc">'+code+'</div>':'')+sizes(ids,sel)+'</div>';
+    if(priceReady()&&canSeePrices()&&it.p!=null){
+      h+='<div class="pcol"><b>'+fmt(u==='c'?it.p*cu:it.p)+'<i>ج</i></b>'
+        +'<span>'+(u==='c'?('كرتونة '+cu):pu)+(cu>1?' · <b>'+fmt(u==='c'?it.p:it.p*cu)+'</b>':'')+'</span></div>';
+    }else{
+      h+='<div class="pcol">'+chips(it,sel,u,cu,pu,'chips')+'</div>';
+    }
+    if(inCart){h+=stepper(sel,qv,'');}
+    h+=addBtn(sel,inCart,'+',inCart?'cmp':'');
+    h+='</div>';
+    return h;
+  }
+
+  window.__gvVariant = function(v){
+    var st=document.getElementById('gvVarStyle');
+    if(!st){st=document.createElement('style');st.id='gvVarStyle';document.head.appendChild(st);}
+    st.textContent=CSS[v]||'';
+    window.familyHTML=function(ids){return build(ids,v);};
+    try{renderGrid();}catch(e){}
+    return v;
+  };
+  window.__gvRestore=function(){
+    window.familyHTML=window.__gvOrigFam;
+    var st=document.getElementById('gvVarStyle');if(st)st.remove();
+    try{renderGrid();}catch(e){}
+    return 'restored';
+  };
+})();
+
+window.__gvVariant('B');
+</script>
 </body>
 </html>
