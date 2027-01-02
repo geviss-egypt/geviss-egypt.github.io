@@ -890,7 +890,7 @@ body.dark #moreov .msheet #gvOut{background:#2b1a1a!important;color:#ffb3a7!impo
 <header>
 <div class="hrow2">
 <div class="avatar"><img class="logo" src="img/geviss-web-logo.png" alt="GEVISS"></div>
-<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 96</div></div></div>
+<div class="greet"><div class="gh" id="greetName">أهلاً بيك</div><div class="gsrow"><div class="gs" id="greetSub">ابدأ طلبك من الأقسام</div><div id="verTop">الإصدار 97</div></div></div>
 <button id="qBtn" type="button" aria-label="بحث" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
 <button id="themeBtn" aria-label="الوضع الليلي"></button>
 </div>
@@ -899,7 +899,7 @@ body.dark #moreov .msheet #gvOut{background:#2b1a1a!important;color:#ffb3a7!impo
 <div id="crumbs"></div>
 <div class="grid" id="grid"></div>
 <div id="pfoot">الأسعار: سعر الجمهور من قائمة الأسعار الرسمية</div>
-<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 96</div>
+<div id="ver" style="font-size:11px;color:#9a9a9e;font-weight:700;text-align:center;padding:6px 10px 104px">الإصدار 97</div>
 <nav id="nav">
 <button data-n="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
 <button data-n="orders" aria-label="طلباتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>طلباتي</span></button>
@@ -915,7 +915,7 @@ body.dark #moreov .msheet #gvOut{background:#2b1a1a!important;color:#ffb3a7!impo
 <div class="mrow"><input id="trIn" placeholder="الصق لينك تتبع الطلب هنا"><button id="trGo">تتبّع</button></div>
 <button class="mb" id="moreOrders">سجل الطلبات</button>
 <button class="mb" id="admLink" type="button" style="display:flex;align-items:center;justify-content:center;gap:8px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>الإدارة</span></button>
-<div class="mver" id="mver">جيفز مصر — الإصدار 96</div>
+<div class="mver" id="mver">جيفز مصر — الإصدار 97</div>
 </div></div>
 <div id="modal"><div class="sheet">
 <div id="step1">
@@ -3325,53 +3325,190 @@ renderGrid();renderBar();
 /* v55 كان هنا كود «تحديث إجباري»: لو رقم الكاش في sw.js أكبر من BUILD في الصفحة، بيعمل unregister للسيرفس وركر ويمسح الكاش ويعمل reload.
    الكود ده كان بيرجع يشتغل تاني بعد كل reload (الصفحة بتسجل السيرفس وركر من جديد، والنسخة الجديدة بتاخد الصفحة فبيحصل controllerchange) فالريفريش بيفضل يلف على طول.
    اتشال خلاص: الصفحة بتتجاب من النت في كل فتح (fetch بـ cache:'reload')، والسيرفس وركر بيمسح الكاش القديم لوحده في activate. */
+/* v97: تحديث إجباري تلقائي — يفحص أول ما يفتح، يحفظ الحالة، يرجّعها بعد التحديث، ويأجل لو المستخدم بيكتب */
 (function(){
  if(!('serviceWorker' in navigator))return;
- /* v94: التحديث بيتم لوحده. اتشال شريط «حدّث دلوقتي» بالكامل.
-    السبب اللي كان بيخليه يرجع: الصفحة كانت بتبعت {type:'SKIP_WAITING'} والسيرفس وركر مستني رسالة نصية 'SKIP_WAITING'،
-    فالنسخة الجديدة كانت تفضل «مستنية» للأبد، والصفحة تعمل reload قبل ما تاخد التحكم فترجع تعرض الشريط تاني. */
- var REG=null,BUSY=false;
- try{sessionStorage.removeItem('gvUpdSkip');}catch(e){}
+ var SNAP='gv_upd_state',SEEN='gv_upd_seen',LAST='gv_upd_last',TRIES='gv_upd_tries';
+ var FORCE_MS=10*60*1000;   /* أقصى تأجيل ١٠ دقايق */
+ var IDLE_MS=60*1000;       /* لو بيكتب خلال آخر دقيقة نأجل */
+ var CHECK_MS=5*60*1000;    /* فحص النسخة الجديدة كل ٥ دقايق */
+ var REG=null,APPLYING=false,lastInput=0,netBusy=0,barEl=null;
+
+ function ss(k,v){try{if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,String(v));}catch(e){}}
+ function sg(k){try{return Number(sessionStorage.getItem(k)||0)||0;}catch(e){return 0;}}
+
+ /* نتابع أي كتابة أو إدخال */
+ ['keydown','input','change','compositionstart','paste'].forEach(function(t){
+  document.addEventListener(t,function(){lastInput=Date.now();},true);
+ });
+ /* نتابع أي حفظ/طلب شغال على النت */
+ try{
+  var _fetch=window.fetch;
+  if(_fetch){window.fetch=function(){var p;try{p=_fetch.apply(this,arguments);}catch(e){throw e;}
+   try{netBusy++;var done=function(){netBusy=Math.max(0,netBusy-1);};p.then(done,done);}catch(e){}
+   return p;};}
+ }catch(e){}
+
  function busyNow(){
   try{
    var a=document.activeElement;
-   if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;
-   var am=document.getElementById('amodal');if(am&&am.classList.contains('open'))return true;
-   var md=document.querySelector('.modal.open');if(md)return true;
-   var gl=document.getElementById('gvlg');if(gl&&gl.classList.contains('on'))return true;
-   var st=document.getElementById('setbox');if(st&&st.offsetParent)return true;
+   if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return 'focus';
+   if(window._sending)return 'sending';
+   if(netBusy>0)return 'net';
+   if(lastInput&&Date.now()-lastInput<IDLE_MS)return 'typing';
+   if(document.querySelector('.modal.open')||document.querySelector('#amodal.open')||document.querySelector('#gvlg.on'))return 'modal';
+   var st=document.getElementById('setbox');if(st&&st.offsetParent)return 'settings';
   }catch(e){}
-  return false;
+  return '';
  }
- function applyUpdate(){
-  if(!REG||!REG.waiting||BUSY)return;
-  if(busyNow()){setTimeout(applyUpdate,6000);return;}
-  BUSY=true;
-  try{sessionStorage.setItem('gvUpdSkip','1');}catch(e){}
-  try{REG.waiting.postMessage('SKIP_WAITING');}catch(e){}
-  setTimeout(function(){BUSY=false;},8000);
+
+ function bar(show,txt,stay){
+  try{
+   if(!barEl){
+    barEl=document.createElement('div');
+    barEl.id='gvUpdBar';
+    barEl.setAttribute('dir','rtl');
+    barEl.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99999;display:none;'+
+     'background:#231f20;color:#fff;font:700 13px/1.4 system-ui,"Cairo",sans-serif;text-align:center;'+
+     'padding:9px 14px;box-shadow:0 2px 10px rgba(0,0,0,.25)';
+    (document.body||document.documentElement).appendChild(barEl);
+   }
+   if(!show){barEl.style.display='none';return;}
+   barEl.textContent=txt||'جارٍ التحديث…';
+   barEl.style.display='block';
+   if(!stay)setTimeout(function(){try{barEl.style.display='none';}catch(e){}},4000);
+  }catch(e){}
  }
- try{
-  navigator.serviceWorker.register('sw.js').then(function(reg){
-   REG=reg;
-   try{reg.update();}catch(e){}
-   setInterval(function(){try{reg.update();}catch(e){}applyUpdate();},900000);
-   document.addEventListener('visibilitychange',function(){if(!document.hidden){try{reg.update();}catch(e){}applyUpdate();}});
-   window.addEventListener('focus',function(){try{reg.update();}catch(e){}applyUpdate();});
-   reg.addEventListener('updatefound',function(){
-    var nw=reg.installing;if(!nw)return;
-    nw.addEventListener('statechange',function(){if(nw.state==='installed')applyUpdate();});
-   });
-   if(reg.waiting)applyUpdate();
-   navigator.serviceWorker.addEventListener('controllerchange',function(){
-    try{
-     if(!sessionStorage.getItem('gvUpdSkip'))return;   /* reload بس لما نكون إحنا اللي طلبنا التحديث */
-     sessionStorage.removeItem('gvUpdSkip');
-    }catch(e){}
-    location.reload();
-   });
-  }).catch(function(){});
- }catch(e){}
+
+ /* ===== حفظ الحالة قبل التحديث ===== */
+ function snapshot(){
+  var o={ts:Date.now(),scrollY:0,q:'',page:'',g:null,s:null,fields:{},set:null,modal:false,step:1};
+  try{o.scrollY=window.scrollY||window.pageYOffset||0;}catch(e){}
+  try{var q=document.getElementById('q');if(q)o.q=q.value||'';}catch(e){}
+  try{if(typeof view!=='undefined'&&view){o.page=view.page||'';o.g=view.g;o.s=view.s;}}catch(e){}
+  try{if(typeof SET!=='undefined'&&SET)o.set=JSON.stringify(SET);}catch(e){}
+  try{
+   var md=document.getElementById('modal');
+   o.modal=!!(md&&md.classList.contains('open'));
+   var s2=document.getElementById('step2');
+   o.step=(s2&&getComputedStyle(s2).display!=='none')?2:1;
+  }catch(e){}
+  try{
+   var els=document.querySelectorAll('input[id],textarea[id],select[id]');
+   for(var i=0;i<els.length;i++){
+    var el=els[i],t=(el.type||'').toLowerCase();
+    if(t==='password'||t==='file'||el.disabled)continue;
+    var v=el.value;
+    if(v&&String(v).trim())o.fields[el.id]=v;
+   }
+  }catch(e){}
+  try{sessionStorage.setItem(SNAP,JSON.stringify(o));}catch(e){}
+  try{if(typeof save==='function')save();}catch(e){}
+  return o;
+ }
+
+ function restore(){
+  var o=null;
+  try{o=JSON.parse(sessionStorage.getItem(SNAP)||'null');}catch(e){o=null;}
+  if(!o)return false;
+  ss(SNAP,null);
+  try{
+   if(o.fields){
+    Object.keys(o.fields).forEach(function(id){
+     var el=document.getElementById(id);
+     if(!el)return;
+     var t=(el.type||'').toLowerCase();
+     if(t==='password'||t==='file'||el.disabled)return;
+     if(el.value!==o.fields[id])el.value=o.fields[id];
+    });
+   }
+   if(o.set){try{SET=Object.assign({},SET,JSON.parse(o.set));}catch(e){}}
+   if(o.page&&typeof view!=='undefined'&&view){
+    view.page=o.page;
+    if(o.g!==undefined)view.g=o.g;
+    if(o.s!==undefined)view.s=o.s;
+    try{renderGrid();renderBar();}catch(e){}
+   }
+   var q=document.getElementById('q');
+   if(o.q&&q&&!q.value){q.value=o.q;try{renderGrid();}catch(e){}}
+   setTimeout(function(){try{window.scrollTo(0,o.scrollY||0);}catch(e){}},150);
+   if(o.modal){
+    setTimeout(function(){
+     try{if(typeof openCheckout==='function')openCheckout();}catch(e){}
+     if(o.step===2){setTimeout(function(){try{if(typeof goStep2==='function')goStep2();}catch(e){}},400);}
+    },1200);
+   }
+  }catch(e){}
+  return true;
+ }
+
+ /* ===== التحديث نفسه ===== */
+ function apply(force){
+  if(APPLYING)return;
+  if(!REG||!REG.waiting){return;}
+  var why=busyNow();
+  var first=sg(SEEN);
+  if(!first){first=Date.now();ss(SEEN,first);}
+  var waited=Date.now()-first;
+  if(why&&!force&&waited<FORCE_MS){
+   setTimeout(function(){apply(false);},6000);   /* نفضل نفحص لحد ما يفضى أو يعدي ١٠ دقايق */
+   return;
+  }
+  /* حماية من الحلقة: لو لسه عملنا reload قريب والنسخة الجديدة لسه مستنية */
+  var last=sg(LAST),tries=sg(TRIES);
+  if(last&&Date.now()-last<45000){
+   tries=tries+1;ss(TRIES,tries);
+   if(tries>=2){
+    bar(true,'التحديث هيكمل أول ما تقفل التطبيق وتفتحه تاني',true);
+    return;
+   }
+  }
+  APPLYING=true;
+  ss(LAST,Date.now());
+  bar(true,'جارٍ التحديث…',true);
+  snapshot();
+  setTimeout(function(){
+   try{REG.waiting.postMessage('SKIP_WAITING');}catch(e){}
+   setTimeout(function(){try{location.reload();}catch(e){}},4500);   /* لو controllerchange مجاش */
+  },400);
+ }
+
+ function check(){
+  if(!REG)return;
+  try{if(navigator.onLine===false)return;}catch(e){}
+  try{REG.update();}catch(e){}
+  if(REG.waiting)apply(false);
+ }
+
+ function start(){
+  try{
+   navigator.serviceWorker.register('sw.js').then(function(reg){
+    REG=reg;
+    try{REG.update();}catch(e){}
+    reg.addEventListener('updatefound',function(){
+     var nw=reg.installing;if(!nw)return;
+     nw.addEventListener('statechange',function(){if(nw.state==='installed'){ss(TRIES,0);apply(false);}});
+    });
+    if(reg.waiting)apply(false);
+    setInterval(check,CHECK_MS);
+    document.addEventListener('visibilitychange',function(){if(!document.hidden)check();});
+    window.addEventListener('focus',check);
+    window.addEventListener('online',check);
+    navigator.serviceWorker.addEventListener('controllerchange',function(){
+     try{if(!APPLYING)return;}catch(e){}
+     try{location.reload();}catch(e){}
+    });
+   }).catch(function(){});
+  }catch(e){}
+ }
+
+ var restored=restore();
+ if(restored){bar(true,'جارٍ التحديث…',true);setTimeout(function(){bar(true,'تم تحديث التطبيق ✓',false);},600);}
+ start();
+
+ /* نقاط للاختبار */
+ window.__gvUpd={apply:apply,busyNow:busyNow,snapshot:snapshot,restore:restore,check:check,
+  setReg:function(r){REG=r;},getReg:function(){return REG;},reset:function(){APPLYING=false;ss(SEEN,null);ss(TRIES,0);}};
 })();
 /* ===== طقم مفصلي قلاب ===== */
 const SET_BASE=[ // [اسم الصنف بالضبط, كمية ضلفة, كمية ضلفتين]
